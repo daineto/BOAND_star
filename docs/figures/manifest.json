@@ -121,6 +121,18 @@
       "figure": "docs/figures/frozenlake-open-rooms/open-room-fronts.png",
       "generated_source": "outputs/frozenlake-open-rooms/report/open-room-fronts.png",
       "sha256": "b9742bb605dc1b30a2f9e24199a76868fc00a10b80567f16e087b3b7c1a508f8"
+    },
+    {
+      "report": "docs/open-room-followup-report.md",
+      "figure": "docs/figures/open-room-followup/composition-fronts.png",
+      "generated_source": "outputs/frozenlake-open-composition/report/composition-fronts.png",
+      "sha256": "de48c8a545c5e7157b8f3639526658e9367a4c1e91e9f24811ab6dc77597510b"
+    },
+    {
+      "report": "docs/open-room-followup-report.md",
+      "figure": "docs/figures/open-room-followup/heterogeneous-maps.png",
+      "generated_source": "outputs/frozenlake-open-composition/report/heterogeneous-maps.png",
+      "sha256": "5e1bfc74d5e34c9f5fad7b6a21688cca84a8b30b68dcc2030814da00818c9fcd"
     }
   ]
 }

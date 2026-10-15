@@ -25,6 +25,7 @@ included in the repository:
 - [Physical FrozenLake stages: verified fronts of sizes 2–4](docs/frozenlake-stages-report.md).
 - [Physical composition proof and scaling to nine Pareto points](docs/frozenlake-scaling-report.md).
 - [Open FrozenLake rooms joined by narrow corridors](docs/frozenlake-open-rooms-report.md).
+- [Open-room composition argument, four-room calibration and heterogeneous control](docs/open-room-followup-report.md).
 
 New benchmark collections are exploratory and separate from the preserved
 ICAPS inputs:

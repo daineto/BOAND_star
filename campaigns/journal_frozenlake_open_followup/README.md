@@ -48,3 +48,17 @@ of that reachable enumerator. It supplies an explicit computer-checked finite
 lemma; the general composition argument explains cut vertices, boundary slips,
 finite-policy restrictions, additive costs and domination of cyclic policies.
 It is not a proof-assistant formalization.
+
+## Completed bounded checks
+
+All eight searches and all 24 policy replays passed. Four A rooms gave five
+points in about 4.8 seconds of search. AB gave only three points, because one
+mixed choice is dominated, and took about 4.6 seconds. Both heuristics agreed.
+These are single observations. See the [report and figures](../../docs/open-room-followup-report.md).
+No larger chain or full suite was run.
+
+Regenerate the report:
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_frozenlake_open_followup.report --analysis-root outputs/frozenlake-open-composition --output outputs/frozenlake-open-composition/report
+```
