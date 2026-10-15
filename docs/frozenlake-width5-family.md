@@ -142,6 +142,11 @@ structure is established; a monotonic or quantitative law for BOAND* difficulty
 is not. No frozen benchmark collection or campaign has been changed, and no
 full experiment campaign was launched.
 
+Subsequent [PRP checks at heights 4–10](prp-width5-report.md) found approximately
+12–13 ms search intervals and identical cyclic policy graphs across all sizes.
+Thus the observed BOAND* difficulty increase does not generalize to PRP's
+satisficing search on this family.
+
 ## Reproduction and evidence
 
 ```
