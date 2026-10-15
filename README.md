@@ -51,19 +51,19 @@ finalized paper
 benchmark, and neither replaces the journal development smoke/performance
 profiles.
 
-## Generate open-room FrozenLake instances
+## Generate FrozenLake pilot instances
 
-Choose room width, height and stage count:
+Use the common interface for all pilot families:
 
 ```bash
-.venv/bin/python -m experiment_support.benchmark_generators.frozenlake_rooms \
-  --width 3 --height 4 --stages 4 outputs/generated-open-rooms/3x4-k4
+.venv/bin/python -m experiment_support.benchmark_generators.frozenlake_family \
+  open-rooms outputs/generated-open-rooms/5x6-k2 --width 5 --height 6 --stages 2
 ```
 
 Use a fresh output directory. Add `--verify` for bounded independent PDDL/front
-validation; generation alone leaves costs unknown. See the
-[generator guide](docs/frozenlake-room-generator.md) for geometry, limits and
-examples. Other dimensions need not preserve the two-point local front.
+validation. See the [family catalog and generator guide](docs/frozenlake-family-catalog.md)
+for all constructions, scaling guarantees, controls and commands. Existing
+fixed-collection generators remain available for historical reproduction.
 
 ## Installation
 
