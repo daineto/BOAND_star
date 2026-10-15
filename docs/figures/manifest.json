@@ -145,6 +145,22 @@
       "figure": "docs/figures/prp-open-rooms/construction-times.png",
       "generated_source": "outputs/prp-open-rooms/report/construction-times.png",
       "sha256": "98b693553767556fd51574106cf260aa00f9b52415f025924f15180037f26596"
+    },
+    {
+      "report": "docs/frozenlake-corner-ports.md",
+      "figure": "docs/figures/frozenlake-corner-ports/policies-h6.png",
+      "generated_source": "outputs/corner-bypass-validation/report/policies-h6.png",
+      "sha256": "f84a7f4c294ccc8f96c26510f8cabb26ad42ce91a09d54713898989f5f5c9796",
+      "generator_source": "outputs/corner-bypass-validation/report/draw.py",
+      "generator_sha256": "706d07a43ba098182f531531593864d15883639bf8e83bb65a5b1d5a1f38b67c"
+    },
+    {
+      "report": "docs/frozenlake-corner-ports.md",
+      "figure": "docs/figures/frozenlake-corner-ports/scaling-fronts.png",
+      "generated_source": "outputs/corner-bypass-validation/report/scaling-fronts.png",
+      "sha256": "a778515ce5ebbc1700b8a28dcd03da3988676f83d14c4715ee0debb6299ad00e",
+      "generator_source": "outputs/corner-bypass-validation/report/draw.py",
+      "generator_sha256": "706d07a43ba098182f531531593864d15883639bf8e83bb65a5b1d5a1f38b67c"
     }
   ]
 }

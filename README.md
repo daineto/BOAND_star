@@ -31,6 +31,7 @@ included in the repository:
 - [Width-5 FrozenLake family: scalable height and Pareto-front size](docs/frozenlake-width5-family.md).
 - [PRP height-scaling checks on width-5 rooms](docs/prp-width5-report.md).
 - [Width-5 top-entry rooms: the singleton-front invariant](docs/frozenlake-top-entry-report.md).
+- [Ported corner rooms: height-dependent tradeoffs and scalable fronts](docs/frozenlake-corner-ports.md).
 
 New benchmark collections are exploratory and separate from the preserved
 ICAPS inputs:
