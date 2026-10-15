@@ -45,6 +45,20 @@ finalized paper
 benchmark, and neither replaces the journal development smoke/performance
 profiles.
 
+## Generate open-room FrozenLake instances
+
+Choose room width, height and stage count:
+
+```bash
+.venv/bin/python -m experiment_support.benchmark_generators.frozenlake_rooms \
+  --width 3 --height 4 --stages 4 outputs/generated-open-rooms/3x4-k4
+```
+
+Use a fresh output directory. Add `--verify` for bounded independent PDDL/front
+validation; generation alone leaves costs unknown. See the
+[generator guide](docs/frozenlake-room-generator.md) for geometry, limits and
+examples. Other dimensions need not preserve the two-point local front.
+
 ## Installation
 
 Use Linux, Python 3.10, Git, Bash, and GNU `timeout` and `time`. Run the following
