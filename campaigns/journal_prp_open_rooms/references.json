@@ -1,0 +1,159 @@
+{
+  "definition_version": 1,
+  "references": [
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-A",
+      "front": [
+        [
+          5,
+          16
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "boand_campaign": "journal_frozenlake_open_followup",
+      "boand_run": "runs/journal_frozenlake_open_followup/2026-10-15T13-11-56Z-smoke-10da17a8",
+      "boand_validation": "outputs/frozenlake-open-composition/smoke-analysis/validation.json",
+      "definition_source": "benchmarks/journal_tradeoffs/open_followup/generation.json",
+      "definition_sha256": "361ece3f7ac69e625b7898d2dbeefd84bbcec497d3bd4c499a800ee3e0918dba",
+      "boand_manifest_sha256": "b974231794ef7495de28616042351322bb4a652ff0c7293434b35f9607d6d474",
+      "boand_validation_sha256": "00fa3ccf482414d1a7be6c9b627e2ecbedf9e48ba7c8a98f06e254083b98863e"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-rooms-k02-p3",
+      "front": [
+        [
+          16,
+          43
+        ],
+        [
+          17,
+          39
+        ],
+        [
+          18,
+          35
+        ]
+      ],
+      "boand_campaign": "journal_frozenlake_open_rooms",
+      "boand_run": "runs/journal_frozenlake_open_rooms/2026-10-15T09-43-36Z-connected-595c99ed",
+      "boand_validation": "outputs/frozenlake-open-rooms/connected-analysis/validation.json",
+      "definition_source": "benchmarks/journal_tradeoffs/open_rooms/generation.json",
+      "definition_sha256": "84ce6c9cada68b34ec4138264b32b9ff73a2e14ea01ee5d54fccc435c718f82d",
+      "boand_manifest_sha256": "b04e6f865d1b48b0e93d3cf724c40be9687edb8bf3b0e2f7f1f6f0a974f303b1",
+      "boand_validation_sha256": "c99ec9aa3da220ddcb8cc0202ce661f2b30e855b28c9b076b46319f447e2a13c"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-rooms-k03-p3",
+      "front": [
+        [
+          27,
+          70
+        ],
+        [
+          28,
+          66
+        ],
+        [
+          29,
+          62
+        ],
+        [
+          30,
+          58
+        ]
+      ],
+      "boand_campaign": "journal_frozenlake_open_rooms",
+      "boand_run": "runs/journal_frozenlake_open_rooms/2026-10-15T09-43-40Z-extension-b23881b0",
+      "boand_validation": "outputs/frozenlake-open-rooms/extension-analysis/validation.json",
+      "definition_source": "benchmarks/journal_tradeoffs/open_rooms/generation.json",
+      "definition_sha256": "84ce6c9cada68b34ec4138264b32b9ff73a2e14ea01ee5d54fccc435c718f82d",
+      "boand_manifest_sha256": "f455cffbb83c257319d1c9d1529be917ade64b2e5189bfb6f02c5d04ca45bdbe",
+      "boand_validation_sha256": "6ca260cf832df487d5e30f62d3753ec50377cd65f9476fba19c81508467128b8"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-AAAA",
+      "front": [
+        [
+          38,
+          97
+        ],
+        [
+          39,
+          93
+        ],
+        [
+          40,
+          89
+        ],
+        [
+          41,
+          85
+        ],
+        [
+          42,
+          81
+        ]
+      ],
+      "boand_campaign": "journal_frozenlake_open_followup",
+      "boand_run": "runs/journal_frozenlake_open_followup/2026-10-15T13-12-10Z-four-7429b7b2",
+      "boand_validation": "outputs/frozenlake-open-composition/four-analysis/validation.json",
+      "definition_source": "benchmarks/journal_tradeoffs/open_followup/generation.json",
+      "definition_sha256": "361ece3f7ac69e625b7898d2dbeefd84bbcec497d3bd4c499a800ee3e0918dba",
+      "boand_manifest_sha256": "78f830bee47652f8f78cb4fdcf546197829da27523ee68b74d9c9b065acb8b39",
+      "boand_validation_sha256": "78b0f60dfba0da6b2f13b4fa35ae3058e3ea4391f2a905bb4fc7f21e397664b6"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-B",
+      "front": [
+        [
+          6,
+          19
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "boand_campaign": "journal_frozenlake_open_followup",
+      "boand_run": "runs/journal_frozenlake_open_followup/2026-10-15T13-11-59Z-wider-0f99eb6d",
+      "boand_validation": "outputs/frozenlake-open-composition/wider-analysis/validation.json",
+      "definition_source": "benchmarks/journal_tradeoffs/open_followup/generation.json",
+      "definition_sha256": "361ece3f7ac69e625b7898d2dbeefd84bbcec497d3bd4c499a800ee3e0918dba",
+      "boand_manifest_sha256": "0f6bc2745629329fd11ab26f4f8156c6430ce5fa80b0589967a14783a65a2ce9",
+      "boand_validation_sha256": "56665895a4adcd7eb03a24031cea95f12a6dd78247303cf02b9b48f61463e282"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-AB",
+      "front": [
+        [
+          17,
+          46
+        ],
+        [
+          18,
+          41
+        ],
+        [
+          19,
+          37
+        ]
+      ],
+      "boand_campaign": "journal_frozenlake_open_followup",
+      "boand_run": "runs/journal_frozenlake_open_followup/2026-10-15T13-12-02Z-mixed-63a9abbe",
+      "boand_validation": "outputs/frozenlake-open-composition/mixed-analysis/validation.json",
+      "definition_source": "benchmarks/journal_tradeoffs/open_followup/generation.json",
+      "definition_sha256": "361ece3f7ac69e625b7898d2dbeefd84bbcec497d3bd4c499a800ee3e0918dba",
+      "boand_manifest_sha256": "2c2031a943844b7addc8cce22669615dcb20c1ceb7b16a0e9f98315f05a171c5",
+      "boand_validation_sha256": "da0fcefe78888a4abb67fe3d3e5ad7ff82942ad78bb17b652264b0318b33b374"
+    }
+  ]
+}

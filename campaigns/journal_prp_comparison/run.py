@@ -29,7 +29,7 @@ def provenance(planner):
             'files_sha256':{str(p):digest(p) for p in files}}
 
 
-def execute(directory,entries,planner,validate=True):
+def execute(directory,entries,planner,validate=True,*,campaign=CAMPAIGN):
     manifest=json.loads((directory/'manifest.json').read_text());expected=manifest['planner_provenance']['files_sha256']
     if any(digest(p)!=h for p,h in expected.items()):raise ValueError('External planner changed since manifest')
     active=set();lock=threading.Lock();samples=[];stop=threading.Event()
@@ -44,8 +44,8 @@ def execute(directory,entries,planner,validate=True):
         folder=directory/entry['domain']/entry['instance'];folder.mkdir(parents=True,exist_ok=True)
         result=folder/'execution.json'
         if result.exists() and json.loads(result.read_text()).get('state')=='finished':return str(folder),'reused'
-        command=[str(planner),str(input_path(entry['domain_path'])),str(input_path(entry['problem_path'])),*CAMPAIGN.configurations['PRP'].flags]
-        request={'folder':str(folder),'command':command,'memory_kb':CAMPAIGN.memory_kb,'timeout_seconds':CAMPAIGN.timeout_seconds}
+        command=[str(planner),str(input_path(entry['domain_path'])),str(input_path(entry['problem_path'])),*campaign.configurations['PRP'].flags]
+        request={'folder':str(folder),'command':command,'memory_kb':campaign.memory_kb,'timeout_seconds':campaign.timeout_seconds}
         atomic_json(folder/'request.json',request)
         process=subprocess.Popen([sys.executable,'-m','experiment_support.external_job',str(folder/'request.json'),str(result)],cwd=ROOT,start_new_session=True,stdout=subprocess.DEVNULL,stderr=(folder/'worker.log').open('w'))
         with lock:active.add(process.pid)
@@ -57,7 +57,7 @@ def execute(directory,entries,planner,validate=True):
         if not result.exists():atomic_json(result,{'state':'finished','termination':'worker_error','returncode':code})
         return str(folder),json.loads(result.read_text())['termination']
     try:
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=campaign.default_workers) as pool:
             for number,future in enumerate(as_completed([pool.submit(job,e) for e in entries]),1):
                 folder,status=future.result();atomic_json(directory/'status.json',{'state':'executing','finished':number,'total':len(entries)})
                 print(f'{number}/{len(entries)} {folder}: {status}',flush=True)
@@ -69,19 +69,19 @@ def execute(directory,entries,planner,validate=True):
     if any(digest(p)!=h for p,h in expected.items()):raise ValueError('External planner changed during execution')
     for relative,sha in manifest.get('execution_source_sha256',{}).items():
         if digest(ROOT/relative)!=sha:raise ValueError(f'Comparison source changed during execution: {relative}')
-    read_instances(CAMPAIGN,manifest['profile'])  # Recheck frozen input hashes.
+    read_instances(campaign,manifest['profile'])  # Recheck frozen input hashes.
     if validate:
         atomic_json(directory/'status.json',{'state':'validating','finished':len(entries),'total':len(entries)})
         def check(entry):
             folder=directory/entry['domain']/entry['instance'];result=folder/'validation.json'
             if result.exists():return
             if not (folder/'policy.out').exists():atomic_json(result,{'status':'no_policy'});return
-            request={'folder':str(folder),'domain_path':str(input_path(entry['domain_path'])),'problem_path':str(input_path(entry['problem_path'])),'memory_kb':6000000}
+            request={'folder':str(folder),'domain_path':str(input_path(entry['domain_path'])),'problem_path':str(input_path(entry['problem_path'])),'memory_kb':campaign.memory_kb}
             atomic_json(folder/'replay-request.json',request)
             with (folder/'replay.log').open('w') as log:
-                code=subprocess.run(['timeout','--kill-after=5','600',sys.executable,'-m','analysis.prp_replay',str(folder/'replay-request.json'),str(result)],cwd=ROOT,stdout=log,stderr=log).returncode
+                code=subprocess.run(['timeout','--kill-after=5',str(campaign.timeout_seconds),sys.executable,'-m','analysis.prp_replay',str(folder/'replay-request.json'),str(result)],cwd=ROOT,stdout=log,stderr=log).returncode
             if not result.exists():atomic_json(result,{'status':'validation_timeout' if code==124 else 'validation_error','returncode':code})
-        with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(check,entries))
+        with ThreadPoolExecutor(max_workers=campaign.default_workers) as pool:list(pool.map(check,entries))
     atomic_json(directory/'status.json',{'state':'finished','finished':len(entries),'total':len(entries)})
 
 
