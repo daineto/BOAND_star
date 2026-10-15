@@ -133,6 +133,18 @@
       "figure": "docs/figures/open-room-followup/heterogeneous-maps.png",
       "generated_source": "outputs/frozenlake-open-composition/report/heterogeneous-maps.png",
       "sha256": "5e1bfc74d5e34c9f5fad7b6a21688cca84a8b30b68dcc2030814da00818c9fcd"
+    },
+    {
+      "report": "docs/prp-open-rooms-report.md",
+      "figure": "docs/figures/prp-open-rooms/policy-comparison.png",
+      "generated_source": "outputs/prp-open-rooms/report/policy-comparison.png",
+      "sha256": "cd27af407429b655c7f5b2672069cf8a8a7b2951c1b77467867731c2076f0bb5"
+    },
+    {
+      "report": "docs/prp-open-rooms-report.md",
+      "figure": "docs/figures/prp-open-rooms/construction-times.png",
+      "generated_source": "outputs/prp-open-rooms/report/construction-times.png",
+      "sha256": "98b693553767556fd51574106cf260aa00f9b52415f025924f15180037f26596"
     }
   ]
 }

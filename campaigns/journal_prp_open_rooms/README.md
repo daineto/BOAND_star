@@ -41,3 +41,18 @@ translation. It is a conservative bound for the first final closed policy,
 not a measurement of the earliest intermediate policy. Invocation wall time
 includes translation. BOAND's internal first-policy and full-front search times
 are separate measurements. Single observations are not speedup estimates.
+
+## Completed probe
+
+PRP returned proper strong-cyclic policies on all six inputs. Each attained the
+minimum best cost with infinite worst cost; BOAND first policies had the same
+best and finite worst costs. All exports passed replay. PRP construction
+intervals were 0.011–0.031 seconds in single observations. See the
+[report and actual policy comparison](../../docs/prp-open-rooms-report.md).
+No full suite or extra PRP configurations were run.
+
+Regenerate the report:
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_prp_open_rooms.report --artifact-root outputs/prp-open-rooms --output outputs/prp-open-rooms/report
+```
