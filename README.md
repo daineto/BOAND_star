@@ -30,6 +30,7 @@ included in the repository:
 - [PRP and BOAND* timing boundaries on the performance suite](docs/prp-performance-timing-report.md).
 - [Width-5 FrozenLake family: scalable height and Pareto-front size](docs/frozenlake-width5-family.md).
 - [PRP height-scaling checks on width-5 rooms](docs/prp-width5-report.md).
+- [Width-5 top-entry rooms: the singleton-front invariant](docs/frozenlake-top-entry-report.md).
 
 New benchmark collections are exploratory and separate from the preserved
 ICAPS inputs:
