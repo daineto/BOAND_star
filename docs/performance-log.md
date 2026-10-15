@@ -3258,3 +3258,28 @@ forbidden-action rules. All 178 exports retain properness and exact valid
 costs/reachable-state counts under that selection variant. Preserve the audit
 JSON in `comparison/selection-semantics-audit.json` and its script/source hash
 in `outputs/prp-comparison-preflight/`.
+
+### PRP / BOAND* timing-boundary probe (2026-10-15)
+
+This is measurement infrastructure, not an optimization attempt. At the user's
+request, compare the fixed journal performance selection using direct FD/hmax
+and PRP, with three repetitions, alternating planner order and one active job.
+Both use 30 seconds per invocation, 6,000,000 KB, and seed zero. This probe has
+no 60-second aggregate deadline: sequential repetitions include PRP timeouts.
+The fixed campaign definitions and expected costs remain unchanged.
+
+BOAND's opt-in `BOAND_TIMING_EVENTS=1` emits a flushed first-proper-policy event.
+The external wrapper records that event and PRP's existing first strong-cyclic
+certification message, retaining the legacy final-construction field separately.
+End-to-end event timings include startup and preprocessing. PRP's search-launch
+boundary includes executable startup/task loading, unlike BOAND's search-loop
+clock. The first certification is an internal PRP claim: independent replay
+checks the final export, without certifying a snapshot at the earlier event.
+
+Parent: `4ef03ab`; candidate: the commit containing this entry. Raw evidence is
+`runs/prp_performance_timing/2026-10-15T13-53-44Z/`; commands, source snapshots,
+PRP provenance, native metadata, measurements, final-policy replay, summary and
+report are retained there. See `docs/prp-performance-timing-report.md` for results.
+Before/after smoke checks both passed 14/14 instances and 14 policies, in
+14.01/14.11 seconds (not a timing improvement claim). Thirteen targeted tests
+passed. Retain the opt-in measurement support; no planner algorithm changed.

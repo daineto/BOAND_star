@@ -3,6 +3,7 @@ import heapq
 import json
 from functools import lru_cache
 import math
+import os
 import re
 import time
 from pathlib import Path
@@ -366,6 +367,8 @@ def boand_star(
                 pareto_f = (f_value[0], f_value[1])
 
                 elapsed_time = time.time() - start_time
+                if len(pareto_frontier) == 1 and os.environ.get("BOAND_TIMING_EVENTS") == "1":
+                    print("BOAND first proper policy", flush=True)
 
                 if not current_policy.strategy:
                     # The terminal root needs no action. In particular, avoid
