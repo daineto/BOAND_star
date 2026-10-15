@@ -76,6 +76,11 @@ The [computer-assisted composition argument](open-room-composition.md) supplies
 a general front formula for the specific 3×4 room and declared interfaces.
 It is not a theorem for every width/height accepted by this generator.
 
+The [width-5 family certificate](frozenlake-width5-family.md) additionally
+establishes two local points for every height at least 5 and `stages+1`
+composed points under the existing interfaces. Its independent path oracle
+is separate from this command's older `--verify` enumerator.
+
 ## Shared implementation and historical inputs
 
 `compose_rooms([(width,height), ...])` also supports a heterogeneous list in

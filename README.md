@@ -28,6 +28,7 @@ included in the repository:
 - [Open-room composition argument, four-room calibration and heterogeneous control](docs/open-room-followup-report.md).
 - [PRP on verified open rooms: construction times and policy quality](docs/prp-open-rooms-report.md).
 - [PRP and BOAND* timing boundaries on the performance suite](docs/prp-performance-timing-report.md).
+- [Width-5 FrozenLake family: scalable height and Pareto-front size](docs/frozenlake-width5-family.md).
 
 New benchmark collections are exploratory and separate from the preserved
 ICAPS inputs:
