@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "campaign_id": "journal_frozenlake_open_followup",
+  "dataset_version": "1",
+  "instances": [
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-A",
+      "domain_path": "benchmarks/journal_tradeoffs/open_followup/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_followup/open-followup-A.pddl",
+      "problem_sha256": "28067ec68ebda91429139cdb1d6e3ed7b226e4aaf0ce6148f0cd754ded73bc54"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-AAAA",
+      "domain_path": "benchmarks/journal_tradeoffs/open_followup/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_followup/open-followup-AAAA.pddl",
+      "problem_sha256": "b66cdf15a008cbba097d2ae49fc1074a0508e3f6b5a7570c6f58f8270e3d904b"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-AB",
+      "domain_path": "benchmarks/journal_tradeoffs/open_followup/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_followup/open-followup-AB.pddl",
+      "problem_sha256": "e642be50d4c21c3a4a872a462a533d5d7c99571a9b6101ce54eb1842bbd3ce81"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-followup-B",
+      "domain_path": "benchmarks/journal_tradeoffs/open_followup/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_followup/open-followup-B.pddl",
+      "problem_sha256": "e002bd60cff6431a7b3dded4eb0854213a32ac828fbe411bec4f9359de341524"
+    }
+  ]
+}
