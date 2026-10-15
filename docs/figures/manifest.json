@@ -109,6 +109,18 @@
       "figure": "docs/figures/frozenlake-scaling/timing-components.png",
       "generated_source": "outputs/frozenlake-scaling/report/timing-components.png",
       "sha256": "26197219f7d26c68b5671cd964a594775678a5da321a6cf8736dcf9721718152"
+    },
+    {
+      "report": "docs/frozenlake-open-rooms-report.md",
+      "figure": "docs/figures/frozenlake-open-rooms/open-room-maps.png",
+      "generated_source": "outputs/frozenlake-open-rooms/report/open-room-maps.png",
+      "sha256": "3feebc75cd8efb72a775c25c0281a7f5cfac35fece813f1f1ad4259c10f607e6"
+    },
+    {
+      "report": "docs/frozenlake-open-rooms-report.md",
+      "figure": "docs/figures/frozenlake-open-rooms/open-room-fronts.png",
+      "generated_source": "outputs/frozenlake-open-rooms/report/open-room-fronts.png",
+      "sha256": "b9742bb605dc1b30a2f9e24199a76868fc00a10b80567f16e087b3b7c1a508f8"
     }
   ]
 }

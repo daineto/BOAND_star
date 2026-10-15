@@ -49,3 +49,16 @@ FrozenLake PDDL interpreter, with bounded jobs and the same concurrency cap.
 A three-tile-port room has three reachable strong policies but only two distinct
 Pareto cost pairs; do not confuse number of policies with front cardinality.
 General growth beyond the fixed checked cases is not established by this study.
+
+## Completed bounded checks
+
+All ten searches completed and all 24 policies passed original-PDDL replay.
+One/two/three three-tile-port rooms have 2/3/4 finite Pareto points. Search took
+roughly 0.007–0.010, 0.039–0.047 and 1.30 seconds respectively (single observations).
+See the [report and actual maps](../../docs/frozenlake-open-rooms-report.md).
+
+Regenerate the report from the saved validated analyses:
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_frozenlake_open_rooms.report --analysis-root outputs/frozenlake-open-rooms --output outputs/frozenlake-open-rooms/report
+```
