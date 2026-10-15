@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "campaign_id": "journal_frozenlake_open_rooms",
+  "dataset_version": "1",
+  "instances": [
+    {
+      "domain": "frozenlake",
+      "instance": "open-rooms-k01-p2",
+      "domain_path": "benchmarks/journal_tradeoffs/open_rooms/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_rooms/open-rooms-k01-p2.pddl",
+      "problem_sha256": "5beaf00b09d776164b40262e2dcd794329b2b475cd4cc4c11fe70f2dcba098cd"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-rooms-k01-p3",
+      "domain_path": "benchmarks/journal_tradeoffs/open_rooms/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_rooms/open-rooms-k01-p3.pddl",
+      "problem_sha256": "b4a6d9c90aeba6862bc94f92867a25503af350f811c71cae290ebd763b551ef9"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-rooms-k02-p3",
+      "domain_path": "benchmarks/journal_tradeoffs/open_rooms/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_rooms/open-rooms-k02-p3.pddl",
+      "problem_sha256": "a169c20a9be62dea28ae0417f9aff3685b63e5de542eaf5f24867139248377f7"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-rooms-k03-p3",
+      "domain_path": "benchmarks/journal_tradeoffs/open_rooms/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_rooms/open-rooms-k03-p3.pddl",
+      "problem_sha256": "42be6c39e157ad8f3ef50fab4238c1cf3480eb021c697cbc231747f876c6d3ae"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "verified03-control",
+      "domain_path": "benchmarks/journal_tradeoffs/open_rooms/domain.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_path": "benchmarks/journal_tradeoffs/open_rooms/verified03-control.pddl",
+      "problem_sha256": "a3596c56f0d490cdb1373e16807c644667b31f05e761e3bac5e745a8a36c3229"
+    }
+  ]
+}
