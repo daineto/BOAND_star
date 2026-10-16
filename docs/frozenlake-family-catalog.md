@@ -7,6 +7,11 @@ Costs below are `(best, worst)` for proper strong or strong-cyclic policies;
 cyclic worst cost is infinity. A stage is one repeated room or route-choice
 section, connected to the next through a constrained corridor.
 
+The approved [first diversity suite](frozenlake-diversity-suite.md) selects 16
+mixed instances from these families and controls, with a frozen manifest and
+validated three-planner run. It is separate from future controlled scalability
+sweeps; the exploratory generators remain available beyond that selection.
+
 ## What the families let us evaluate
 
 The pilot now supports complementary controlled studies, rather than a single

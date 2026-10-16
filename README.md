@@ -19,6 +19,7 @@ included in the repository:
 
 - [Performance improvements and backend migration](docs/performance-report.md).
 - [PRP coverage and solution-quality comparison](docs/prp-comparison-report.md).
+- [First fixed FrozenLake diversity suite and three-planner results](docs/frozenlake-diversity-suite.md).
 - [FrozenLake memory diagnostics](docs/frozenlake-memory-diagnostics.md).
 - [FrozenLake calibration follow-up: fronts up to eleven points](docs/frozenlake-calibration-followup.md).
 - [FrozenLake staged-family calibration](docs/frozenlake-calibration-report.md).
@@ -42,18 +43,20 @@ ICAPS inputs:
 
 | Campaign | Status | Inputs | Purpose |
 | --- | --- | ---: | --- |
-| `journal_tradeoffs` | Pilot completed | 19 fixed candidates | FrozenLake quality/difficulty evaluation with both native heuristics. |
+| `journal_tradeoffs` definition 1 | Pilot completed | 19 fixed candidates | FrozenLake quality/difficulty evaluation with both native heuristics. |
+| `journal_tradeoffs` definition 2 | Fixed suite validated | 16 selected instances | Mixed FrozenLake diversity comparison: FD/hmax, FD/LM-cut and PRP. |
 | Adaptive pilot follow-up | Completed | 5 additional candidates | Wider layouts and a mixed strong/strong-cyclic example; outside the fixed pilot manifest. |
 | `journal_frozenlake_recovery` | Smoke and pilot completed | 10 candidates | Three-point fronts at every tested height, confirmed with both native heuristics. |
 
-See the [trade-off pilot guide](campaigns/journal_tradeoffs/README.md) and
+See the [diversity-suite guide](campaigns/journal_tradeoffs/diversity-README.md),
+[trade-off pilot guide](campaigns/journal_tradeoffs/README.md) and
 [recovery-route guide](campaigns/journal_frozenlake_recovery/README.md) for
 inputs, reference certainty and commands. Recovery base fronts are independently
 exact; larger fronts rely on completed BOAND searches and policy replay. Measured
-search times range from about 0.0015 to 3.32 seconds. Neither collection is a
-finalized paper
-benchmark, and neither replaces the journal development smoke/performance
-profiles.
+search times in the recovery evaluation range from about 0.0015 to 3.32 seconds.
+The diversity suite is a fixed first selection; a finalized journal-wide
+benchmark remains future work. These collections do not replace the journal
+development smoke/performance profiles.
 
 ## Generate FrozenLake pilot instances
 
