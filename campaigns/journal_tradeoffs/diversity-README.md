@@ -7,6 +7,15 @@ or a finalized journal-wide benchmark. Dedicated future scalability collections
 will be separate. Definition 1 and its 19-instance pilot manifest remain intact.
 
 The selected inputs are frozen in `benchmarks/journal_tradeoffs/diversity_v2/`.
+The collection uses one shared domain:
+
+```text
+diversity_v2/
+├── domain.pddl
+├── instances/     # 16 problem files
+└── metadata/      # one generation JSON per instance
+```
+
 `diversity-instances.json` pins all 16 domain/problem hashes;
 `diversity-references.json` records costs, geometry, parameters, selection reasons,
 solvability and the resource-limited tier. Collection names replace generator
@@ -85,3 +94,20 @@ replayed. End-to-end first markers include startup, while BOAND completion
 search time excludes preprocessing. No selection is revised after viewing these
 results. See the [family catalog](../../docs/milestones/frozenlake-family-catalog.md) for
 visualizations, generators and scientific limits.
+
+## Verified layout migration
+
+The former per-instance folders each held an identical domain. They were
+consolidated into the shared layout without changing any problem, domain or
+metadata bytes. `manifest-migrations.json` records the exact old/new manifest
+hashes and all 48 old-to-new file mappings, including the sixteen identical
+domain copies. There are now 33 payload files: one domain, sixteen problems and
+sixteen metadata files. Instance order, names, selection, expected costs, profiles
+and resource limits are unchanged; definition 2 remains the same scientific suite.
+
+Original metadata retains its authoring hashes and original generated names.
+Historical runs and source snapshots retain their old paths; the migration
+record supports interpretation, not resuming an old execution under changed
+paths. The analysis of the completed 48-job run is byte-identical after this
+move. No planners were rerun. New freezes use the shared-domain layout directly;
+exploratory generators may continue to emit self-contained folders.

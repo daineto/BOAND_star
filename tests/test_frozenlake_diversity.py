@@ -1,12 +1,13 @@
 import json
 from pathlib import Path
 import unittest
+import tempfile
 from campaigns.journal_tradeoffs.diversity import CAMPAIGN,BASE,SELECTION,SMOKE
 from campaigns.journal_tradeoffs.campaign import CAMPAIGN as PILOT
 from campaigns.journal_tradeoffs.diversity_run import prepare
 from experiment_support.benchmark_generators.frozenlake_family import build
 from experiment_support.benchmark_generators.frozenlake import render
-from experiment_support.campaigns import digest
+from experiment_support.campaigns import digest,approved_manifest_migration
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -32,6 +33,32 @@ class DiversitySuiteTests(unittest.TestCase):
                 record,_=build(family,**parameters);record['instance']=identity
                 self.assertEqual(render(record),Path(entries[identity]['problem_path']).read_text())
                 self.assertEqual(references[identity]['costs'],costs)
+
+    def test_shared_domain_and_verified_relocation(self):
+        entries=prepare('diversity')
+        self.assertEqual(len({e['domain_path'] for e in entries}),1)
+        folder=ROOT/'benchmarks/journal_tradeoffs/diversity_v2'
+        self.assertEqual(len(list(folder.rglob('domain.pddl'))),1)
+        self.assertEqual(len(list((folder/'instances').glob('*.pddl'))),16)
+        self.assertEqual(len(list((folder/'metadata').glob('*.json'))),16)
+        ledger=json.loads((BASE/'manifest-migrations.json').read_text())['migrations'][0]
+        self.assertIsNotNone(approved_manifest_migration(CAMPAIGN,ledger['from_sha256'],digest(CAMPAIGN.instance_manifest)))
+        self.assertEqual(len(ledger['files']),48)
+        for entry in ledger['files']:
+            self.assertEqual(digest(ROOT/entry['to']),entry['sha256'])
+
+    def test_authoring_uses_shared_layout_and_refuses_overwrite(self):
+        from campaigns.journal_tradeoffs.freeze_diversity import freeze
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);folder=root/'collection';manifest=root/'manifest.json';reference=root/'references.json'
+            freeze(folder,manifest,reference,selection=SELECTION[:2],root=root)
+            data=json.loads(manifest.read_text())
+            self.assertEqual(len({e['domain_path'] for e in data['instances']}),1)
+            for entry in data['instances']:
+                self.assertEqual(digest(root/entry['problem_path']),entry['problem_sha256'])
+                self.assertTrue((folder/'metadata'/(entry['instance']+'.json')).exists())
+            with self.assertRaises(FileExistsError):
+                freeze(folder,manifest,reference,selection=SELECTION[:2],root=root)
 
     def test_old_pilot_and_smoke_remain_distinct(self):
         self.assertEqual(PILOT.version,'1')

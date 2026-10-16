@@ -35,7 +35,11 @@ finite points even when a planner cannot compute it. Completed reference fronts
 span one to eleven points. Recovery cases include nondominated cyclic policies;
 most other references have finite worst cost.
 
-Inputs and geometry are in `benchmarks/journal_tradeoffs/diversity_v2/`.
+Inputs and geometry are in `benchmarks/journal_tradeoffs/diversity_v2/`:
+one shared `domain.pddl`, problem files in `instances/`, and per-instance
+generation JSON in `metadata/`. The consolidation preserved all input and
+metadata bytes; [the migration ledger](../../campaigns/journal_tradeoffs/manifest-migrations.json)
+records old/new paths and hashes. Existing run paths remain historical provenance.
 The [frozen input manifest](../../campaigns/journal_tradeoffs/diversity-instances.json)
 pins PDDL hashes, and the [reference/selection manifest](../../campaigns/journal_tradeoffs/diversity-references.json)
 records costs, parameters, selection reasons and the hard tier. Generation

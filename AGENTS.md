@@ -51,6 +51,12 @@ Keep all selected instances, distinguish the known-solvable resource-limited tie
 from the unsolvable control, and keep future scalability sweeps separate.
 See `campaigns/journal_tradeoffs/diversity-README.md`.
 
+Frozen benchmark collections should share one domain file when all instances
+use identical domain contents, with problems in `instances/` and per-instance
+generation records in `metadata/`. Exploratory generators may emit standalone
+folders. Consolidation must verify hashes and record manifest/path migrations;
+do not rewrite historical runs or regenerate metadata to obscure provenance.
+
 Keep historical run paths intact as provenance; verified manifest migration
 records support result analysis, not resuming executions under changed paths.
 

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "campaign_id": "journal_tradeoffs",
+  "campaign_version": "2",
+  "migrations": [
+    {
+      "from_sha256": "a478e9991da7391f0e5390fd784caac8ea336823a45e47b7a7e3595772767197",
+      "to_sha256": "0237e4af93a97912a4d0865aa5a6ba315e159ace08e8734a293cf5af63010ad2",
+      "reason": "Layout-only consolidation: one shared domain, instances/ and metadata/. All problem/domain/metadata bytes, identities, ordering, costs, profiles and limits unchanged. Historical runs are provenance, not resumable under new paths.",
+      "files": [
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/corner-h4/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/corner-h4/corner-h4.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/corner-h4.pddl",
+          "sha256": "d825f24e00b43afbd9531d1dbd0103aba0da32aa494d2c6dbf4022e8426ee92d"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/corner-h4/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/corner-h4.json",
+          "sha256": "aa1a0f35cc5d20eff285b19107b89e1dab0c9585fea7ba879c0299994ebfaa43"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/corner-h8/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/corner-h8/corner-h8.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/corner-h8.pddl",
+          "sha256": "0f3173359b46921dd13ed5c76510a401366de6a8438b098967621faa71fa2877"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/corner-h8/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/corner-h8.json",
+          "sha256": "c00306307ebfdbae4e475f85505f3082f930634d40d701a63fb57660428f6878"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-cyclic/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-cyclic/recovery-h5-cyclic.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/recovery-h5-cyclic.pddl",
+          "sha256": "fd00d92b5d443eab4161295e7d215a319cb71c0096e6c72c14706717eecb5b84"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-cyclic/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/recovery-h5-cyclic.json",
+          "sha256": "63c4bb8e7a3c2d619cde36a902c26d003cdf4e9ff078c8c04c3a562fe4f84d87"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-pit/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-pit/recovery-h5-pit.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/recovery-h5-pit.pddl",
+          "sha256": "63d59232a868edc738371585da7638e84780d9a37a0f1ff8937362dce8fd5643"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-pit/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/recovery-h5-pit.json",
+          "sha256": "c3d75868a216396246a0c8da8fe4d4178ee65b01d0e58d4ba742f228903d0ff2"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k1/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k1/open-a-k1.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/open-a-k1.pddl",
+          "sha256": "e1d430cdef48b17dca05ba510e393d4844e6c7b4b033b17e2cbacf9055ef138c"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k1/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/open-a-k1.json",
+          "sha256": "ba5e69a955fa5155f86100517eb6e2f5b399db6051cc9b2ae1614534eacb41f8"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k4/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k4/open-a-k4.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/open-a-k4.pddl",
+          "sha256": "426d1459fd0c54eb61495e19afcadcd3f781a05fcc7054fd8c4ad2a821acb2cc"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k4/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/open-a-k4.json",
+          "sha256": "f2695a97f259335f399e22c60b7c9079d8d06fb9be23040ad6a79a228f4800ff"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h5/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h5/open-w5-h5.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/open-w5-h5.pddl",
+          "sha256": "f54aa83445cba0b84f60b939742a5cb79b62424b75a536d2a140b8604862c662"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h5/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/open-w5-h5.json",
+          "sha256": "de384145788ae17c597538cb6061d8c306140ac9cd9c2ca53ef1828650c184ac"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h6/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h6/open-w5-h6.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/open-w5-h6.pddl",
+          "sha256": "7f3ec8b5f54164c6e0b0f71cfa5685ea2be95ed823fe8290f386c8caf1a01b91"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h6/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/open-w5-h6.json",
+          "sha256": "bac5834cac9b038bdcb526d1f09c300a9849872305feba8d136e11a986985849"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h7-k1/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h7-k1/bypass-h7-k1.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/bypass-h7-k1.pddl",
+          "sha256": "f8a93832ed2b20ec323f08161409eb230a4e3595e241bb7f35a4246ab9f7223a"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h7-k1/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/bypass-h7-k1.json",
+          "sha256": "01aba93ba966e6e6dfeb3ce1fdb567974f1cad376df941b3924988b528148a75"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h9-k1/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h9-k1/bypass-h9-k1.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/bypass-h9-k1.pddl",
+          "sha256": "747226bbccc12e35dfde6b54748d7a7cfeafa530c46f43ac519eda69786f9278"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h9-k1/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/bypass-h9-k1.json",
+          "sha256": "10a992416a6521b7b85d82442c09e459708462361f2a3570dcfae4241146ac5d"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h4-k2/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h4-k2/bypass-h4-k2.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/bypass-h4-k2.pddl",
+          "sha256": "45b2d312c8aa9779e9d6bca16297043aad97a1089a1598b4b098d47dc0224e5b"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h4-k2/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/bypass-h4-k2.json",
+          "sha256": "29e54d8495e0a1f29ac7eb2806e109ff9c77f5383c0989e516b40d2edf08171c"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k3/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k3/staircase-n6-k3.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/staircase-n6-k3.pddl",
+          "sha256": "3a36a646fbcdabfec8c1f6b6a32431a5a739c64c0302a918439bd26d05f317cf"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k3/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/staircase-n6-k3.json",
+          "sha256": "284fb2aac5495b9020c0956a98a76f236d9453e4c38808f0024b8634cfc1687f"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k10/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k10/staircase-n6-k10.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/staircase-n6-k10.pddl",
+          "sha256": "3eff92cad3eeb2b0c2687ea4d0b7d18cabac9e1e503f9fc5734b061247eba3c5"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k10/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/staircase-n6-k10.json",
+          "sha256": "62b35dc4130718fd99362b0ac5b9b119c45a1a86a5746819d6c6814bd58eccaf"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/top-entry-h6/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/top-entry-h6/top-entry-h6.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/top-entry-h6.pddl",
+          "sha256": "9ba55aebb7508d083ff0a89dedbc0aa948fdbed9662ac29a83d9b4e714a187b2"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/top-entry-h6/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/top-entry-h6.json",
+          "sha256": "d83dede42444f0de3c5a125581d3b4ae15cfde76caa724d5202c7f7dbc61900c"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/barrier-5x5/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/barrier-5x5/barrier-5x5.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/barrier-5x5.pddl",
+          "sha256": "272af4e5487d91562f78d540f6d342f010a24e7c1257a9916da32aea65cd66cd"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/barrier-5x5/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/barrier-5x5.json",
+          "sha256": "0ea2c5d2b9d50081ad0e8cd689038d7fd05c212914ebd06fdb2f6d0f2684731f"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/hard-open-w5-h4-k2/domain.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/domain.pddl",
+          "sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/hard-open-w5-h4-k2/hard-open-w5-h4-k2.pddl",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/instances/hard-open-w5-h4-k2.pddl",
+          "sha256": "8640d4d802580018657d0f07cf4abcab1f7fc8e528d918820a50b069c1346272"
+        },
+        {
+          "from": "benchmarks/journal_tradeoffs/diversity_v2/hard-open-w5-h4-k2/generation.json",
+          "to": "benchmarks/journal_tradeoffs/diversity_v2/metadata/hard-open-w5-h4-k2.json",
+          "sha256": "fd80191f594c425b3b7b4e22af54e804eb917b33fe6d22ebd2e3af133eee7127"
+        }
+      ]
+    }
+  ]
+}
