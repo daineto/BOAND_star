@@ -15,6 +15,7 @@ from campaigns.journal_prp_comparison.run import DEFAULT_PLANNER, provenance
 from campaigns.journal_prp_comparison.campaign import ExternalConfiguration
 from experiment_support.benchmark_generators.frozenlake_family import generate
 from experiment_support.benchmark_generators.frozenlake_corner_ports import predicted_front
+from experiment_support.benchmark_generators.frozenlake_stage_scaling import predicted_front as staircase_front
 from experiment_support.campaigns import digest
 from experiment_support.execution import atomic_json, run_lock
 
@@ -28,26 +29,37 @@ LADDERS = {
     'bypass-stages': [('corner-bypass', 4, k) for k in (1, 2, 3, 4)],
 }
 
+FOLLOWUP_LADDERS = {
+    'open-height4-stages': [('open-rooms', 4, k) for k in (1, 2, 3, 4)],
+    'bypass-intermediate-height': [('corner-bypass', h, 1) for h in (5, 7, 9)],
+    'staircase-stages': [('staircase', 6, k) for k in (3, 4, 6, 8, 10)],
+}
+
 
 def key(case):
     family, height, stages = case
-    return f'{family}-h{height}-k{stages}'
+    return f'{family}-n{height}-k{stages}' if family == 'staircase' else f'{family}-h{height}-k{stages}'
 
 
 def expected(case):
     family, height, stages = case
     if family == 'corner-bypass':
         return predicted_front(height, stages)
-    return [[12*stages-6+j, 31*stages-11-5*j] for j in range(stages+1)]
+    if family == 'staircase':
+        return [list(pair) for pair in staircase_front(stages, height)]
+    return [[12*stages-6+j, (30 if height == 4 else 31)*stages-11-5*j] for j in range(stages+1)]
 
 
-def prepare(directory, prior=None):
+def prepare(directory, prior=None, definition=1):
     directory.mkdir(parents=True, exist_ok=False)
-    cases = list(dict.fromkeys(c for ladder in LADDERS.values() for c in ladder))
+    ladders = LADDERS if definition == 1 else FOLLOWUP_LADDERS
+    if prior and definition != 1:
+        raise ValueError('Reuse is only supported for the original definition')
+    cases = list(dict.fromkeys(c for ladder in ladders.values() for c in ladder))
     entries = {}
     for case in cases:
         family, height, stages = case
-        parameters = dict(height=height, stages=stages)
+        parameters = dict(size=height, stages=stages) if family == 'staircase' else dict(height=height, stages=stages)
         if family == 'open-rooms':
             parameters['width'] = 5
         folder = directory/'inputs'/key(case)
@@ -73,13 +85,14 @@ def prepare(directory, prior=None):
                       *ROOT.joinpath('experiment_support/benchmark_generators').glob('frozenlake*.py'),
                       *Path(__file__).parent.glob('*.py'),
                       *(ROOT/p for p in ('experiment_support/external_job.py','analysis/replay_job.py',
-                                        'analysis/prp_replay.py','analysis/results.py'))})
+                                        'analysis/prp_replay.py','analysis/results.py','analysis/frozenlake_replay_job.py',
+                                        'analysis/serial_tradeoff_oracle.py','analysis/frozenlake_tradeoffs.py'))})
     hashes = {str(p.relative_to(ROOT)): digest(p) for p in sources}
-    manifest = {'definition': 1, 'runner_revision': 2, 'reuse_prior_run': str(prior) if prior else None, 'timeout_seconds': 600, 'memory_kb': 6000000,
+    manifest = {'definition': definition, 'runner_revision': 4, 'reuse_prior_run': str(prior) if prior else None, 'timeout_seconds': 600, 'memory_kb': 6000000,
                 'workers': 3, 'seed': 0, 'repetitions': 1,
                 'selection': 'Predeclared adaptive calibration, not a finalized benchmark',
                 'stop_rule': 'Per configuration/axis, skip larger cases after two consecutive resource failures; correctness failures abort.',
-                'ladders': {axis: [key(c) for c in cases] for axis, cases in LADDERS.items()},
+                'ladders': {axis: [key(c) for c in cases] for axis, cases in ladders.items()},
                 'configurations': CONFIGURATIONS, 'inputs': entries,
                 'prp_flags': ExternalConfiguration().flags,
                 'prp_provenance': provenance(DEFAULT_PLANNER),
@@ -131,7 +144,7 @@ def job(directory, configuration, entry, prior=None):
         replay['policies'] = [[str(p),[s['best'],s['worst']]] for p,s in zip(policies,solutions)]
         if row['complete'] and sorted(row['costs']) != sorted(entry['expected_front']):
             raise ValueError(f'Incorrect completed front: {folder}')
-        module = 'analysis.replay_job'
+        module = 'analysis.frozenlake_replay_job' if entry['case'][0] == 'staircase' else 'analysis.replay_job'
         has_export = bool(policies)
     else:
         module, has_export = 'analysis.prp_replay', (folder/'policy.out').exists()
@@ -185,11 +198,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory',type=Path, required=True)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--definition',type=int,choices=(1,2),default=1)
     parser.add_argument('--reuse-prior-run',type=Path)
     args = parser.parse_args()
     if os.environ.get('PYTHONHASHSEED') != '0':
         raise ValueError('Set PYTHONHASHSEED=0')
-    manifest = prepare(args.directory.resolve(), args.reuse_prior_run.resolve() if args.reuse_prior_run else None)
+    manifest = prepare(args.directory.resolve(), args.reuse_prior_run.resolve() if args.reuse_prior_run else None, args.definition)
     print(args.directory.resolve(), flush=True)
     if args.dry_run:
         return

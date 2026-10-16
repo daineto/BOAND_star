@@ -14,6 +14,14 @@ class CalibrationTests(unittest.TestCase):
             self.assertEqual(len(pairs), case[2]+1)
             self.assertTrue(all(a[0] < b[0] and a[1] > b[1] for a,b in zip(pairs,pairs[1:])))
 
+    def test_followup_fronts(self):
+        cases = {c for ladder in run.FOLLOWUP_LADDERS.values() for c in ladder}
+        self.assertEqual(len(cases), 12)
+        self.assertEqual(run.expected(('open-rooms', 4, 1)), [[6,19],[7,14]])
+        self.assertEqual(run.expected(('staircase', 6, 3)), [[44,88],[46,80],[48,72],[50,64]])
+        for case in cases:
+            self.assertEqual(len(run.expected(case)), case[2]+1)
+
     def test_stopping_and_anchor_reuse(self):
         manifest = {'ladders': {'height':['a','b','c','d'], 'stages':['a','e','f','g']},
                     'inputs': {s:s for s in 'abcdefg'}}
