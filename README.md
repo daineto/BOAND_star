@@ -22,6 +22,7 @@ included in the repository:
 - [FrozenLake memory diagnostics](docs/frozenlake-memory-diagnostics.md).
 - [FrozenLake calibration follow-up: fronts up to eleven points](docs/frozenlake-calibration-followup.md).
 - [FrozenLake staged-family calibration](docs/frozenlake-calibration-report.md).
+- [FrozenLake family catalog: evaluation aspects, maps and generators](docs/frozenlake-family-catalog.md).
 - [FrozenLake benchmark pilot](docs/frozenlake-pilot-report.md).
 - [Three-point FrozenLake recovery-route evaluation](docs/frozenlake-recovery-report.md).
 - [Serial Pareto-front scaling: proof and embedding diagnostics](docs/serial-tradeoff-report.md).

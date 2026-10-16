@@ -102,6 +102,9 @@ investigate mismatches and document any intentional semantic revision.
 
 ## Performance improvement loop
 
+Before resuming algorithm optimization, consult `docs/algorithm-roadmap.md`
+for deferred candidates and the evidence motivating them.
+
 Use profiling to identify bottlenecks, including search code, data structures
 and preprocessing. State a concrete hypothesis and implement one focused
 optimization per attempt. Use the journal smoke suite as the correctness gate

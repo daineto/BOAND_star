@@ -7,6 +7,57 @@ Costs below are `(best, worst)` for proper strong or strong-cyclic policies;
 cyclic worst cost is infinity. A stage is one repeated room or route-choice
 section, connected to the next through a constrained corridor.
 
+## What the families let us evaluate
+
+The pilot now supports complementary controlled studies, rather than a single
+notion of “larger problem.” The main question and the observation to report
+should be explicit for each sweep:
+
+| Evaluation aspect | Best construction / parameter sweep | What to hold fixed | What to measure |
+|---|---|---|---|
+| Pareto-front cardinality | Staircase stage count k | Staircase size n | Completion coverage/time, time to each new nondominated pair, generated/expanded policies and memory; front has exactly k+1 points. |
+| Difficulty with unchanged optimal costs | Width-five open-room height h≥5, one stage | Width, ports, stage count and local front `(6,20),(7,15)` | Search work, first-policy/completion time and memory; additional height does not change the answer. |
+| Cost levels and magnitude of the tradeoff | Corner-bypass height h | Stage count k | Returned cost pairs and the best-cost sacrifice required to reduce worst cost, alongside search effort. |
+| Combined front-size and cost scaling | Corner-bypass h and k, one sweep at a time | Hold h while varying k, then hold k while varying h | Front cardinality, cost-pair changes and resource boundaries. This is the most flexible single construction, but currently has a short completed stage sweep. |
+| Open interiors and composition | Repeated 3×4 open rooms | Local layout and corridor interfaces | Cost/front composition and frontier growth in an open geometry; compare with narrow staircase stages without claiming matched intrinsic difficulty. |
+| Finite versus cyclic guarantees | Recovery rooms, height and tail choice | Shared recovery geometry | Whether policies are proper, finite/infinite worst cost, and which tradeoffs the planner returns. |
+| Heterogeneous local choices | Mixed A/B rooms | A/B geometry and connector rules | Which combinations remain nondominated; heterogeneous stages need not multiply front cardinality. |
+| Singleton and failure controls | Top-entry, open, staggered, random and barrier layouts | Explicit dimensions and seed | Correct handling of singletons, obstacles, pits and unsolvability; no broad front-size promise. |
+
+These parameters do not isolate all computational effects. More stages also
+increase map and policy size; greater height adds states and possible policy
+assignments. Report the proved cost/front relationship separately from observed
+runtime scaling. The families preserve movement semantics but do not all have
+the same local geometry or boundary ports.
+
+### What the calibration supports today
+
+The [first calibration](frozenlake-calibration-report.md) and
+[follow-up](frozenlake-calibration-followup.md) provide 15 distinct instances
+completed by both native heuristics under 600 seconds and 6,000,000 KB per job.
+They span two to eleven Pareto points and search times from milliseconds to
+about two minutes. These are single-run calibrations, not repeated timing wins.
+
+- **Staircase:** ten stages completed with eleven Pareto points in about
+  56 seconds of search. It offers the broadest verified completed front sweep.
+- **Corner bypass:** single-stage height nine completed in about 124 seconds;
+  height-four two-stage rooms completed with three points. Three/four stages
+  hit the memory limit, so a general formula does not imply feasible computation
+  of every generated front.
+- **Width-five open rooms:** one stage completed through height six; tested
+  heights seven/eight and two-stage rooms at heights four/five exhausted memory.
+  The height≥5 invariant-cost sweep remains distinct from the height-four costs.
+- **Quality comparison:** PRP returned proper cyclic policies with minimum best
+  cost but infinite worst cost on all calibrated cases; every one is dominated
+  by a finite reference policy with the same best cost. These families currently
+  challenge BOAND* more than PRP's satisficing search.
+
+The follow-up proposes a twelve-instance subset, not a finalized paper suite.
+Memory-limited cases are resource failures, not unsolvability. The separate
+[memory diagnosis](frozenlake-memory-diagnostics.md) motivates a
+[deferred compact-policy-storage attempt](algorithm-roadmap.md) when algorithm
+work resumes; it does not change the benchmark definitions.
+
 ## Family summary
 
 | Family / common command name | Parameters | Quality and difficulty controls | Evidence and limitations |
@@ -17,7 +68,7 @@ section, connected to the next through a constrained corridor.
 | Staged open rooms / `open-rooms` | Width ≥2, height ≥3, stages ≥1 | General geometry generator. The verified 3×4 room has two points; repeating it gives k+1 points. Arbitrary dimensions may instead yield a singleton or only cyclic policies. | [Composition](open-room-composition.md), [generator guide](frozenlake-room-generator.md). |
 | Height-invariant-cost open rooms / `open-rooms --width 5` | Height h≥5; stages k≥1 | Local front `(6,20), (7,15)` is independent of height. Stage count gives k+1 points. Increasing height added substantial BOAND* effort in probes, while PRP remained largely unaffected. This is a distinct benchmark use of the open-room geometry. | [Width-five proof and measurements](frozenlake-width5-family.md), [PRP checks](prp-width5-report.md). Timing is measured evidence, not a monotonic runtime theorem. |
 | Mixed open rooms / `mixed-rooms` | Sequence of A=3×4 and B=5×4 | Heterogeneous control. Two choices per room do not imply all combinations have distinct nondominated costs; AB has three points rather than four. | [Follow-up report](open-room-followup-report.md); no general front-size formula for arbitrary sequences. |
-| Corner with outside bypass / `corner-bypass` | Height h≥4; stages k≥1 | Exactly k+1 finite points. Height increases costs and the best-cost sacrifice between the two local choices. Combines the two intended scaling controls. | [Construction, proof and checks](frozenlake-corner-ports.md). Open 3-column core plus separating wall and outside bypass, not a fully open 5-column room. Independent/compositional checks cover more cases than completed BOAND* runs; larger probes include timeouts. |
+| Corner with outside bypass / `corner-bypass` | Height h≥4; stages k≥1 | Exactly k+1 finite points. Height increases costs and the best-cost sacrifice between the two local choices. Combines the two intended scaling controls. | [Construction, proof and checks](frozenlake-corner-ports.md). Open 3-column core plus separating wall and outside bypass, not a fully open 5-column room. Independent/compositional checks cover more cases than completed BOAND* runs; calibration exposes memory-limited larger cases. |
 | Top-entry control / `top-entry` | Height ≥3; width fixed at 5 | For h≥4, singleton `(ceil(h/2)+4,h+9)`; height 3 has `(6,∞)`. Useful control, not a growing-front family. | [Certificate and PRP report](frozenlake-top-entry-report.md). |
 | Other controls / `open`, `staggered`, `random`, `barrier` | Width, height; random seed | Original pilot controls for singleton fronts, obstacles, pits and unsolvability. No general multi-point guarantee. | [Pilot report](frozenlake-pilot-report.md). Barrier is intended as an unsolvable control at the pilot dimensions, not every possible dimension. |
 
@@ -31,6 +82,92 @@ For reference, the established composition formulas are, with j=0,…,k:
 There can be 2^k combinations of local choices while only k+1 distinct cost
 pairs remain. These formulas concern complete nondominated fronts, not the
 number of policies explored by a planner.
+
+## Visual guide to the families
+
+These are actual generated maps, not schematics or policy graphs. Ice is pale
+blue, walls grey and pits red; **S** is the initial position and **G** the only
+terminal goal. A corridor joins successive stages; an intermediate exit is not
+a separate PDDL goal. Movement may slip one or two tiles according to the
+unchanged original domain. Panel scales can differ. Figures illustrate geometry,
+not new planner runs or independent verification of the pictured instance.
+
+### Original corner rooms — competing costs that scale with height
+
+![Original corner rooms at heights four and six](figures/frozenlake-family-catalog/corner.png)
+
+The adjacent S/G positions permit a short favorable route, while the opposite
+corner obstruction creates competition in worst cost. Height changes the two
+finite cost pairs; this construction itself has no stage-count parameter.
+
+### Recovery routes — cyclic versus two finite alternatives
+
+![Recovery rooms with cyclic and pit tails](figures/frozenlake-family-catalog/recovery.png)
+
+The open upper region provides finite recovery alternatives. The small bottom
+tail changes the shortest proper cyclic option. The red pit is a possible
+failure outcome, not a goal; proper policies must avoid becoming trapped there.
+
+### Narrow staircase stages — front-size scaling
+
+![One and three size-six staircase stages](figures/frozenlake-family-catalog/staircase.png)
+
+Each stage offers a narrow deterministic staircase and a longer slipping detour.
+Repeated choices give k+1 distinct nondominated cost pairs, even though there
+are 2^k local-choice combinations. Staircase size also controls route lengths.
+
+### Open-room stages — composition through constrained corridors
+
+![One and two three-by-four open rooms](figures/frozenlake-family-catalog/open-rooms.png)
+
+Open 3×4 interiors are joined through three-tile ports and bent corridors. The
+interfaces preserve the established composition argument; arbitrary room
+dimensions do not guarantee two local alternatives. Traversal in this layout
+starts on the right and finishes on the left.
+
+### Width-five rooms — more search without changing the optimal costs
+
+![Width-five rooms at heights five and seven](figures/frozenlake-family-catalog/width-five.png)
+
+For h≥5 and these fixed entry/exit rows, the complete local front remains
+`(6,20),(7,15)`. Added upper rows enlarge the search space without changing
+these pairs. The height-seven map is a generated member with a certified family
+formula; its BOAND* calibration failed at the memory limit.
+
+### Mixed open rooms — heterogeneous composition
+
+![An A room connected to a B room](figures/frozenlake-family-catalog/mixed-rooms.png)
+
+A is 3×4 and B is 5×4. In the AB example, A is entered first on the right, then
+B on the left. Local alternatives combine into three nondominated pairs, not
+four; this is a control against assuming independent choices multiply front size.
+
+### Corner bypass — combined cost and front-size control
+
+![One and two height-six corner-bypass stages](figures/frozenlake-family-catalog/corner-bypass.png)
+
+Each stage contains an open three-column corner core, a separating wall and
+an outside one-tile bypass. The separator and external ports are part of the
+construction. Height changes the local tradeoff, while k stages yield k+1
+points. The two-stage height-six picture illustrates the generator and theorem;
+it is not a claim that BOAND* completed that exact instance in calibration.
+
+### Top-entry rooms — singleton control
+
+![Top-entry width-five rooms at heights four and six](figures/frozenlake-family-catalog/top-entry.png)
+
+Moving the entrance to row h−1 removes the competing pair for h≥4: the front
+is a singleton whose costs scale with height. Port placement can therefore
+change front structure even when the room looks similar.
+
+### Other controls — open, staggered, random and barrier maps
+
+![Four original pilot control geometries](figures/frozenlake-family-catalog/controls.png)
+
+All examples use 5×6 maps; random uses seed zero. These demonstrate the four
+supported control generators, not a newly selected collection. The pit barrier
+separates S from G and provides an unsolvable control. Random and staggered
+maps carry no general guarantee about solvability or front cardinality.
 
 ## Uniform generation interface
 
@@ -106,3 +243,15 @@ metadata and hashes, rejection of unused parameters, overwrite refusal and
 absence of output after an oracle limit failure. Existing family/oracle tests
 are also run. No planner, frozen benchmark or campaign definition is changed;
 this organization work does not require a planner campaign.
+
+## Reproducing the illustrations
+
+```bash
+.venv/bin/python -m analysis.frozenlake_family_figures outputs/frozenlake-family-catalog
+```
+
+This renders maps from the common generator, without invoking a planner.
+`figures.json` records exact example parameters, geometry, generated-PDDL hashes
+and generator-source hashes. Reviewed PNG copies are committed under
+`docs/figures/frozenlake-family-catalog/`; source/output hashes are in the figure
+manifest. The existing generator commands and frozen inputs remain unchanged.

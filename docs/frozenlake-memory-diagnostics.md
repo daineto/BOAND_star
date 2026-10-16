@@ -63,6 +63,9 @@ so no popped policy is dominated by a discovered solution. This explains why
 many generated extensions remain live, but does not prove what a stronger
 policy-level heuristic could eliminate.
 
+This is recorded as a deferred task in the [algorithm roadmap](algorithm-roadmap.md)
+for the next algorithm-development round.
+
 ## Recommended next optimization target
 
 Start with compact per-policy representation, especially best/worst bound

@@ -169,6 +169,87 @@
       "sha256": "a77c98dfb6245bf6dac49617cf764696d950aba395d92506b394cdc9c962f87a",
       "generator_source": "outputs/frozenlake-memory-report/draw.py",
       "generator_sha256": "c25e0737dfa13d8dc56dc8609970e3168aedc1163b00b944998b5816cd06523d"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/corner.png",
+      "generated_source": "outputs/frozenlake-family-catalog/corner.png",
+      "sha256": "595ab3964766c27478d9f9896a2c2290bbf33535d314e475385dfcc26d49080e",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/recovery.png",
+      "generated_source": "outputs/frozenlake-family-catalog/recovery.png",
+      "sha256": "9eed31ad92643b4c025938203b51e3d2c76d34c84dba6a4994fdecf3c8e001bd",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/staircase.png",
+      "generated_source": "outputs/frozenlake-family-catalog/staircase.png",
+      "sha256": "3c81d4609dca9fc0ff64c48bb02445d9c3ccdc8743231327e7d461732f16b4dd",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/open-rooms.png",
+      "generated_source": "outputs/frozenlake-family-catalog/open-rooms.png",
+      "sha256": "c4f71b5e2d574f2cecd144f431ea48db16f2d209e36ce6e46f7790e42d614a09",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/width-five.png",
+      "generated_source": "outputs/frozenlake-family-catalog/width-five.png",
+      "sha256": "73d2b502a6823253044a303f0afb0ccb2e381ef154ffab6a29c32dfd8a6003b4",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/mixed-rooms.png",
+      "generated_source": "outputs/frozenlake-family-catalog/mixed-rooms.png",
+      "sha256": "94dba04d1ec612c077265dc6d80b22179c8706dc4de27632b0dd91db3dc70c6b",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/corner-bypass.png",
+      "generated_source": "outputs/frozenlake-family-catalog/corner-bypass.png",
+      "sha256": "d7df6713409adb4c4f793da4abd9d4c38a46a51f6f5b830c219008bc8c4b4a96",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/top-entry.png",
+      "generated_source": "outputs/frozenlake-family-catalog/top-entry.png",
+      "sha256": "b87e822b6738a748abb49cc30adf3f2812eb518cbf7b4264a36a729d9a7668e0",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/frozenlake-family-catalog.md",
+      "figure": "docs/figures/frozenlake-family-catalog/controls.png",
+      "generated_source": "outputs/frozenlake-family-catalog/controls.png",
+      "sha256": "3c376b41dc9f73e2c11e1e4f53b956f4159e6366daa303933779813c8be75042",
+      "generator_source": "analysis/frozenlake_family_figures.py",
+      "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
+      "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     }
   ]
 }
