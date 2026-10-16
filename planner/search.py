@@ -341,102 +341,130 @@ def boand_star(
     expansions = 0
     generations = 0
     start_time = time.time()
-    # Loop until the open list is empty
-    while open_list:
-        # Get the policy with the lowest f value
-        f_value, current_policy = heapq.heappop(open_list)
-        it += 1
+    progress = None
+    if os.environ.get('BOAND_PROGRESS') == '1':
+        from .progress import SearchProgress
+        progress = SearchProgress(Path(solution_folder)/f'{pname}.progress.jsonl')
+    counters = dict.fromkeys(('pruned_dead_end','pruned_no_escape','pruned_bound','popped_dominated'),0)
+    counters['enqueued'] = 1
+    def snapshot(event):
+        progress.write(event,open_list,it,expansions,generations,max_open,counters,
+                       {'successors':successors_for_state,'dead_end':action_has_dead_end,
+                        'outcomes':task.policy_outcomes,'heuristic':cp_heuristic.evaluate},task)
+    try:
+        # Loop until the open list is empty
+        while open_list:
+            if progress is not None and it % 1024 == 0 and progress.due():
+                snapshot('progress')
+            # Get the policy with the lowest f value
+            f_value, current_policy = heapq.heappop(open_list)
+            it += 1
 
-        # Pruning non-Pareto solutions
-        if f_value[0] >= pareto_f[0] and f_value[1] >= pareto_f[1]:
-            continue
+            # Pruning non-Pareto solutions
+            if f_value[0] >= pareto_f[0] and f_value[1] >= pareto_f[1]:
+                if progress is not None: counters['popped_dominated'] += 1
+                continue
 
-        # CLOSED LIST SEEMS UNNECESSARY
-        # hashable_strategy = frozenset(current_policy.strategy.items())
-        # if hashable_strategy in closed_list:
-        #     repeated += 1
-        #     pass # Add a breakpoint here to see hits
-        # closed_list.add(hashable_strategy)
+            # CLOSED LIST SEEMS UNNECESSARY
+            # hashable_strategy = frozenset(current_policy.strategy.items())
+            # if hashable_strategy in closed_list:
+            #     repeated += 1
+            #     pass # Add a breakpoint here to see hits
+            # closed_list.add(hashable_strategy)
 
 
-        # Check if the policy is closed
-        if current_policy.is_closed():
-            # If closed and proper, it is a solution
-            if current_policy.is_proper(task):
-                pareto_frontier += [current_policy]
-                pareto_f = (f_value[0], f_value[1])
+            # Check if the policy is closed
+            if current_policy.is_closed():
+                # If closed and proper, it is a solution
+                if current_policy.is_proper(task):
+                    pareto_frontier += [current_policy]
+                    pareto_f = (f_value[0], f_value[1])
 
-                elapsed_time = time.time() - start_time
-                if len(pareto_frontier) == 1 and os.environ.get("BOAND_TIMING_EVENTS") == "1":
-                    print("BOAND first proper policy", flush=True)
+                    elapsed_time = time.time() - start_time
+                    if len(pareto_frontier) == 1 and os.environ.get("BOAND_TIMING_EVENTS") == "1":
+                        print("BOAND first proper policy", flush=True)
 
-                if not current_policy.strategy:
-                    # The terminal root needs no action. In particular, avoid
-                    # Pyperplan LM-cut's infinite estimate for an empty goal.
-                    f_best = f_worst = 0
+                    if not current_policy.strategy:
+                        # The terminal root needs no action. In particular, avoid
+                        # Pyperplan LM-cut's infinite estimate for an empty goal.
+                        f_best = f_worst = 0
+                    else:
+                        f_best = best_heuristic.get_f_value(current_policy)
+                        f_worst = worst_heuristic.get_f_value(current_policy)
+
+                    stats["best"] += [f_best]
+                    stats["worst"] += [f_worst]
+                    stats["size"] += [len(current_policy.strategy)]
+                    stats["time"] += [elapsed_time]
+                    stats["iterations"] += [it]
+                    stats["expansions"] += [expansions]
+                    stats["generations"] += [generations]
+                    stats["max_open"] += [max_open]
+
+
+                    write_solution(current_policy, len(pareto_frontier),pname, solution_folder, task=task)
+                    write_stats(stats, pname, solution_folder)
+
+                # Closed policies cannot be expanded
+                continue
+
+            ### EXPANSION ###
+            expansions += 1
+            # Select a state from Out~(current_policy)
+            state = selector.select_pending_state(current_policy, cp_heuristic)
+
+            nondet_action_to_successors, nondet_to_det_action = successors_for_state(state)
+
+            for (nondet_action,successors) in nondet_action_to_successors.items():
+                # All queued parents retain escape routes; reject the extension
+                # before copying policy containers or computing graph bounds.
+                generations += 1
+                # Strong-cyclic solutions must handle every outcome. A successor
+                # with infinite admissible classical h cannot reach a goal.
+                if action_has_dead_end(state, nondet_action):
+                    if progress is not None: counters['pruned_dead_end'] += 1
+                    continue
+                if not extension_has_escape(current_policy, state, successors, task):
+                    if progress is not None: counters['pruned_no_escape'] += 1
+                    continue
+                # Create new_policy by extending current_policy
+                # Extension: map tile to action
+                new_policy = extend_policy(current_policy, state, nondet_action, nondet_to_det_action[nondet_action], nondet_action_to_successors[nondet_action], task)
+
+                # Calculate new_policy's f-value
+                if joint_bounds:
+                    f_best, f_worst, f_size = compute_f_value(new_policy, task, cp_heuristic)
                 else:
-                    f_best = best_heuristic.get_f_value(current_policy)
-                    f_worst = worst_heuristic.get_f_value(current_policy)
+                    f_best = best_heuristic.get_f_value(new_policy)
+                    f_worst = worst_heuristic.get_f_value(new_policy)
+                    f_size = size_heuristic.get_f_value(new_policy)
 
-                stats["best"] += [f_best]
-                stats["worst"] += [f_worst]
-                stats["size"] += [len(current_policy.strategy)]
-                stats["time"] += [elapsed_time]
-                stats["iterations"] += [it]
-                stats["expansions"] += [expansions]
-                stats["generations"] += [generations]
-                stats["max_open"] += [max_open]
+                # Uncomment to discard weak policies
+                if f_worst == math.inf or f_size == math.inf:
+                    if progress is not None: counters['pruned_bound'] += 1
+                    continue
 
+                # Uncomment to discard cyclic policies
+                # if new_policy.cyclic:
+                #     continue
 
-                write_solution(current_policy, len(pareto_frontier),pname, solution_folder, task=task)
-                write_stats(stats, pname, solution_folder)
+                # Add the child to the open list
+                openListSorter.push(open_list,f_best,f_worst,f_size,new_policy)
+                if progress is not None: counters['enqueued'] += 1
+                # heapq.heappush(open_list, ((f_best,f_worst,f_close),new_policy)) # BEST then WORST
+                # heapq.heappush(open_list, ((f_worst,f_best,f_close),new_policy)) # WORST then BEST
 
-            # Closed policies cannot be expanded
-            continue
+            max_open = max(max_open, len(open_list))
 
-        ### EXPANSION ###
-        expansions += 1
-        # Select a state from Out~(current_policy)
-        state = selector.select_pending_state(current_policy, cp_heuristic)
-
-        nondet_action_to_successors, nondet_to_det_action = successors_for_state(state)
-
-        for (nondet_action,successors) in nondet_action_to_successors.items():
-            # All queued parents retain escape routes; reject the extension
-            # before copying policy containers or computing graph bounds.
-            generations += 1
-            # Strong-cyclic solutions must handle every outcome. A successor
-            # with infinite admissible classical h cannot reach a goal.
-            if action_has_dead_end(state, nondet_action):
-                continue
-            if not extension_has_escape(current_policy, state, successors, task):
-                continue
-            # Create new_policy by extending current_policy
-            # Extension: map tile to action
-            new_policy = extend_policy(current_policy, state, nondet_action, nondet_to_det_action[nondet_action], nondet_action_to_successors[nondet_action], task)
-
-            # Calculate new_policy's f-value
-            if joint_bounds:
-                f_best, f_worst, f_size = compute_f_value(new_policy, task, cp_heuristic)
-            else:
-                f_best = best_heuristic.get_f_value(new_policy)
-                f_worst = worst_heuristic.get_f_value(new_policy)
-                f_size = size_heuristic.get_f_value(new_policy)
-
-            # Uncomment to discard weak policies
-            if f_worst == math.inf or f_size == math.inf:
-                continue
-
-            # Uncomment to discard cyclic policies
-            # if new_policy.cyclic:
-            #     continue
-
-            # Add the child to the open list
-            openListSorter.push(open_list,f_best,f_worst,f_size,new_policy)
-            # heapq.heappush(open_list, ((f_best,f_worst,f_close),new_policy)) # BEST then WORST
-            # heapq.heappush(open_list, ((f_worst,f_best,f_close),new_policy)) # WORST then BEST
-
-        max_open = max(max_open, len(open_list))
+        if progress is not None:
+            snapshot('complete')
+    except MemoryError:
+        if progress is not None:
+            snapshot('memory_error')
+        raise
+    finally:
+        if progress is not None:
+            progress.close()
 
     elapsed_time = time.time() - start_time
 
