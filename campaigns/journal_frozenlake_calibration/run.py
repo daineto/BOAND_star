@@ -116,13 +116,14 @@ def job(directory, configuration, entry, prior=None):
         folder.mkdir(parents=True)
         reused = None
     domain, problem = entry['domain_path'], entry['problem_path']
+    timeout_seconds = entry.get('timeout_seconds',600)
     if configuration == 'PRP':
-        command = [str(DEFAULT_PLANNER), domain, problem, *ExternalConfiguration().flags]
+        command = [str(DEFAULT_PLANNER), domain, problem, *ExternalConfiguration().flags[:-1], str(timeout_seconds)]
     else:
         command = [sys.executable, str(ROOT/'planner/planner.py'), domain, problem, str(folder),
                    '-m','bw','-ch',configuration,'-bh','MinSum','-wh','MaxSum','-sh','Delta',
                    '-s','largestg','--backend','downward-direct']
-    request = {'folder': str(folder), 'command': command, 'timeout_seconds': 600, 'memory_kb': 6000000}
+    request = {'folder': str(folder), 'command': command, 'timeout_seconds': timeout_seconds, 'memory_kb': 6000000}
     if not reused:
         atomic_json(folder/'request.json', request)
     env = dict(os.environ, BOAND_TIMING_EVENTS='1', PYTHONPATH=str(ROOT), PYTHONHASHSEED='0')
@@ -143,7 +144,7 @@ def job(directory, configuration, entry, prior=None):
         if len(policies) != len(solutions):
             raise ValueError(f'Export/statistics mismatch: {folder}')
         replay['policies'] = [[str(p),[s['best'],s['worst']]] for p,s in zip(policies,solutions)]
-        if row['complete'] and sorted(row['costs']) != sorted(entry['expected_front']):
+        if row['complete'] and entry.get('check_expected_front',True) and sorted(row['costs']) != sorted(entry['expected_front']):
             raise ValueError(f'Incorrect completed front: {folder}')
         module = 'analysis.frozenlake_replay_job' if entry.get('original_pddl_replay') or entry['case'][0] == 'staircase' else 'analysis.replay_job'
         has_export = bool(policies)
