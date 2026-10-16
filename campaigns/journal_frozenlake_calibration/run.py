@@ -146,7 +146,7 @@ def job(directory, configuration, entry, prior=None):
         replay['policies'] = [[str(p),[s['best'],s['worst']]] for p,s in zip(policies,solutions)]
         if row['complete'] and entry.get('check_expected_front',True) and sorted(row['costs']) != sorted(entry['expected_front']):
             raise ValueError(f'Incorrect completed front: {folder}')
-        module = 'analysis.frozenlake_replay_job' if entry.get('original_pddl_replay') or entry['case'][0] == 'staircase' else 'analysis.replay_job'
+        module = entry.get('replay_module') or ('analysis.frozenlake_replay_job' if entry.get('original_pddl_replay') or entry['case'][0] == 'staircase' else 'analysis.replay_job')
         has_export = bool(policies)
     else:
         module, has_export = 'analysis.prp_replay', (folder/'policy.out').exists()

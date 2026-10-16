@@ -46,3 +46,18 @@ replay live under `runs/journal_domain_screening/`. The final check rejects
 source, PRP or input changes during execution. Completed fronts on the unknown
 four-block cases are planner findings, not independently certified references.
 Do not modify the planner while a run is active. Preserve failures and controls.
+
+Runner revision 2 replays BOAND exports through
+`analysis.original_pddl_replay_job`: omitted grounded-irrelevant facts do not
+have to match the legacy grounder's exact state keys. It interprets exported
+positive/complement literals to select an action, then checks its applicability,
+all outcomes, goals, properness and costs on full original-PDDL states. The
+inactive-truck candidate exposed this difference (`truck-at s` was pruned from
+the native export). Its policies matched independent exact costs and passed
+original-PDDL replay; no planner bug was demonstrated. Missing/inapplicable
+choices or improper regions remain errors.
+
+`--reuse-prior-run PATH` reuses saved executions only after checking original
+planner hashes, PRP provenance, input hashes, time limits and expected fronts.
+Copied artifacts keep their original requests and record `reused_from`; all
+exports are replayed again. Historical failed replay evidence is preserved.
