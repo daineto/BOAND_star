@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "generator_version": 1,
+  "family": "recovery",
+  "parameters": {
+    "height": 5,
+    "tail": "pit"
+  },
+  "reference": {
+    "status": "not_evaluated"
+  },
+  "scope": "Exploratory candidate; not a frozen selection or planner evaluation.",
+  "cost_encoding": "null front means unknown; string infinity means unbounded worst cost",
+  "sources": {
+    "experiment_support/benchmark_generators/frozenlake.py": "cf6bcc841fbbe632ee0d52cf46e145c142e0b37ab58a5d4729044a1b652a4777",
+    "experiment_support/benchmark_generators/frozenlake_corner_ports.py": "051f53707febc19cee47dff35dc7808081e2429c40496d4a73f2ba20046154c4",
+    "experiment_support/benchmark_generators/frozenlake_family.py": "7942850098aba7891186c13ccb0a626b17d47b8d25b57c30589a4402bf69c353",
+    "experiment_support/benchmark_generators/frozenlake_open_followup.py": "73b0229386b8d69b082af2ece55b9c6441fc6add6a738f904edcf2dd39d01544",
+    "experiment_support/benchmark_generators/frozenlake_open_rooms.py": "00bc6d4708131291e69c7c06a6940159ecd987e9065dd0f24d1eb6e10ae2bd8b",
+    "experiment_support/benchmark_generators/frozenlake_recovery.py": "93b4a60c70f769451ca9be785e5708295e6e9b941ae303db6101a85c987fb004",
+    "experiment_support/benchmark_generators/frozenlake_rooms.py": "202529af12bc679eac23fe8d597fad67891684e90c1ad8d8968740d6bf0fa54a",
+    "experiment_support/benchmark_generators/frozenlake_stage_scaling.py": "f22695cb7324991e6222aecfb045a7893c1d22f89396b23e01e36721c6292ba5",
+    "experiment_support/benchmark_generators/frozenlake_stages.py": "34a12479314a46eb2154fc4cff71d34729e6d168c87a7afcef3bf0241321f1c2"
+  },
+  "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+  "instances": [
+    {
+      "instance": "recovery-h5-pit",
+      "family": "recovery-routes",
+      "width": 3,
+      "height": 5,
+      "tail": "pit",
+      "start": [
+        0,
+        2
+      ],
+      "goal": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0,
+          "pit"
+        ],
+        [
+          0,
+          1,
+          "ice"
+        ],
+        [
+          0,
+          2,
+          "ice"
+        ],
+        [
+          0,
+          3,
+          "ice"
+        ],
+        [
+          0,
+          4,
+          "ice"
+        ],
+        [
+          1,
+          0,
+          "wall"
+        ],
+        [
+          1,
+          1,
+          "ice"
+        ],
+        [
+          1,
+          2,
+          "ice"
+        ],
+        [
+          1,
+          3,
+          "ice"
+        ],
+        [
+          1,
+          4,
+          "ice"
+        ],
+        [
+          2,
+          0,
+          "wall"
+        ],
+        [
+          2,
+          1,
+          "wall"
+        ],
+        [
+          2,
+          2,
+          "ice"
+        ],
+        [
+          2,
+          3,
+          "ice"
+        ],
+        [
+          2,
+          4,
+          "wall"
+        ]
+      ],
+      "front": null,
+      "pddl_sha256": "63d59232a868edc738371585da7638e84780d9a37a0f1ff8937362dce8fd5643",
+      "generator_instance": "recovery-3x5-pit"
+    }
+  ],
+  "collection_transform": {
+    "authoring_source": "campaigns/journal_tradeoffs/freeze_diversity.py",
+    "sha256": "5740031d250e4ff51153d88c82590e8e578eea9bd7479f7f5ff40c608a43dc8e",
+    "operation": "Rename problem/file to stable collection identity before freezing"
+  }
+}

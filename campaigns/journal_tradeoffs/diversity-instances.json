@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "campaign_id": "journal_tradeoffs",
+  "dataset_version": "2-diversity",
+  "instances": [
+    {
+      "domain": "frozenlake",
+      "instance": "corner-h4",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/corner-h4/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/corner-h4/corner-h4.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "d825f24e00b43afbd9531d1dbd0103aba0da32aa494d2c6dbf4022e8426ee92d"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "corner-h8",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/corner-h8/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/corner-h8/corner-h8.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "0f3173359b46921dd13ed5c76510a401366de6a8438b098967621faa71fa2877"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "recovery-h5-cyclic",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-cyclic/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-cyclic/recovery-h5-cyclic.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "fd00d92b5d443eab4161295e7d215a319cb71c0096e6c72c14706717eecb5b84"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "recovery-h5-pit",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-pit/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/recovery-h5-pit/recovery-h5-pit.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "63d59232a868edc738371585da7638e84780d9a37a0f1ff8937362dce8fd5643"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-a-k1",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k1/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k1/open-a-k1.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "e1d430cdef48b17dca05ba510e393d4844e6c7b4b033b17e2cbacf9055ef138c"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-a-k4",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k4/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/open-a-k4/open-a-k4.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "426d1459fd0c54eb61495e19afcadcd3f781a05fcc7054fd8c4ad2a821acb2cc"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-w5-h5",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h5/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h5/open-w5-h5.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "f54aa83445cba0b84f60b939742a5cb79b62424b75a536d2a140b8604862c662"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "open-w5-h6",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h6/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/open-w5-h6/open-w5-h6.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "7f3ec8b5f54164c6e0b0f71cfa5685ea2be95ed823fe8290f386c8caf1a01b91"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "bypass-h7-k1",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h7-k1/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h7-k1/bypass-h7-k1.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "f8a93832ed2b20ec323f08161409eb230a4e3595e241bb7f35a4246ab9f7223a"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "bypass-h9-k1",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h9-k1/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h9-k1/bypass-h9-k1.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "747226bbccc12e35dfde6b54748d7a7cfeafa530c46f43ac519eda69786f9278"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "bypass-h4-k2",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h4-k2/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/bypass-h4-k2/bypass-h4-k2.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "45b2d312c8aa9779e9d6bca16297043aad97a1089a1598b4b098d47dc0224e5b"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "staircase-n6-k3",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k3/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k3/staircase-n6-k3.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "3a36a646fbcdabfec8c1f6b6a32431a5a739c64c0302a918439bd26d05f317cf"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "staircase-n6-k10",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k10/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/staircase-n6-k10/staircase-n6-k10.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "3eff92cad3eeb2b0c2687ea4d0b7d18cabac9e1e503f9fc5734b061247eba3c5"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "top-entry-h6",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/top-entry-h6/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/top-entry-h6/top-entry-h6.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "9ba55aebb7508d083ff0a89dedbc0aa948fdbed9662ac29a83d9b4e714a187b2"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "barrier-5x5",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/barrier-5x5/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/barrier-5x5/barrier-5x5.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "272af4e5487d91562f78d540f6d342f010a24e7c1257a9916da32aea65cd66cd"
+    },
+    {
+      "domain": "frozenlake",
+      "instance": "hard-open-w5-h4-k2",
+      "domain_path": "benchmarks/journal_tradeoffs/diversity_v2/hard-open-w5-h4-k2/domain.pddl",
+      "problem_path": "benchmarks/journal_tradeoffs/diversity_v2/hard-open-w5-h4-k2/hard-open-w5-h4-k2.pddl",
+      "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "problem_sha256": "8640d4d802580018657d0f07cf4abcab1f7fc8e528d918820a50b069c1346272"
+    }
+  ]
+}

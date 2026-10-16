@@ -43,6 +43,14 @@ and four workers. Its `smoke` profile checks the three exact examples; its
 `pilot` profile evaluates all candidates. The adaptive supplementary collection
 is outside that manifest. Neither collection is a finalized paper selection,
 and neither replaces the fixed journal development profiles.
+`journal_tradeoffs` definition 2 is the fixed 16-instance FrozenLake diversity
+suite in `benchmarks/journal_tradeoffs/diversity_v2/`, separate from definition 1.
+Use `campaigns.journal_tradeoffs.diversity_run` for the approved three-planner
+comparison (48 jobs, 600 seconds/job, 6,000,000 KB/job, four workers).
+Keep all selected instances, distinguish the known-solvable resource-limited tier
+from the unsolvable control, and keep future scalability sweeps separate.
+See `campaigns/journal_tradeoffs/diversity-README.md`.
+
 Keep historical run paths intact as provenance; verified manifest migration
 records support result analysis, not resuming executions under changed paths.
 

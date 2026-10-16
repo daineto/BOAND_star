@@ -1,5 +1,8 @@
 # Journal trade-off benchmark pilot (definition 1)
 
+The separate [definition-2 FrozenLake diversity suite](diversity-README.md)
+provides the approved fixed mixed collection; commands below retain pilot meaning.
+
 This campaign evaluates exploratory inputs for a future journal benchmark. It
 does not replace ICAPS 2025 or change the journal development smoke/performance
 selections. The pilot candidate manifest is fixed for reproducibility; the final

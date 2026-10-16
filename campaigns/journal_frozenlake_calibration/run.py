@@ -107,8 +107,9 @@ def prepare(directory, prior=None, definition=1):
 
 
 def job(directory, configuration, entry, prior=None):
-    folder = directory/'jobs'/configuration/key(entry['case'])
-    reused = prior/'jobs'/configuration/key(entry['case']) if prior else None
+    identity = entry.get('identity', key(entry['case']))
+    folder = directory/'jobs'/configuration/identity
+    reused = prior/'jobs'/configuration/identity if prior else None
     if reused and (reused/'execution.json').exists():
         shutil.copytree(reused, folder)
     else:
@@ -129,7 +130,7 @@ def job(directory, configuration, entry, prior=None):
         subprocess.run([sys.executable,'-m','experiment_support.external_job',str(folder/'request.json'),
                         str(folder/'execution.json')], env=env, check=True)
     execution = json.loads((folder/'execution.json').read_text())
-    row = {'configuration': configuration, 'instance': key(entry['case']), 'execution': execution,
+    row = {'configuration': configuration, 'instance': identity, 'execution': execution,
            'expected_front': entry['expected_front'], 'folder': str(folder), 'reused_from': str(reused) if reused else None}
     replay = {'domain_path': domain, 'problem_path': problem, 'folder': str(folder), 'memory_kb': 6000000}
     if configuration != 'PRP':
@@ -144,7 +145,7 @@ def job(directory, configuration, entry, prior=None):
         replay['policies'] = [[str(p),[s['best'],s['worst']]] for p,s in zip(policies,solutions)]
         if row['complete'] and sorted(row['costs']) != sorted(entry['expected_front']):
             raise ValueError(f'Incorrect completed front: {folder}')
-        module = 'analysis.frozenlake_replay_job' if entry['case'][0] == 'staircase' else 'analysis.replay_job'
+        module = 'analysis.frozenlake_replay_job' if entry.get('original_pddl_replay') or entry['case'][0] == 'staircase' else 'analysis.replay_job'
         has_export = bool(policies)
     else:
         module, has_export = 'analysis.prp_replay', (folder/'policy.out').exists()
