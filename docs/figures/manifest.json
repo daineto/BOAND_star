@@ -161,6 +161,14 @@
       "sha256": "a778515ce5ebbc1700b8a28dcd03da3988676f83d14c4715ee0debb6299ad00e",
       "generator_source": "outputs/corner-bypass-validation/report/draw.py",
       "generator_sha256": "706d07a43ba098182f531531593864d15883639bf8e83bb65a5b1d5a1f38b67c"
+    },
+    {
+      "report": "docs/frozenlake-memory-diagnostics.md",
+      "figure": "docs/figures/frozenlake-memory/frontier-memory.png",
+      "generated_source": "outputs/frozenlake-memory-report/frontier-memory.png",
+      "sha256": "a77c98dfb6245bf6dac49617cf764696d950aba395d92506b394cdc9c962f87a",
+      "generator_source": "outputs/frozenlake-memory-report/draw.py",
+      "generator_sha256": "c25e0737dfa13d8dc56dc8609970e3168aedc1163b00b944998b5816cd06523d"
     }
   ]
 }

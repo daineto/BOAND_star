@@ -33,6 +33,22 @@ class ProgressTests(TestCase):
             self.assertGreater(rows[-1]['estimated_queue_shallow_bytes'],1000)
             self.assertEqual(len(queue),1000)
 
+    def test_search_failure_keeps_counters_and_reraises(self):
+        from unittest.mock import patch
+        from planner.search import boand_star
+        from experiment_support.benchmark_generators.frozenlake import DOMAIN,render,grid
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);problem=folder/'tiny.pddl'
+            problem.write_text(render(grid('open',3,1)))
+            with patch.dict('os.environ',{'BOAND_PROGRESS':'1'}), patch('planner.search.extend_policy',side_effect=MemoryError):
+                with self.assertRaises(MemoryError):
+                    boand_star(str(DOMAIN),str(problem),str(folder),use_selector='largestg')
+            rows=[json.loads(line) for line in (folder/'tiny.progress.jsonl').read_text().splitlines()]
+            self.assertEqual(rows[-1]['event'],'memory_error')
+            self.assertEqual(rows[-1]['generations'],1)
+            self.assertEqual(rows[-1]['expansions'],1)
+            self.assertFalse((folder/'tiny.stats').exists())
+
     def test_empty_complete(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'progress.jsonl';progress=SearchProgress(path)

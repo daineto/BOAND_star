@@ -3283,3 +3283,31 @@ report are retained there. See `docs/prp-performance-timing-report.md` for resul
 Before/after smoke checks both passed 14/14 instances and 14 policies, in
 14.01/14.11 seconds (not a timing improvement claim). Thirteen targeted tests
 passed. Retain the opt-in measurement support; no planner algorithm changed.
+
+### 2026-10-16 — Search memory diagnostics (instrumentation, not an optimization)
+
+Hypothesis: memory-limited two-stage FrozenLake rooms retain many copied policy
+containers rather than many unique planning states. Added opt-in bounded
+`BOAND_PROGRESS=1` snapshots and best-effort MemoryError counters with a released
+2 MiB reserve; normal stats and search order are unchanged. Parent `2545632`,
+instrumentation `017fdc9`; this entry additionally records validation/reporting.
+This is not a performance attempt and has no claimed timing gain.
+
+Before/after smoke passed 14/14 with all policy replays. All non-time stats match
+exactly; suite times 14.07/14.14 seconds are sanity checks, not repeated timing
+comparisons. Raw smoke logs are `outputs/progress-{before,after}-smoke.log`.
+Four diagnostic repeats used two workers, 600 seconds/job, 6,000,000 KB/job,
+seed/hashseed zero, direct hmax and LM-cut at heights four/five, two stages.
+All four reached MemoryError with final counters successfully saved. They
+retain 767k–779k open policies after 1.23m–1.32m generated extensions. Only
+60–70 states are interned; sampled shallow queue storage is about 7.3 KiB per
+retained policy, mostly bound and strategy dictionaries. hmax/LM-cut work is
+nearly identical. Source and input hashes passed after execution.
+
+Raw evidence: `runs/frozenlake_memory/2026-10-16T07-25-58Z/`. Interpretation,
+measurement limitations, settings and figure are in
+`docs/frozenlake-memory-diagnostics.md`. Retain the opt-in instrumentation;
+recommend compact policy storage as the next focused optimization target,
+without excluding future policy-level guidance improvements. Diagnostics are
+sampled, add overhead and may fail under hard kills; no new optimization or
+full campaign was run.
