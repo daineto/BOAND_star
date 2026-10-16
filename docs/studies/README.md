@@ -5,6 +5,12 @@ Read the summaries first for the current state; use the studies below to inspect
 individual measurements, proofs, rejected directions and limitations. Historical
 conclusions apply to the inputs and revisions each report records.
 
+## Other ICAPS domains
+
+| Study | Why consult it |
+|---|---|
+| [Two-point tradeoff screening](domain-diversity/icaps-tradeoff-screen.md) | Witnesses in seven domains, existing finite Elevator/First Responder cases, qualified singleton arguments and unresolved Blocksworld limits |
+
 ## FrozenLake discovery and initial validation
 
 | Study | Why consult it |

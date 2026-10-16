@@ -24,7 +24,7 @@ class OriginalReplayTests(unittest.TestCase):
             policy.write_text('If holds: (car-at s)\nExecute: (move-car-normal s g)\n\n')
             with self.assertRaises(ValueError):replay(request)
 
-    def test_complement_and_improper_loop(self):
+    def test_complement_and_unsafe_export(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);task=p/'problem.pddl';policy=p/'policy.out'
             task.write_text(problem('tiny','tire-truck','s g - location t - tire',
@@ -37,3 +37,15 @@ class OriginalReplayTests(unittest.TestCase):
             self.assertEqual(replay(request)['status'],'valid')
             policy.write_text('If holds: (car-at s)/(not_not-flattire)/(tire-at t s)\nExecute: (move-car-normal s g)\n\n')
             with self.assertRaises(ValueError):replay(request)
+
+    def test_projection_still_rejects_improper_region(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);task=p/'problem.pddl';policy=p/'policy.out'
+            task.write_text(problem('loop','first-response','s - location v - victim u - medical_unit',
+                                    ['medical-unit-at u s','victim-at v s','victim-status v hurt'],
+                                    '(victim-status v healthy)'))
+            policy.write_text('If holds: (victim-at v s)\nExecute: (load-victim u s v)\n\n'
+                              'If holds: (have-victim-in-unit v u)\nExecute: (unload-victim u s v)\n\n')
+            request={'domain_path':str(ROOT/'benchmarks/icaps2025/mod_first_responders/domain.pddl'),
+                     'problem_path':str(task),'policies':[[str(policy),[1,999999]]]}
+            with self.assertRaisesRegex(ValueError,'improper'):replay(request)
