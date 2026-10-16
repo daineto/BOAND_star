@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -40,7 +41,7 @@ def expected(case):
     return [[12*stages-6+j, 31*stages-11-5*j] for j in range(stages+1)]
 
 
-def prepare(directory):
+def prepare(directory, prior=None):
     directory.mkdir(parents=True, exist_ok=False)
     cases = list(dict.fromkeys(c for ladder in LADDERS.values() for c in ladder))
     entries = {}
@@ -57,13 +58,24 @@ def prepare(directory):
                              'problem_path': str(folder/(instance['instance']+'.pddl')),
                              'domain_sha256': digest(folder/'domain.pddl'),
                              'problem_sha256': instance['pddl_sha256']}
+    if prior:
+        old = json.loads((prior/'manifest.json').read_text())
+        if old['prp_provenance'] != provenance(DEFAULT_PLANNER):
+            raise ValueError('Cannot reuse changed PRP')
+        for identity, entry in entries.items():
+            for field in ('domain_sha256','problem_sha256'):
+                if entry[field] != old['inputs'][identity][field]:
+                    raise ValueError('Cannot reuse changed inputs')
+        for relative, sha in old['source_sha256'].items():
+            if relative.startswith('planner/') and digest(ROOT/relative) != sha:
+                raise ValueError('Cannot reuse changed planner')
     sources = sorted({*ROOT.joinpath('planner').glob('*.py'),
                       *ROOT.joinpath('experiment_support/benchmark_generators').glob('frozenlake*.py'),
                       *Path(__file__).parent.glob('*.py'),
                       *(ROOT/p for p in ('experiment_support/external_job.py','analysis/replay_job.py',
                                         'analysis/prp_replay.py','analysis/results.py'))})
     hashes = {str(p.relative_to(ROOT)): digest(p) for p in sources}
-    manifest = {'definition': 1, 'timeout_seconds': 600, 'memory_kb': 6000000,
+    manifest = {'definition': 1, 'runner_revision': 2, 'reuse_prior_run': str(prior) if prior else None, 'timeout_seconds': 600, 'memory_kb': 6000000,
                 'workers': 3, 'seed': 0, 'repetitions': 1,
                 'selection': 'Predeclared adaptive calibration, not a finalized benchmark',
                 'stop_rule': 'Per configuration/axis, skip larger cases after two consecutive resource failures; correctness failures abort.',
@@ -81,9 +93,14 @@ def prepare(directory):
     return manifest
 
 
-def job(directory, configuration, entry):
+def job(directory, configuration, entry, prior=None):
     folder = directory/'jobs'/configuration/key(entry['case'])
-    folder.mkdir(parents=True)
+    reused = prior/'jobs'/configuration/key(entry['case']) if prior else None
+    if reused and (reused/'execution.json').exists():
+        shutil.copytree(reused, folder)
+    else:
+        folder.mkdir(parents=True)
+        reused = None
     domain, problem = entry['domain_path'], entry['problem_path']
     if configuration == 'PRP':
         command = [str(DEFAULT_PLANNER), domain, problem, *ExternalConfiguration().flags]
@@ -92,13 +109,15 @@ def job(directory, configuration, entry):
                    '-m','bw','-ch',configuration,'-bh','MinSum','-wh','MaxSum','-sh','Delta',
                    '-s','largestg','--backend','downward-direct']
     request = {'folder': str(folder), 'command': command, 'timeout_seconds': 600, 'memory_kb': 6000000}
-    atomic_json(folder/'request.json', request)
+    if not reused:
+        atomic_json(folder/'request.json', request)
     env = dict(os.environ, BOAND_TIMING_EVENTS='1', PYTHONPATH=str(ROOT), PYTHONHASHSEED='0')
-    subprocess.run([sys.executable,'-m','experiment_support.external_job',str(folder/'request.json'),
-                    str(folder/'execution.json')], env=env, check=True)
+    if not reused:
+        subprocess.run([sys.executable,'-m','experiment_support.external_job',str(folder/'request.json'),
+                        str(folder/'execution.json')], env=env, check=True)
     execution = json.loads((folder/'execution.json').read_text())
     row = {'configuration': configuration, 'instance': key(entry['case']), 'execution': execution,
-           'expected_front': entry['expected_front'], 'folder': str(folder)}
+           'expected_front': entry['expected_front'], 'folder': str(folder), 'reused_from': str(reused) if reused else None}
     replay = {'domain_path': domain, 'problem_path': problem, 'folder': str(folder), 'memory_kb': 6000000}
     if configuration != 'PRP':
         files = list(folder.glob('*.stats'))
@@ -128,7 +147,10 @@ def job(directory, configuration, entry):
     else:
         validation = {'status':'no_policy'}
     row['validation'] = validation
-    row['resource_failure'] = execution['termination'] in ('timeout','memory_error')
+    stderr = (folder/'stderr.log').read_text()
+    python_memory_error = execution['returncode'] != 0 and any(line.strip() == 'MemoryError' for line in stderr.splitlines())
+    row['termination'] = 'memory_error' if python_memory_error else execution['termination']
+    row['resource_failure'] = row['termination'] in ('timeout','memory_error')
     if configuration != 'PRP' and not row['complete'] and not row['resource_failure']:
         raise ValueError(f'Unexpected BOAND failure: {folder}')
     if configuration == 'PRP' and validation['status'] == 'valid':
@@ -150,7 +172,8 @@ def worker(directory, configuration, manifest):
                 skips.append({'axis':axis,'instance':identity,'reason':'two consecutive resource failures'})
                 continue
             if identity not in seen:
-                seen[identity] = job(directory, configuration, manifest['inputs'][identity])
+                seen[identity] = job(directory, configuration, manifest['inputs'][identity],
+                                     **({'prior':Path(manifest['reuse_prior_run'])} if manifest.get('reuse_prior_run') else {}))
                 rows.append(seen[identity])
                 atomic_json(directory/f'{configuration}-measurements.json', rows)
             failures = failures+1 if seen[identity]['resource_failure'] else 0
@@ -162,10 +185,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory',type=Path, required=True)
     parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--reuse-prior-run',type=Path)
     args = parser.parse_args()
     if os.environ.get('PYTHONHASHSEED') != '0':
         raise ValueError('Set PYTHONHASHSEED=0')
-    manifest = prepare(args.directory.resolve())
+    manifest = prepare(args.directory.resolve(), args.reuse_prior_run.resolve() if args.reuse_prior_run else None)
     print(args.directory.resolve(), flush=True)
     if args.dry_run:
         return

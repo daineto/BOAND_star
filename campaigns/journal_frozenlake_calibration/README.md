@@ -51,3 +51,11 @@ BOAND stats additionally expose first and completion search times and work.
 PRP has no complete-front timing/optimality claim. Peak child RSS is a sampled
 OS high-water metric for a child process, not aggregate memory for a process tree.
 Single measurements locate ranges; they do not establish repeatable speedups.
+
+Runner revision 2 recognizes a terminal Python `MemoryError` as an explicit
+memory failure while preserving the raw generic return code. The initial run
+stopped on this infrastructure classification gap at height seven.
+`--reuse-prior-run PATH` imports saved executions into a fresh run only after
+checking planner sources, PRP provenance and input hashes. Imported artifacts
+retain their original requests/timings and record `reused_from`; policies are
+replayed again. This avoids remeasuring completed or memory-limited jobs.
