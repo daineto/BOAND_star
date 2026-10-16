@@ -6,6 +6,9 @@ heuristics complete the same six distinct inputs, with identical expected
 fronts and search-work counts. PRP solves all 14 inputs with proper cyclic
 policies, each dominated by a finite policy on the reference front.
 
+The [follow-up calibration](frozenlake-calibration-followup.md) adds completed
+fronts up to eleven points and proposes a balanced candidate subset.
+
 ## Main results
 
 | Configuration | Attempted | Complete fronts | Proper exported policies | Memory-limited jobs | Skipped |

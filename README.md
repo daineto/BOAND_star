@@ -19,6 +19,7 @@ included in the repository:
 
 - [Performance improvements and backend migration](docs/performance-report.md).
 - [PRP coverage and solution-quality comparison](docs/prp-comparison-report.md).
+- [FrozenLake calibration follow-up: fronts up to eleven points](docs/frozenlake-calibration-followup.md).
 - [FrozenLake staged-family calibration](docs/frozenlake-calibration-report.md).
 - [FrozenLake benchmark pilot](docs/frozenlake-pilot-report.md).
 - [Three-point FrozenLake recovery-route evaluation](docs/frozenlake-recovery-report.md).
