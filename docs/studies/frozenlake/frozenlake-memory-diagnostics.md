@@ -1,5 +1,7 @@
 # Why the staged open rooms exhaust memory
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The diagnostic repeats point to **copied per-policy storage in a large search
 frontier** as the immediate memory bottleneck. With two width-five rooms,
 BOAND* reaches about 1.2–1.3 million generated extensions and retains about
@@ -7,7 +9,7 @@ BOAND* reaches about 1.2–1.3 million generated extensions and retains about
 Only 60–70 planning states are interned. Switching from native hmax to LM-cut
 does not materially reduce search work on these cases.
 
-![Memory growth and policy-container sizes](figures/frozenlake-memory/frontier-memory.png)
+![Memory growth and policy-container sizes](../../figures/frozenlake-memory/frontier-memory.png)
 
 ## Captured counters at MemoryError
 
@@ -63,7 +65,7 @@ so no popped policy is dominated by a discovered solution. This explains why
 many generated extensions remain live, but does not prove what a stronger
 policy-level heuristic could eliminate.
 
-This is recorded as a deferred task in the [algorithm roadmap](algorithm-roadmap.md)
+This is recorded as a deferred task in the [algorithm roadmap](../../algorithm-roadmap.md)
 for the next algorithm-development round.
 
 ## Recommended next optimization target

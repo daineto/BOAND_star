@@ -124,7 +124,7 @@ def generate():
         figures.append(figure)
 
     # A portable, self-contained PDF report: wrapped narrative followed by figures.
-    narrative=(ROOT/'docs/performance-report.md').read_text()
+    narrative=(ROOT/'docs/milestones/performance-report.md').read_text()
     lines=[]
     for line in narrative.splitlines():
         if line.startswith('!['):continue

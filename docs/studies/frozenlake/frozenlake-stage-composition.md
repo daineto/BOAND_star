@@ -1,5 +1,7 @@
 # Composition theorem for the physical staircase family
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 This argument applies to `frozenlake_stages.grid(k, n)` for positive integer
 `k` and **even `n >= 6`**. It concerns the unchanged ICAPS FrozenLake domain,
 unit action costs, stationary policies and best/worst path costs. It does not

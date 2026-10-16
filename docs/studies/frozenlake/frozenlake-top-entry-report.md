@@ -1,5 +1,7 @@
 # Width-5 FrozenLake rooms with top entry
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 With entry on row h−1 and exit on row 1, the complete Pareto front is a singleton for **every integer height h >= 4**:
 
 ```

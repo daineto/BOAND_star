@@ -1,6 +1,6 @@
 # Open-room composition follow-up (definition 1)
 
-This bounded study supports the [computer-assisted composition argument](../../docs/open-room-composition.md),
+This bounded study supports the [computer-assisted composition argument](../../docs/studies/frozenlake/open-room-composition.md),
 calibrates four copies of room A, and checks a wider heterogeneous negative
 control. Room A is the previous 3×4 open room with three-tile ports. Room B is
 5×4 with the same port rows/lengths and one bottom-right wall (19 ice tiles).
@@ -54,7 +54,7 @@ It is not a proof-assistant formalization.
 All eight searches and all 24 policy replays passed. Four A rooms gave five
 points in about 4.8 seconds of search. AB gave only three points, because one
 mixed choice is dominated, and took about 4.6 seconds. Both heuristics agreed.
-These are single observations. See the [report and figures](../../docs/open-room-followup-report.md).
+These are single observations. See the [report and figures](../../docs/studies/frozenlake/open-room-followup-report.md).
 No larger chain or full suite was run.
 
 Regenerate the report:

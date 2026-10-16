@@ -1,6 +1,6 @@
 """Checked local bounds and composable witnesses for the ported corner family.
 
-The analytic all-height/stage argument is in docs/frozenlake-corner-ports.md.
+The analytic all-height/stage argument is in docs/studies/frozenlake/frozenlake-corner-ports.md.
 All numerical inequalities, policies and interface cuts use original PDDL.
 """
 import argparse

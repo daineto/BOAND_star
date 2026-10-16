@@ -1,5 +1,7 @@
 # Computer-assisted composition proof for identical open rooms
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 For the preserved three-tile-port room A and the declared bent connectors,
 `k >= 1` copies have the complete Pareto front
 

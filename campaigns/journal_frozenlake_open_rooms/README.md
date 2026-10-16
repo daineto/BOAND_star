@@ -55,7 +55,7 @@ General growth beyond the fixed checked cases is not established by this study.
 All ten searches completed and all 24 policies passed original-PDDL replay.
 One/two/three three-tile-port rooms have 2/3/4 finite Pareto points. Search took
 roughly 0.007–0.010, 0.039–0.047 and 1.30 seconds respectively (single observations).
-See the [report and actual maps](../../docs/frozenlake-open-rooms-report.md).
+See the [report and actual maps](../../docs/studies/frozenlake/frozenlake-open-rooms-report.md).
 
 Regenerate the report from the saved validated analyses:
 

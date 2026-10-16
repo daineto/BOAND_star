@@ -1,7 +1,7 @@
 # Physical FrozenLake scaling probes (definition 1)
 
 Four fixed geometric inputs vary stage count and room size separately. The
-[composition proof](../../docs/frozenlake-stage-composition.md) predicts `k+1`
+[composition proof](../../docs/studies/frozenlake/frozenlake-stage-composition.md) predicts `k+1`
 finite Pareto pairs, and complete independent enumeration also verifies every
 frozen reference. Cases are `(k,n)=(4,6),(6,6),(8,6),(4,10)`.
 Existing campaigns, profile selections and input hashes remain unchanged.
@@ -36,7 +36,7 @@ The generic replay default and all previous analyses remain unchanged.
 All eight searches and all 52 policy replays passed. Standard 4-, 6- and 8-stage
 cases took approximately 0.1, 1.1 and 8 seconds of search, respectively, in
 single observations. The four-room size-10 control took 0.24–0.30 seconds and
-retained five Pareto pairs. See the [report and figures](../../docs/frozenlake-scaling-report.md).
+retained five Pareto pairs. See the [report and figures](../../docs/studies/frozenlake/frozenlake-scaling-report.md).
 
 Regenerate the report from saved analysis:
 

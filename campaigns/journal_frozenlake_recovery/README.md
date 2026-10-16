@@ -8,7 +8,7 @@ is changed. The original FrozenLake domain is copied byte for byte.
 constraint. Both dry runs were checked, the four-job smoke gate passed, and all
 20 pilot jobs completed successfully. Every tested instance has three Pareto
 pairs with both heuristics. All 12 smoke and 60 pilot policies passed replay.
-See [the evaluation report](../../docs/frozenlake-recovery-report.md) for fronts,
+See [the evaluation report](../../docs/studies/frozenlake/frozenlake-recovery-report.md) for fronts,
 timings, resource observations and figures.
 
 ## Independently verified base construction

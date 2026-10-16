@@ -1,5 +1,7 @@
 # PRP versus BOAND*: first proper policy and solution quality
 
+> Milestone summary · [Documentation index](../README.md).
+
 The October 10 PRP run covers the same 196 frozen ICAPS instances as the native
 BOAND comparison: **600 seconds per invocation, 6,000,000 KB virtual memory per
 job, four workers and seed 0**. PRP finds **161 independently verified proper
@@ -14,7 +16,7 @@ representation.
 
 ## First proper-policy coverage
 
-![First proper-policy coverage](figures/prp-comparison/first-solution-coverage.png)
+![First proper-policy coverage](../figures/prp-comparison/first-solution-coverage.png)
 
 | Planner | Within 0.1 s | Within 1 s | Within 10 s | Within 60 s | By the 600 s limit |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -58,7 +60,7 @@ replay. It is explicitly labelled reported.
 
 ## Solution quality
 
-![PRP cost pairs versus completed BOAND fronts](figures/prp-comparison/frontier-quality.png)
+![PRP cost pairs versus completed BOAND fronts](../figures/prp-comparison/frontier-quality.png)
 
 | BOAND reference | Paired proper first policies | Paired completed fronts | PRP cost pair on the front | PRP dominated by BOAND |
 | --- | ---: | ---: | ---: | ---: |
@@ -71,7 +73,7 @@ not mean identical policies. None of the verified PRP cost pairs is incomparable
 with or improves a completed front, and none contradicts a completed BOAND
 unsolvability result. Partial BOAND fronts carry no completeness claim.
 
-![Best-cost comparison](figures/prp-comparison/best-cost-comparison.png)
+![Best-cost comparison](../figures/prp-comparison/best-cost-comparison.png)
 
 Points above the diagonal have a higher PRP best cost. Across the 137 positive
 best-cost pairs with LM-cut, PRP's geometric-mean best cost is **1.9% higher**
@@ -153,7 +155,7 @@ BOAND references are the October 9 native run
 local reference `runs/icaps2025/2026-10-07T14-01-07Z-BOAND_bw-c6171249`.
 No BOAND searches were rerun for this comparison.
 
-See [the campaign README](../campaigns/journal_prp_comparison/README.md) for
+See [the campaign README](../../campaigns/journal_prp_comparison/README.md) for
 execution commands. Regenerate this run's numerical report and figures with:
 
 ```bash

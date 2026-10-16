@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "reason": "Separate milestone summaries from supporting studies; original measurements and frozen metadata remain unchanged.",
+  "paths": {
+    "docs/frozenlake-calibration-followup.md": "docs/studies/frozenlake/frozenlake-calibration-followup.md",
+    "docs/frozenlake-calibration-report.md": "docs/studies/frozenlake/frozenlake-calibration-report.md",
+    "docs/frozenlake-corner-ports.md": "docs/studies/frozenlake/frozenlake-corner-ports.md",
+    "docs/frozenlake-diversity-suite.md": "docs/milestones/frozenlake-diversity-suite.md",
+    "docs/frozenlake-family-catalog.md": "docs/milestones/frozenlake-family-catalog.md",
+    "docs/frozenlake-memory-diagnostics.md": "docs/studies/frozenlake/frozenlake-memory-diagnostics.md",
+    "docs/frozenlake-open-rooms-report.md": "docs/studies/frozenlake/frozenlake-open-rooms-report.md",
+    "docs/frozenlake-pilot-report.md": "docs/studies/frozenlake/frozenlake-pilot-report.md",
+    "docs/frozenlake-recovery-report.md": "docs/studies/frozenlake/frozenlake-recovery-report.md",
+    "docs/frozenlake-room-generator.md": "docs/studies/frozenlake/frozenlake-room-generator.md",
+    "docs/frozenlake-scaling-report.md": "docs/studies/frozenlake/frozenlake-scaling-report.md",
+    "docs/frozenlake-stage-composition.md": "docs/studies/frozenlake/frozenlake-stage-composition.md",
+    "docs/frozenlake-stages-report.md": "docs/studies/frozenlake/frozenlake-stages-report.md",
+    "docs/frozenlake-top-entry-report.md": "docs/studies/frozenlake/frozenlake-top-entry-report.md",
+    "docs/frozenlake-width5-family.md": "docs/studies/frozenlake/frozenlake-width5-family.md",
+    "docs/open-room-composition.md": "docs/studies/frozenlake/open-room-composition.md",
+    "docs/open-room-followup-report.md": "docs/studies/frozenlake/open-room-followup-report.md",
+    "docs/performance-report.md": "docs/milestones/performance-report.md",
+    "docs/prp-comparison-report.md": "docs/milestones/prp-comparison-report.md",
+    "docs/prp-open-rooms-report.md": "docs/studies/frozenlake/prp-open-rooms-report.md",
+    "docs/prp-performance-timing-report.md": "docs/studies/comparisons/prp-performance-timing-report.md",
+    "docs/prp-width5-report.md": "docs/studies/frozenlake/prp-width5-report.md",
+    "docs/serial-tradeoff-report.md": "docs/studies/frozenlake/serial-tradeoff-report.md"
+  }
+}

@@ -86,7 +86,7 @@ baseline predates both journal optimizations and migration and used 8 GB/two
 workers, versus the current 6 GB/four workers.
 
 A retrospective report of the recorded optimization rounds and migration is
-maintained in `docs/performance-report.md`. Regenerate its figures, CSV data and
+maintained in `docs/milestones/performance-report.md`. Regenerate its figures, CSV data and
 portable PDF from the preserved measurements without rerunning planners:
 
 ```bash

@@ -1,0 +1,48 @@
+# Supporting studies
+
+These reports preserve the route to the [milestone summaries](../README.md).
+Read the summaries first for the current state; use the studies below to inspect
+individual measurements, proofs, rejected directions and limitations. Historical
+conclusions apply to the inputs and revisions each report records.
+
+## FrozenLake discovery and initial validation
+
+| Study | Why consult it |
+|---|---|
+| [Original pilot](frozenlake/frozenlake-pilot-report.md) | Initial corner families, controls and fixed candidate evaluation |
+| [Recovery routes](frozenlake/frozenlake-recovery-report.md) | Three-point fronts with finite and cyclic alternatives |
+| [Abstract serial tradeoffs](frozenlake/serial-tradeoff-report.md) | Front-size motivation and the limits of the initial embedding |
+| [Physical stages](frozenlake/frozenlake-stages-report.md) | Initial one-to-three-stage rectangular staircase validation |
+
+## Composition arguments and generator details
+
+| Study or technical note | Why consult it |
+|---|---|
+| [Staircase composition](frozenlake/frozenlake-stage-composition.md) | General front formula and boundary-slip argument |
+| [Staircase scaling](frozenlake/frozenlake-scaling-report.md) | Larger stage-count and route-size probes |
+| [Open-room construction](frozenlake/frozenlake-open-rooms-report.md) | Ports and initial connected open rooms |
+| [Open-room composition](frozenlake/open-room-composition.md) | Argument for composing identical rooms |
+| [Open-room follow-up](frozenlake/open-room-followup-report.md) | Four-room validation and heterogeneous AB control |
+| [Parameterized room generator](frozenlake/frozenlake-room-generator.md) | Detailed geometry, limits and earlier generator interface |
+| [Width-five invariant-cost family](frozenlake/frozenlake-width5-family.md) | Why added height leaves the optimal cost pairs unchanged |
+| [Top-entry singleton](frozenlake/frozenlake-top-entry-report.md) | Port-placement control and its certificate |
+| [Corner with outside bypass](frozenlake/frozenlake-corner-ports.md) | Height-dependent costs and composable finite tradeoffs |
+
+## Calibration and diagnosis
+
+| Study | Why consult it |
+|---|---|
+| [First staged calibration](frozenlake/frozenlake-calibration-report.md) | Initial height/stage ladders and resource boundaries |
+| [Calibration follow-up](frozenlake/frozenlake-calibration-followup.md) | Intermediate heights, smaller open rooms and fronts through eleven points |
+| [Policy-frontier memory diagnosis](frozenlake/frozenlake-memory-diagnostics.md) | Generated/retained counts and the evidence for compact policy storage |
+
+## PRP checks and timing boundaries
+
+| Study | Why consult it |
+|---|---|
+| [PRP on open rooms](frozenlake/prp-open-rooms-report.md) | Replayed policy quality and selected policy diagrams |
+| [PRP width-five heights](frozenlake/prp-width5-report.md) | Why extra height did not challenge PRP's satisficing search |
+| [Performance-suite timing comparison](comparisons/prp-performance-timing-report.md) | Startup, internal timers and first-proper-policy measurement limits |
+
+Future rounds belong here until they warrant a consolidated milestone summary.
+Keep all selected instances and failed runs visible in their original study.

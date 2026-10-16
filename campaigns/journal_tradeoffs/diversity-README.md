@@ -83,5 +83,5 @@ worst cost is never a finite quality ratio. PRP internal certification markers
 are not independently saved policy snapshots; only the exported policy is
 replayed. End-to-end first markers include startup, while BOAND completion
 search time excludes preprocessing. No selection is revised after viewing these
-results. See the [family catalog](../../docs/frozenlake-family-catalog.md) for
+results. See the [family catalog](../../docs/milestones/frozenlake-family-catalog.md) for
 visualizations, generators and scientific limits.

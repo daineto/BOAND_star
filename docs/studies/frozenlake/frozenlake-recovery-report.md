@@ -1,5 +1,7 @@
 # FrozenLake recovery-route evaluation
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 All ten recovery-route candidates have a complete **three-point Pareto front**
 in the 2026-10-15 evaluation. Both native heuristics agree, and every emitted
 policy passes original-PDDL replay. The family therefore achieves the pilot's
@@ -55,7 +57,7 @@ third Pareto point after **3.20–3.32 seconds**. The extra search produces a
 finite-worst guarantee and then another finite trade-off, rather than simply
 another policy with the same costs.
 
-![Quality over search time](figures/frozenlake-recovery/quality-over-time.png)
+![Quality over search time](../../figures/frozenlake-recovery/quality-over-time.png)
 
 First-solution coverage alone would hide almost all this work. Benchmark
 evaluation should therefore retain first-proper-policy time, first-strong-policy
@@ -80,7 +82,7 @@ pit variant has two additional generations and one additional iteration; the
 final expansion count is unchanged. At height ten the ice/pit variants generate
 120,299/120,301 policies, with a peak open count of 37,594.
 
-![Recovery-family scaling](figures/frozenlake-recovery/recovery-scaling.png)
+![Recovery-family scaling](../../figures/frozenlake-recovery/recovery-scaling.png)
 
 Search times exclude preprocessing/setup. Backend records separately show
 **0.167–0.268 s** for parsing/compilation/grounding and **0.0258–0.0313 s** for
@@ -122,7 +124,7 @@ develop another recovery-choice mechanism before simply generating more heights.
 
 ## Reproduction and evidence
 
-- Definition and commands: [campaign guide](../campaigns/journal_frozenlake_recovery/README.md).
+- Definition and commands: [campaign guide](../../../campaigns/journal_frozenlake_recovery/README.md).
 - Immutable inputs: `benchmarks/journal_tradeoffs/frozenlake_recovery/`.
 - Smoke: `runs/journal_frozenlake_recovery/2026-10-15T08-07-16Z-smoke-1725c980/`.
 - Pilot: `runs/journal_frozenlake_recovery/2026-10-15T08-08-01Z-pilot-c1e8d238/`.

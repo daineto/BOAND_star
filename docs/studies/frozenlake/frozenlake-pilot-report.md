@@ -1,5 +1,7 @@
 # FrozenLake benchmark pilot
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The pilot found a scalable family with two-point Pareto fronts and meaningful
 search difficulty, plus a small mixed strong/strong-cyclic example. It did not
 find fronts with three or more cost pairs. The results support a more deliberate
@@ -58,7 +60,7 @@ or more pairs.
 | `corner-3x10-s0` | (1, 21), (11, 19) | The same choice remains, with substantially harder search. |
 | `mixed-4x4-s23-a5` | (2, ∞), (3, 3) | A shorter cyclic policy competes with a strong policy. |
 
-![Representative quality mechanisms](figures/frozenlake-pilot/quality-examples.png)
+![Representative quality mechanisms](../../figures/frozenlake-pilot/quality-examples.png)
 
 The corner family scales difficulty while preserving two-point fronts. Its
 finite worst-case advantage remains only two actions as height grows, while
@@ -89,7 +91,7 @@ found in the second search and independently rechecked against BOAND.
 | 3×8 | 2.29 | 2.25 | 42,244 |
 | 3×10 | 95.96 | 95.06 | 1,165,210 |
 
-![Corner scaling](figures/frozenlake-pilot/corner-scaling.png)
+![Corner scaling](../../figures/frozenlake-pilot/corner-scaling.png)
 
 The 3×10 case generated **3,187,387 policies**, with a peak open-list count of
 646,655. Its first Pareto solution appeared after about 33 seconds; the second

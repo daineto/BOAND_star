@@ -1,5 +1,7 @@
 # PRP on the height-scalable width-5 room family
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 PRP remains fast as height increases from 4 through 10. Across three repetitions per height, first-certification search time stays around 12–13 ms. Whole invocation grows from about 77 ms to 112 ms, predominantly outside that search interval. Every export is proper strong cyclic with costs (6, infinity); all 21 reachable outcome graphs are identical and use only local rows 0–2. These measurements give no evidence of a substantial PRP search-difficulty increase over the tested heights.
 
 | Height | Proper exports | Median certification search ms | Search range ms | Median whole invocation ms |

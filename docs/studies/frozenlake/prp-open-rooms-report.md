@@ -1,5 +1,7 @@
 # PRP on verified open-room FrozenLake instances
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The six-case probe on 2026-10-15 found **6/6 proper PRP policies, all strong
 cyclic and none strong**. Every policy attains the minimum best-case cost but
 has infinite worst cost. Every result is dominated by a BOAND* strong policy
@@ -27,7 +29,7 @@ safer alternatives with larger best costs. The minimum-worst point can differ
 from the same-best point; neither should be presented as one policy having all
 component minima. Infinity is never treated as a finite ratio.
 
-![Actual one-room policy graphs](figures/prp-open-rooms/policy-comparison.png)
+![Actual one-room policy graphs](../../figures/prp-open-rooms/policy-comparison.png)
 
 The figure replays the actual exported one-room policies against original PDDL.
 Red edges belong to reachable directed cycles. PRP's policy is proper: every
@@ -46,7 +48,7 @@ infinite worst cost. The BOAND first policy is acyclic.
 | Wider B | 0.0114 | 0.079 | 0.1550 / 0.1555 | 0.2253 / 0.2264 |
 | Mixed AB | 0.0187 | 0.112 | 1.2076 / 1.2139 | 4.5586 / 4.5762 |
 
-![Construction and search observations](figures/prp-open-rooms/construction-times.png)
+![Construction and search observations](../../figures/prp-open-rooms/construction-times.png)
 
 The larger examples show PRP quickly finding a cyclic policy while BOAND spends
 more search effort obtaining a finite-worst policy and the complete front. On
@@ -93,8 +95,8 @@ provide a useful concurrent resource measurement. No memory-limit failure occurr
 ## Provenance
 
 Execution/analysis definitions were frozen at `9b6808a`. The
-[campaign guide](../campaigns/journal_prp_open_rooms/README.md) gives reproduction
-commands. The [reference manifest](../campaigns/journal_prp_open_rooms/references.json)
+[campaign guide](../../../campaigns/journal_prp_open_rooms/README.md) gives reproduction
+commands. The [reference manifest](../../../campaigns/journal_prp_open_rooms/references.json)
 pins existing inputs, complete costs, original BOAND runs and replay hashes.
 
 PRP runs:
@@ -116,7 +118,7 @@ MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_prp_open_rooms
 ```
 
 Reviewed PNG copies and generated-source hashes are registered in the
-[figure manifest](figures/manifest.json).
+[figure manifest](../../figures/manifest.json).
 
 For this family, first-proper-policy coverage alone hides the quality difference:
 both planners cover every case, but PRP returns no finite-worst policy in this

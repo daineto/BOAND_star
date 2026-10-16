@@ -1,5 +1,7 @@
 # FrozenLake staged-family calibration results
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The 2026-10-16 calibration confirms useful height scaling, but the tested
 stage-count ladders encounter the 6 GB job limit quickly. Both BOAND*
 heuristics complete the same six distinct inputs, with identical expected
@@ -64,7 +66,7 @@ suite or making timing comparisons. No follow-up cases were launched here.
 ## Execution and resource observations
 
 Definition and exact commands are in
-[the calibration guide](../campaigns/journal_frozenlake_calibration/README.md).
+[the calibration guide](../../../campaigns/journal_frozenlake_calibration/README.md).
 The study used one measurement per case, seed zero, three configuration
 workers, 600 seconds/invocation and 6,000,000 KB virtual memory/job, with bounded
 replay replacing the planner within a worker. It ran in tmux session

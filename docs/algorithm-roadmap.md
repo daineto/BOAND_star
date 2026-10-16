@@ -13,7 +13,7 @@ about 7.3 KiB of shallow queue/policy storage per retained policy; copied
 `best_costs`, `worst_costs` and `strategy` dictionaries dominate. Native hmax and
 LM-cut reached essentially the same search-work boundary.
 
-See [memory measurements, figure and limitations](frozenlake-memory-diagnostics.md),
+See [memory measurements, figure and limitations](studies/frozenlake/frozenlake-memory-diagnostics.md),
 with raw evidence in `runs/frozenlake_memory/2026-10-16T07-25-58Z/`.
 
 When resuming:

@@ -61,7 +61,7 @@ def generate(output,height,stages,verify=False,seconds=20,max_nodes=1000000):
     if output.exists():raise FileExistsError(output)
     record=grid(height,stages);text=render(record);record['front']=None;record['reference_status']='not_evaluated'
     record['expected_front']=predicted_front(height,stages)
-    record['formula_reference']='docs/frozenlake-corner-ports.md'
+    record['formula_reference']='docs/studies/frozenlake/frozenlake-corner-ports.md'
     if verify:
         import tempfile
         from analysis.serial_tradeoff_oracle import original_actions

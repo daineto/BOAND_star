@@ -1,5 +1,7 @@
 # Open-room composition: proof, four-room calibration and heterogeneous control
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The 2026-10-15 follow-up completes the general identical-room argument and
 calibrates a four-room map. **All eight searches completed with exact references;
 all 24 policies passed original-PDDL replay.** Four A rooms give five Pareto
@@ -49,11 +51,11 @@ The four-room input retains the exact geometry of the earlier generator's
 four-copy construction. It has 81 reachable strong policies but only five
 Pareto cost pairs. This is the last size increase run in this round.
 
-![Identical-room fronts and the dominated mixed choice](figures/open-room-followup/composition-fronts.png)
+![Identical-room fronts and the dominated mixed choice](../../figures/open-room-followup/composition-fronts.png)
 
 ## Heterogeneous result and its limitation
 
-![Room designs A and B and their connection](figures/open-room-followup/heterogeneous-maps.png)
+![Room designs A and B and their connection](../../figures/open-room-followup/heterogeneous-maps.png)
 
 A is the preserved 3×4 open room (eleven ice tiles, one corner wall). B is a
 new 5×4 open room (nineteen ice tiles, one bottom-right wall), with the same
@@ -112,7 +114,7 @@ These are sampled observations, not exact peaks; short phases may be missed.
 Planner source was unchanged. Inputs, the certificate verifier, composition
 argument and execution definitions were frozen at `2f1e4a4`. Earlier inputs,
 ICAPS data, campaign definitions and journal fixed profiles remain intact.
-The [campaign guide](../campaigns/journal_frozenlake_open_followup/README.md)
+The [campaign guide](../../../campaigns/journal_frozenlake_open_followup/README.md)
 gives commands, profile order and the independent oracle's declared limits.
 
 Ignored evidence resides in `outputs/frozenlake-open-composition/`: screening
@@ -135,7 +137,7 @@ MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_frozenlake_ope
 ```
 
 Reviewed PNG copies and generated-source hashes are registered in the
-[figure manifest](figures/manifest.json).
+[figure manifest](../../figures/manifest.json).
 
 The identical-room family is now supported by a general argument and a
 millisecond-to-several-second calibration ladder through five Pareto points.

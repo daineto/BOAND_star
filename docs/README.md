@@ -1,0 +1,53 @@
+# Documentation
+
+Start with the milestone summaries for the current conclusions. Supporting
+studies preserve individual experiments, proofs and measurement details; they
+remain useful evidence but are not all recommended starting points.
+
+## Milestone summaries
+
+| Read this for… | Summary |
+|---|---|
+| Retained planner improvements, backend migration and full ICAPS results | [Performance retrospective](milestones/performance-report.md) |
+| BOAND* versus PRP on the historical suite: first-policy coverage and quality | [PRP comparison](milestones/prp-comparison-report.md) |
+| Developed FrozenLake families, what they evaluate, maps and generators | [FrozenLake family catalog](milestones/frozenlake-family-catalog.md) |
+| The approved first mixed FrozenLake suite and its validated comparison | [FrozenLake diversity suite](milestones/frozenlake-diversity-suite.md) |
+
+These summarize different milestones; a later FrozenLake study does not replace
+the earlier full-suite planner comparison. The family catalog and fixed-suite
+report describe the current FrozenLake benchmark work. They link to the studies
+that justify particular claims.
+
+## Guides, plans and audit trail
+
+- [Deferred algorithm work](algorithm-roadmap.md): candidates to revisit when optimization resumes.
+- [Backend guide](fast-downward-backend.md): native dependency and backend details.
+- [Campaign guide](campaigns.md): organization, versioning and adding evaluations.
+- [Performance log](performance-log.md): attempt-by-attempt evidence and keep/revert decisions.
+- [Supporting-study index](studies/README.md): intermediate evaluations and technical arguments, grouped by purpose.
+- [Figure policy and manifest](figures/README.md): reviewed report images and provenance.
+
+Setup and researcher commands remain in the repository [README](../README.md).
+Campaign-specific commands and frozen selection rules remain with each campaign.
+
+## Keeping reports organized
+
+Put a consolidated, reviewed milestone summary in `milestones/`. It should
+explain the resulting state and link to supporting evidence. Do not promote
+every experimental round into a new milestone.
+
+Put individual experiments, calibration rounds, diagnostics and specialized
+proofs under `studies/`, grouped by topic. Keep their dates, limitations and raw
+artifact paths. “Supporting” does not mean obsolete: a proof or diagnostic can
+remain authoritative for its specific claim. Add both kinds to the appropriate
+index; keep only the main summaries in the repository README.
+
+Keep reviewed images in their existing report-specific `figures/` folders,
+with relative report links and entries in the figure manifest. Do not move raw
+measurements out of ignored `runs/` and `outputs/`.
+
+The [report relocation map](report-relocations.json) maps former top-level
+report paths to their current locations. Historical source snapshots, frozen
+benchmark metadata and archived references can contain the old paths; those
+provenance records are preserved rather than rewritten. No measured values,
+benchmark inputs or published archives changed during this reorganization.

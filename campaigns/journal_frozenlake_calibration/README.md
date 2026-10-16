@@ -2,7 +2,7 @@
 
 Authorized exploratory calibration of the width-five, entry-row-two open rooms
 and the corner-core/outside-bypass family. No frozen input collection or default
-journal profile changes. See [family catalog](../../docs/frozenlake-family-catalog.md).
+journal profile changes. See [family catalog](../../docs/milestones/frozenlake-family-catalog.md).
 
 There are 14 distinct inputs and at most 42 jobs (one measurement each):
 

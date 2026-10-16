@@ -1,10 +1,12 @@
 # Scaling Pareto-front size through serial composition
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The bounded study on 2026-10-15 establishes an abstract unit-cost FOND family
 with exactly `k+1` finite Pareto cost pairs for `k` stages. It does **not** yet
 establish such a family of ordinary rectangular FrozenLake maps.
 
-![Stage choices and serial composition](figures/serial-tradeoffs/stages-explained.png)
+![Stage choices and serial composition](../../figures/serial-tradeoffs/stages-explained.png)
 
 A later [physical staircase-stage study](frozenlake-stages-report.md) successfully
 validated one through three rectangular stages. Its route design and costs differ
@@ -32,10 +34,10 @@ encoding's extra reversal actions produce reachable cycles with infinite worst
 cost and cannot improve the globally minimum best cost; the finite all-fast
 policy dominates them. Alternating path axes prevents other backward shortcuts.
 Every solution visits stage exits in order. The
-[campaign guide](../campaigns/journal_serial_tradeoffs/README.md) records the
+[campaign guide](../../../campaigns/journal_serial_tradeoffs/README.md) records the
 full construction and completeness argument.
 
-![Exact fronts for one through four stages](figures/serial-tradeoffs/finite-fronts.png)
+![Exact fronts for one through four stages](../../figures/serial-tradeoffs/finite-fronts.png)
 
 ## Independent and planner validation
 
@@ -89,5 +91,5 @@ Raw evidence is ignored and retained at:
 - `outputs/serial-tradeoffs/report/generate.py` and `finite-fronts.png`.
 
 The reviewed figure copy and its source/hash are registered in the
-[figure manifest](figures/manifest.json). Existing ICAPS inputs, campaign
+[figure manifest](../../figures/manifest.json). Existing ICAPS inputs, campaign
 selections and planning semantics are unchanged.

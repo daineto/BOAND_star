@@ -56,6 +56,13 @@ records support result analysis, not resuming executions under changed paths.
 
 Published archives belong in `results/<campaign-id>/published/`.
 Generated runs and analysis belong in ignored `runs/` and `outputs/`.
+Milestone summaries belong in `docs/milestones/`; intermediate studies,
+diagnostics and specialized proofs belong in `docs/studies/`, grouped by topic.
+Keep `docs/README.md` and the supporting-study index current. The repository
+README should link to the main summaries, not every experimental round.
+Preserve historical/frozen metadata when relocating reports; record old-to-new
+paths in `docs/report-relocations.json` and update active links and generators.
+
 Reviewed PNG figures referenced by committed reports are an explicit exception:
 commit them in report-specific folders under `docs/figures/`, use relative
 Markdown links, and record their generated sources and hashes in the figure

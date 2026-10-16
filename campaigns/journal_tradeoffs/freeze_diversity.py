@@ -34,7 +34,7 @@ def main():
                         'problem_path':str(problem.relative_to(ROOT)),'domain_sha256':digest(folder/'domain.pddl'),
                         'problem_sha256':digest(problem)})
         references[identity]={'family':family,'parameters':parameters,'costs':costs,'selection_reason':reason,
-                              'geometry':record,'reference_basis':'Reviewed prior pilot/calibration and family proofs; see docs/frozenlake-family-catalog.md',
+                              'geometry':record,'reference_basis':'Reviewed prior pilot/calibration and family proofs; see docs/milestones/frozenlake-family-catalog.md',
                               'resource_limited_tier':identity.startswith('hard-'),'solvable':bool(costs)}
     manifest.write_text(json.dumps({'schema_version':1,'campaign_id':'journal_tradeoffs','dataset_version':'2-diversity',
                                     'instances':entries},indent=2)+'\n')

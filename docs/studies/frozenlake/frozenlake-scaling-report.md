@@ -1,5 +1,7 @@
 # Physical FrozenLake: composition proof and scaling probes
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The 2026-10-15 follow-up establishes a general composition argument and verifies
 four larger physical maps with BOAND*. **All eight searches completed with exact
 reference fronts, and all 52 emitted policies passed original-PDDL replay.**
@@ -39,7 +41,7 @@ each successive point increases best cost by 2 and decreases worst cost by 8.
 The larger four-room map has the same five-point cardinality as the standard
 four-room map, but its endpoints are `(77,154)` and `(101,122)`.
 
-![Search timing and front cardinality](figures/frozenlake-scaling/scaling.png)
+![Search timing and front cardinality](../../figures/frozenlake-scaling/scaling.png)
 
 The one-to-three-stage points come from the preceding bounded study. Manifest
 checks confirm identical planner source hashes, pinned native backend, seed,
@@ -48,7 +50,7 @@ per configuration/input: these figures show calibration behavior, not repeated
 speedups or a statistically established ranking of heuristics. Both heuristics
 performed the same number of expansions/generations on each new input.
 
-![Parsing/grounding, heuristic setup and search](figures/frozenlake-scaling/timing-components.png)
+![Parsing/grounding, heuristic setup and search](../../figures/frozenlake-scaling/timing-components.png)
 
 Search timing excludes preprocessing, setup and replay. Native timing records
 separate these components. The rectangular bounding box contains many walls:
@@ -95,7 +97,7 @@ activity. The observations give no indication that these probes strained RAM.
 ## Reproducibility and proposed benchmark use
 
 Inputs, proof, replay and execution definitions were frozen at `74fac2b`.
-The [campaign guide](../campaigns/journal_frozenlake_scaling/README.md) gives
+The [campaign guide](../../../campaigns/journal_frozenlake_scaling/README.md) gives
 commands, profile order and limits. Ignored evidence remains under
 `outputs/frozenlake-scaling/`: dry-run manifests, `tests.log`,
 `replay-crosscheck.json`, `resources.csv`, `driver.py`, `driver.log`, `status.json`,
@@ -117,7 +119,7 @@ MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_frozenlake_sca
 ```
 
 Reviewed PNG copies and generated-source hashes are registered in the
-[figure manifest](figures/manifest.json).
+[figure manifest](../../figures/manifest.json).
 
 Four-, six- and eight-stage standard maps now provide a useful initial range:
 five, seven and nine finite Pareto points, with roughly 0.1, 1 and 8 seconds of

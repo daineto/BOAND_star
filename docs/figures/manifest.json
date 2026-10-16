@@ -3,151 +3,151 @@
   "description": "Reviewed report images copied byte for byte from generated artifacts.",
   "figures": [
     {
-      "report": "docs/frozenlake-pilot-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-pilot-report.md",
       "figure": "docs/figures/frozenlake-pilot/quality-examples.png",
       "generated_source": "outputs/frozenlake-tradeoffs/quality-examples.png",
       "sha256": "dd5d3f542e89bdad38088837155f3600ba5fdc5ef959efb1bcfcbd1ca0c193e8"
     },
     {
-      "report": "docs/frozenlake-pilot-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-pilot-report.md",
       "figure": "docs/figures/frozenlake-pilot/corner-scaling.png",
       "generated_source": "outputs/frozenlake-tradeoffs/corner-scaling.png",
       "sha256": "613adc006752e3f7a4fbd520c734f88db49d2ba1730ba37ee9e0cb511ef25761"
     },
     {
-      "report": "docs/performance-report.md",
+      "report": "docs/milestones/performance-report.md",
       "figure": "docs/figures/performance/attempt-wall-times.png",
       "generated_source": "outputs/performance-report/attempt-wall-times.png",
       "sha256": "e124cb1a09e9c9b2aacdac744e3b67808b10f279f3e2e379f3dfdf2384852e72"
     },
     {
-      "report": "docs/performance-report.md",
+      "report": "docs/milestones/performance-report.md",
       "figure": "docs/figures/performance/attempt-search-speedups.png",
       "generated_source": "outputs/performance-report/attempt-search-speedups.png",
       "sha256": "0f686202713c87ab8199d0b7bab581c81843932a7d77bc456498be6b12bc3196"
     },
     {
-      "report": "docs/performance-report.md",
+      "report": "docs/milestones/performance-report.md",
       "figure": "docs/figures/performance/smoke-milestone-heatmap.png",
       "generated_source": "outputs/performance-report/smoke-milestone-heatmap.png",
       "sha256": "6d565483cd3b29c48cb51fbf8205a516b28c85ec2734a0b7b65a1e0f64d15260"
     },
     {
-      "report": "docs/performance-report.md",
+      "report": "docs/milestones/performance-report.md",
       "figure": "docs/figures/performance/direct-compilation-phases.png",
       "generated_source": "outputs/performance-report/direct-compilation-phases.png",
       "sha256": "56b4485e3851769a1da92af67026d6de8b2a109b6b20efea50d41e6f9585646c"
     },
     {
-      "report": "docs/performance-report.md",
+      "report": "docs/milestones/performance-report.md",
       "figure": "docs/figures/icaps-comparison/coverage-over-time.png",
       "generated_source": "outputs/prebranch-comparison/coverage/coverage-over-time.png",
       "sha256": "77e6a1f90e9fa169df249601bc54d98f76e072d1407dadf9ddd093dd6a977462"
     },
     {
-      "report": "docs/prp-comparison-report.md",
+      "report": "docs/milestones/prp-comparison-report.md",
       "figure": "docs/figures/prp-comparison/first-solution-coverage.png",
       "generated_source": "runs/journal_prp_comparison/2026-10-10T06-32-18Z-paper/comparison/first-solution-coverage.png",
       "sha256": "3806aa469e76b2aaeb9278f65fde7143e4df18aadf1c6a2dd448e9df1bc97b2b"
     },
     {
-      "report": "docs/prp-comparison-report.md",
+      "report": "docs/milestones/prp-comparison-report.md",
       "figure": "docs/figures/prp-comparison/frontier-quality.png",
       "generated_source": "runs/journal_prp_comparison/2026-10-10T06-32-18Z-paper/comparison/frontier-quality.png",
       "sha256": "06b6cb74db2c474afd8a934c4b21488e18d2595961057eec725bfbc72b9cc3f6"
     },
     {
-      "report": "docs/prp-comparison-report.md",
+      "report": "docs/milestones/prp-comparison-report.md",
       "figure": "docs/figures/prp-comparison/best-cost-comparison.png",
       "generated_source": "runs/journal_prp_comparison/2026-10-10T06-32-18Z-paper/comparison/best-cost-comparison.png",
       "sha256": "f7776546b85545f6134c99b7d4842feb59c9ea42a697d584d0d1ae6185c29d77"
     },
     {
-      "report": "docs/frozenlake-recovery-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-recovery-report.md",
       "figure": "docs/figures/frozenlake-recovery/recovery-scaling.png",
       "generated_source": "outputs/frozenlake-recovery-2026-10-15/report/recovery-scaling.png",
       "sha256": "193398302dfe60989c821c55f83931fc58d482d5057461d6168e38966eebb9c8"
     },
     {
-      "report": "docs/frozenlake-recovery-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-recovery-report.md",
       "figure": "docs/figures/frozenlake-recovery/quality-over-time.png",
       "generated_source": "outputs/frozenlake-recovery-2026-10-15/report/quality-over-time.png",
       "sha256": "c7bf0a0c75e1a05655a3452ea56d83074fc8e69a4d15ca027e90c08066d40a2c"
     },
     {
-      "report": "docs/serial-tradeoff-report.md",
+      "report": "docs/studies/frozenlake/serial-tradeoff-report.md",
       "figure": "docs/figures/serial-tradeoffs/finite-fronts.png",
       "generated_source": "outputs/serial-tradeoffs/report/finite-fronts.png",
       "sha256": "d2118d2fb99c1d660ed89e742ddc651b5ca13c4dfc0aabb82b06ba6c1aa4abea"
     },
     {
-      "report": "docs/serial-tradeoff-report.md",
+      "report": "docs/studies/frozenlake/serial-tradeoff-report.md",
       "figure": "docs/figures/serial-tradeoffs/stages-explained.png",
       "generated_source": "outputs/serial-tradeoffs/report/stages-explained.png",
       "sha256": "52f5de096dec69b3f073443e7236415a78ace20a8ca68a47d8fd9c086fd07d1e"
     },
     {
-      "report": "docs/frozenlake-stages-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-stages-report.md",
       "figure": "docs/figures/frozenlake-stages/physical-map.png",
       "generated_source": "outputs/frozenlake-connected/report/physical-map.png",
       "sha256": "24d0c9692f558aa54cd196e565248c05403cf71df4065e968f98ac2ba1f81b34"
     },
     {
-      "report": "docs/frozenlake-stages-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-stages-report.md",
       "figure": "docs/figures/frozenlake-stages/physical-fronts.png",
       "generated_source": "outputs/frozenlake-connected/report/physical-fronts.png",
       "sha256": "36f19fe41e0bb5cde6b24542b0628abf14a735c644607a1c4f3b6b7bf50bc9d0"
     },
     {
-      "report": "docs/frozenlake-scaling-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-scaling-report.md",
       "figure": "docs/figures/frozenlake-scaling/scaling.png",
       "generated_source": "outputs/frozenlake-scaling/report/scaling.png",
       "sha256": "7335d280088cac668c0c920b4b755fc6bacec64b42c8f6c14b82c5e1dd4fecd5"
     },
     {
-      "report": "docs/frozenlake-scaling-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-scaling-report.md",
       "figure": "docs/figures/frozenlake-scaling/timing-components.png",
       "generated_source": "outputs/frozenlake-scaling/report/timing-components.png",
       "sha256": "26197219f7d26c68b5671cd964a594775678a5da321a6cf8736dcf9721718152"
     },
     {
-      "report": "docs/frozenlake-open-rooms-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-open-rooms-report.md",
       "figure": "docs/figures/frozenlake-open-rooms/open-room-maps.png",
       "generated_source": "outputs/frozenlake-open-rooms/report/open-room-maps.png",
       "sha256": "3feebc75cd8efb72a775c25c0281a7f5cfac35fece813f1f1ad4259c10f607e6"
     },
     {
-      "report": "docs/frozenlake-open-rooms-report.md",
+      "report": "docs/studies/frozenlake/frozenlake-open-rooms-report.md",
       "figure": "docs/figures/frozenlake-open-rooms/open-room-fronts.png",
       "generated_source": "outputs/frozenlake-open-rooms/report/open-room-fronts.png",
       "sha256": "b9742bb605dc1b30a2f9e24199a76868fc00a10b80567f16e087b3b7c1a508f8"
     },
     {
-      "report": "docs/open-room-followup-report.md",
+      "report": "docs/studies/frozenlake/open-room-followup-report.md",
       "figure": "docs/figures/open-room-followup/composition-fronts.png",
       "generated_source": "outputs/frozenlake-open-composition/report/composition-fronts.png",
       "sha256": "de48c8a545c5e7157b8f3639526658e9367a4c1e91e9f24811ab6dc77597510b"
     },
     {
-      "report": "docs/open-room-followup-report.md",
+      "report": "docs/studies/frozenlake/open-room-followup-report.md",
       "figure": "docs/figures/open-room-followup/heterogeneous-maps.png",
       "generated_source": "outputs/frozenlake-open-composition/report/heterogeneous-maps.png",
       "sha256": "5e1bfc74d5e34c9f5fad7b6a21688cca84a8b30b68dcc2030814da00818c9fcd"
     },
     {
-      "report": "docs/prp-open-rooms-report.md",
+      "report": "docs/studies/frozenlake/prp-open-rooms-report.md",
       "figure": "docs/figures/prp-open-rooms/policy-comparison.png",
       "generated_source": "outputs/prp-open-rooms/report/policy-comparison.png",
       "sha256": "cd27af407429b655c7f5b2672069cf8a8a7b2951c1b77467867731c2076f0bb5"
     },
     {
-      "report": "docs/prp-open-rooms-report.md",
+      "report": "docs/studies/frozenlake/prp-open-rooms-report.md",
       "figure": "docs/figures/prp-open-rooms/construction-times.png",
       "generated_source": "outputs/prp-open-rooms/report/construction-times.png",
       "sha256": "98b693553767556fd51574106cf260aa00f9b52415f025924f15180037f26596"
     },
     {
-      "report": "docs/frozenlake-corner-ports.md",
+      "report": "docs/studies/frozenlake/frozenlake-corner-ports.md",
       "figure": "docs/figures/frozenlake-corner-ports/policies-h6.png",
       "generated_source": "outputs/corner-bypass-validation/report/policies-h6.png",
       "sha256": "f84a7f4c294ccc8f96c26510f8cabb26ad42ce91a09d54713898989f5f5c9796",
@@ -155,7 +155,7 @@
       "generator_sha256": "706d07a43ba098182f531531593864d15883639bf8e83bb65a5b1d5a1f38b67c"
     },
     {
-      "report": "docs/frozenlake-corner-ports.md",
+      "report": "docs/studies/frozenlake/frozenlake-corner-ports.md",
       "figure": "docs/figures/frozenlake-corner-ports/scaling-fronts.png",
       "generated_source": "outputs/corner-bypass-validation/report/scaling-fronts.png",
       "sha256": "a778515ce5ebbc1700b8a28dcd03da3988676f83d14c4715ee0debb6299ad00e",
@@ -163,7 +163,7 @@
       "generator_sha256": "706d07a43ba098182f531531593864d15883639bf8e83bb65a5b1d5a1f38b67c"
     },
     {
-      "report": "docs/frozenlake-memory-diagnostics.md",
+      "report": "docs/studies/frozenlake/frozenlake-memory-diagnostics.md",
       "figure": "docs/figures/frozenlake-memory/frontier-memory.png",
       "generated_source": "outputs/frozenlake-memory-report/frontier-memory.png",
       "sha256": "a77c98dfb6245bf6dac49617cf764696d950aba395d92506b394cdc9c962f87a",
@@ -171,7 +171,7 @@
       "generator_sha256": "c25e0737dfa13d8dc56dc8609970e3168aedc1163b00b944998b5816cd06523d"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/corner.png",
       "generated_source": "outputs/frozenlake-family-catalog/corner.png",
       "sha256": "595ab3964766c27478d9f9896a2c2290bbf33535d314e475385dfcc26d49080e",
@@ -180,7 +180,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/recovery.png",
       "generated_source": "outputs/frozenlake-family-catalog/recovery.png",
       "sha256": "9eed31ad92643b4c025938203b51e3d2c76d34c84dba6a4994fdecf3c8e001bd",
@@ -189,7 +189,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/staircase.png",
       "generated_source": "outputs/frozenlake-family-catalog/staircase.png",
       "sha256": "3c81d4609dca9fc0ff64c48bb02445d9c3ccdc8743231327e7d461732f16b4dd",
@@ -198,7 +198,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/open-rooms.png",
       "generated_source": "outputs/frozenlake-family-catalog/open-rooms.png",
       "sha256": "c4f71b5e2d574f2cecd144f431ea48db16f2d209e36ce6e46f7790e42d614a09",
@@ -207,7 +207,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/width-five.png",
       "generated_source": "outputs/frozenlake-family-catalog/width-five.png",
       "sha256": "73d2b502a6823253044a303f0afb0ccb2e381ef154ffab6a29c32dfd8a6003b4",
@@ -216,7 +216,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/mixed-rooms.png",
       "generated_source": "outputs/frozenlake-family-catalog/mixed-rooms.png",
       "sha256": "94dba04d1ec612c077265dc6d80b22179c8706dc4de27632b0dd91db3dc70c6b",
@@ -225,7 +225,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/corner-bypass.png",
       "generated_source": "outputs/frozenlake-family-catalog/corner-bypass.png",
       "sha256": "d7df6713409adb4c4f793da4abd9d4c38a46a51f6f5b830c219008bc8c4b4a96",
@@ -234,7 +234,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/top-entry.png",
       "generated_source": "outputs/frozenlake-family-catalog/top-entry.png",
       "sha256": "b87e822b6738a748abb49cc30adf3f2812eb518cbf7b4264a36a729d9a7668e0",
@@ -243,7 +243,7 @@
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
     },
     {
-      "report": "docs/frozenlake-family-catalog.md",
+      "report": "docs/milestones/frozenlake-family-catalog.md",
       "figure": "docs/figures/frozenlake-family-catalog/controls.png",
       "generated_source": "outputs/frozenlake-family-catalog/controls.png",
       "sha256": "3c376b41dc9f73e2c11e1e4f53b956f4159e6366daa303933779813c8be75042",

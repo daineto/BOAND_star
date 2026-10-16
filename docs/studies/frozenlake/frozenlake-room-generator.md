@@ -1,5 +1,7 @@
 # Parameterized open-room FrozenLake generator
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 Generate identical rectangular rooms joined through the existing narrow bent
 corridors. The parameters are **room interior width**, **room interior height**
 and **number of stages**. Width must be an integer at least 2, height at least
@@ -94,7 +96,7 @@ of the revisions that generated them. They are not rewritten after this
 structural extraction. Any future regeneration of the fixed follow-up generator
 records the new shared dependency in its generated source hashes. Use a fresh
 ignored output directory and compare inputs before freezing a new campaign;
-see [campaign authoring](campaigns.md).
+see [campaign authoring](../../campaigns.md).
 
 Validation:
 

@@ -3098,7 +3098,7 @@ remain documented in the metadata; this is not a migration-only speedup plot.
 
 ### Retrospective report and figures
 
-At the user's request, `docs/performance-report.md` summarizes the main measured
+At the user's request, `docs/milestones/performance-report.md` summarizes the main measured
 performance drivers through attempt 61, historical mechanisms later superseded,
 correctness fixes, rejected approaches and full-suite outcomes. Reproduction:
 `MPLCONFIGDIR=/tmp/boand-report-mpl PYTHONHASHSEED=0 .venv/bin/python -m campaigns.journal_icaps_comparison.performance_report`.
@@ -3216,7 +3216,7 @@ nonproper and excluded; 18 resource-failure jobs have no export. First proper
 policy coverage is 114 historically reported local Pyperplan/hmax, 137 verified
 FD/hmax, 145 verified FD/LM-cut and 161 verified PRP. At one search second these
 counts are 73, 123, 128 and 138. See
-`docs/prp-comparison-report.md` and the run's `comparison/` artifacts (CSV, JSON,
+`docs/milestones/prp-comparison-report.md` and the run's `comparison/` artifacts (CSV, JSON,
 PNG/PDF/SVG figures). No BOAND full searches were rerun.
 
 The last large Doors replays exposed an infrastructure bottleneck: all 122,890
@@ -3279,7 +3279,7 @@ checks the final export, without certifying a snapshot at the earlier event.
 Parent: `4ef03ab`; candidate: the commit containing this entry. Raw evidence is
 `runs/prp_performance_timing/2026-10-15T13-53-44Z/`; commands, source snapshots,
 PRP provenance, native metadata, measurements, final-policy replay, summary and
-report are retained there. See `docs/prp-performance-timing-report.md` for results.
+report are retained there. See `docs/studies/comparisons/prp-performance-timing-report.md` for results.
 Before/after smoke checks both passed 14/14 instances and 14 policies, in
 14.01/14.11 seconds (not a timing improvement claim). Thirteen targeted tests
 passed. Retain the opt-in measurement support; no planner algorithm changed.
@@ -3306,7 +3306,7 @@ nearly identical. Source and input hashes passed after execution.
 
 Raw evidence: `runs/frozenlake_memory/2026-10-16T07-25-58Z/`. Interpretation,
 measurement limitations, settings and figure are in
-`docs/frozenlake-memory-diagnostics.md`. Retain the opt-in instrumentation;
+`docs/studies/frozenlake/frozenlake-memory-diagnostics.md`. Retain the opt-in instrumentation;
 recommend compact policy storage as the next focused optimization target,
 without excluding future policy-level guidance improvements. Diagnostics are
 sampled, add overhead and may fail under hard kills; no new optimization or

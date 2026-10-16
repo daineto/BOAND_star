@@ -1,5 +1,7 @@
 # First FrozenLake diversity suite
 
+> Milestone summary · [Documentation index](../README.md).
+
 The approved mixed selection is now frozen as **journal_tradeoffs definition 2**:
 16 instances covering varied geometry, quality and difficulty. It is a first
 FrozenLake comparison suite, not a dedicated scalability sweep or a finalized
@@ -34,8 +36,8 @@ span one to eleven points. Recovery cases include nondominated cyclic policies;
 most other references have finite worst cost.
 
 Inputs and geometry are in `benchmarks/journal_tradeoffs/diversity_v2/`.
-The [frozen input manifest](../campaigns/journal_tradeoffs/diversity-instances.json)
-pins PDDL hashes, and the [reference/selection manifest](../campaigns/journal_tradeoffs/diversity-references.json)
+The [frozen input manifest](../../campaigns/journal_tradeoffs/diversity-instances.json)
+pins PDDL hashes, and the [reference/selection manifest](../../campaigns/journal_tradeoffs/diversity-references.json)
 records costs, parameters, selection reasons and the hard tier. Generation
 metadata records the collection-name transformation. Domain content and movement
 semantics are unchanged. The [family catalog](frozenlake-family-catalog.md)
@@ -78,7 +80,7 @@ establish repeatable heuristic speedups.
 
 ## Reproduction and provenance
 
-See the [definition-2 guide](../campaigns/journal_tradeoffs/diversity-README.md)
+See the [definition-2 guide](../../campaigns/journal_tradeoffs/diversity-README.md)
 for selection, commands and measurement rules. Run with:
 
 ```bash
@@ -112,7 +114,7 @@ Reports can be regenerated without running planners:
 
 Normal statistics do not save final generated/expanded counts after MemoryError
 when progress diagnostics are disabled. Those table entries remain unknown;
-the [separate memory diagnosis](frozenlake-memory-diagnostics.md) records counts
+the [separate memory diagnosis](../studies/frozenlake/frozenlake-memory-diagnostics.md) records counts
 for targeted diagnostic repeats. Peak RSS is distinct from virtual memory and
 is not aggregate process-tree memory. Replay is separately bounded to 120 seconds
 and 6,000,000 KB within a worker. The PRP first-certification snapshot is not

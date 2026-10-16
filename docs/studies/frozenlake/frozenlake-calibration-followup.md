@@ -1,5 +1,7 @@
 # FrozenLake calibration follow-up: usable larger fronts
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The 2026-10-16 definition-2 follow-up supplies the missing larger-front range.
 Both native BOAND* heuristics completed nine of eleven attempted instances,
 including a ten-stage staircase with **eleven Pareto points** in about 56 seconds
@@ -76,7 +78,7 @@ and no repetitions beyond the preflight/calibration runs were launched.
 
 ## Execution, provenance and validation
 
-[Definition 2](../campaigns/journal_frozenlake_calibration/README.md) specifies
+[Definition 2](../../../campaigns/journal_frozenlake_calibration/README.md) specifies
 12 instances and at most 36 jobs: smaller height-four open stages, intermediate
 bypass heights, and size-six staircases. Actual execution attempted 34 jobs,
 with seed zero, one measurement each, three configuration workers, 600 seconds

@@ -1,6 +1,6 @@
 """Finite lower-bound certificate for width-5 rooms of every height >= 5.
 
-The analytic extension argument is in docs/frozenlake-width5-family.md.
+The analytic extension argument is in docs/studies/frozenlake/frozenlake-width5-family.md.
 This checks its finite local lemmas against original PDDL, including both
 shortest favorable paths, Bellman subsolutions and unchanged lifted witnesses.
 """
@@ -75,7 +75,7 @@ def certificate():
                 'base_problem_sha256':hashlib.sha256(render(record).encode()).hexdigest(),
                 'minimum_any_path':6,'shortest_paths':len(paths),'cases':cases,'front':base['front'],
                 'witnesses':base['witnesses'],'potential_cap':cap,'checked_projection_heights':checked,
-                'scope':'Finite lemmas plus analytic row-clamping extension; see docs/frozenlake-width5-family.md'}
+                'scope':'Finite lemmas plus analytic row-clamping extension; see docs/studies/frozenlake/frozenlake-width5-family.md'}
 
 
 def main():

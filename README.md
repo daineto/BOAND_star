@@ -13,30 +13,17 @@ planner includes subsequent correctness fixes and backend improvements.
 ## Current journal work
 
 Journal development uses direct Fast Downward/hmax for its fixed correctness
-and performance profiles. The native hmax/LM-cut migration and full ICAPS/PRP
-comparisons are documented in these reports, whose reviewed figures are
-included in the repository:
+and performance profiles. Start with the [documentation index](docs/README.md).
+The main milestone summaries are:
 
-- [Performance improvements and backend migration](docs/performance-report.md).
-- [PRP coverage and solution-quality comparison](docs/prp-comparison-report.md).
-- [First fixed FrozenLake diversity suite and three-planner results](docs/frozenlake-diversity-suite.md).
-- [FrozenLake memory diagnostics](docs/frozenlake-memory-diagnostics.md).
-- [FrozenLake calibration follow-up: fronts up to eleven points](docs/frozenlake-calibration-followup.md).
-- [FrozenLake staged-family calibration](docs/frozenlake-calibration-report.md).
-- [FrozenLake family catalog: evaluation aspects, maps and generators](docs/frozenlake-family-catalog.md).
-- [FrozenLake benchmark pilot](docs/frozenlake-pilot-report.md).
-- [Three-point FrozenLake recovery-route evaluation](docs/frozenlake-recovery-report.md).
-- [Serial Pareto-front scaling: proof and embedding diagnostics](docs/serial-tradeoff-report.md).
-- [Physical FrozenLake stages: verified fronts of sizes 2–4](docs/frozenlake-stages-report.md).
-- [Physical composition proof and scaling to nine Pareto points](docs/frozenlake-scaling-report.md).
-- [Open FrozenLake rooms joined by narrow corridors](docs/frozenlake-open-rooms-report.md).
-- [Open-room composition argument, four-room calibration and heterogeneous control](docs/open-room-followup-report.md).
-- [PRP on verified open rooms: construction times and policy quality](docs/prp-open-rooms-report.md).
-- [PRP and BOAND* timing boundaries on the performance suite](docs/prp-performance-timing-report.md).
-- [Width-5 FrozenLake family: scalable height and Pareto-front size](docs/frozenlake-width5-family.md).
-- [PRP height-scaling checks on width-5 rooms](docs/prp-width5-report.md).
-- [Width-5 top-entry rooms: the singleton-front invariant](docs/frozenlake-top-entry-report.md).
-- [Ported corner rooms: height-dependent tradeoffs and scalable fronts](docs/frozenlake-corner-ports.md).
+- [Performance improvements and backend migration](docs/milestones/performance-report.md).
+- [PRP coverage and policy quality on the historical suite](docs/milestones/prp-comparison-report.md).
+- [FrozenLake families: evaluation aspects, maps and generators](docs/milestones/frozenlake-family-catalog.md).
+- [Fixed FrozenLake diversity suite and comparison results](docs/milestones/frozenlake-diversity-suite.md).
+
+Intermediate experiments, calibration reports and proofs are indexed under
+[supporting studies](docs/studies/README.md). Deferred optimization candidates
+are in the [algorithm roadmap](docs/algorithm-roadmap.md).
 
 New benchmark collections are exploratory and separate from the preserved
 ICAPS inputs:
@@ -68,7 +55,7 @@ Use the common interface for all pilot families:
 ```
 
 Use a fresh output directory. Add `--verify` for bounded independent PDDL/front
-validation. See the [family catalog and generator guide](docs/frozenlake-family-catalog.md)
+validation. See the [family catalog and generator guide](docs/milestones/frozenlake-family-catalog.md)
 for all constructions, scaling guarantees, controls and commands. Existing
 fixed-collection generators remain available for historical reproduction.
 

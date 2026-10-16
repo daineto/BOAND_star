@@ -51,7 +51,7 @@ physical stage counts is not claimed.
 
 All six searches completed with the exact independent fronts, and all 18 emitted
 policies passed original-PDDL replay. Search times were approximately 1.9–43.3 ms
-in single observations. See the [report and physical map](../../docs/frozenlake-stages-report.md).
+in single observations. See the [report and physical map](../../docs/studies/frozenlake/frozenlake-stages-report.md).
 No larger inputs or full campaign were run.
 
 Regenerate the report figures from the saved validated analysis:

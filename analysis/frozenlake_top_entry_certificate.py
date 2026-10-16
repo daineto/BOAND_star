@@ -1,6 +1,6 @@
 """Check the closed-form optimum for width-5 top-entry rooms (h >= 4).
 
-The all-height argument is documented in docs/frozenlake-top-entry-report.md.
+The all-height argument is documented in docs/studies/frozenlake/frozenlake-top-entry-report.md.
 A Bellman subsolution bounds every strong policy's worst cost; the explicit
 stationary witness attains both that bound and the displacement best bound.
 """

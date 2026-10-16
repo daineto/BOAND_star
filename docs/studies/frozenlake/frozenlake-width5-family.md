@@ -1,5 +1,7 @@
 # Width-5 open-room family: height and front-size controls
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 For a width-5 room of **any integer height h >= 5**, with its bottom-right tile
 blocked, entry on row 2, exit on row 1, and the preserved three-tile horizontal
 ports, the complete local Pareto front is

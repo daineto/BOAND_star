@@ -1,5 +1,7 @@
 # Height-scalable corner tradeoffs with composable ports
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The retained construction preserves the open **3×h original corner room**
 (all ice except its bottom-left wall), adds a separated one-tile outside bypass
 on its right, and connects stages through isolated exterior tips. The complete
@@ -18,7 +20,7 @@ composition. The outer bypass and separator are part of the construction;
 this is not an entirely open five-column rectangle or unchanged port attachment
 to the original start/goal.
 
-![Actual BOAND policies, height six](figures/frozenlake-corner-ports/policies-h6.png)
+![Actual BOAND policies, height six](../../figures/frozenlake-corner-ports/policies-h6.png)
 
 Orange outlines the preserved open core; blue outlines the outside bypass.
 The circle marks the mandatory decision. Both policies are strong. In the up
@@ -143,7 +145,7 @@ all strong policies. Mandatory interfaces also bound every favorable cyclic
 trajectory below by the all-fast best cost; all-fast is strong and dominates
 cyclic policies. This establishes the complete composed front.
 
-![Height and stage controls](figures/frozenlake-corner-ports/scaling-fronts.png)
+![Height and stage controls](../../figures/frozenlake-corner-ports/scaling-fronts.png)
 
 ## Checks and measured difficulty
 

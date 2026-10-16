@@ -1,5 +1,7 @@
 # Open FrozenLake rooms connected through narrow corridors
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 The 2026-10-15 follow-up successfully connects copies of the previous open
 `verified-03` map. **Two connected rooms have three finite Pareto points;
 three connected rooms have four.** Both native heuristics match the independent
@@ -8,7 +10,7 @@ replay. No planner source or original benchmark input was changed.
 
 ## Open interiors, narrow connections
 
-![Original room, ported room and two-room composition](figures/frozenlake-open-rooms/open-room-maps.png)
+![Original room, ported room and two-room composition](../../figures/frozenlake-open-rooms/open-room-maps.png)
 
 Each room retains the original 3×4 tile layout: eleven ice tiles and the wall
 at local `(2,0)`. No additional walls partition its interior. The original
@@ -38,7 +40,7 @@ room has costs **(5,16) and (6,12)** rather than (2,10) and (3,4).
 | 2 room(s), three-tile ports | (16,43), (17,39), (18,35) | 0.0470 | 0.0387 |
 | 3 room(s), three-tile ports | (27,70), (28,66), (29,62), (30,58) | 1.2984 | 1.2988 |
 
-![Finite fronts for one through three connected rooms](figures/frozenlake-open-rooms/open-room-fronts.png)
+![Finite fronts for one through three connected rooms](../../figures/frozenlake-open-rooms/open-room-fronts.png)
 
 For the three-tile-port cases, the connector has best/worst costs (6,11).
 The observed fronts agree with adding the two ported-room trade-offs and these
@@ -92,7 +94,7 @@ These are sampled values, not exact peaks; brief phases may be missed.
 ## Provenance and next use
 
 Inputs and execution definitions were frozen at `e382db3`. The
-[campaign guide](../campaigns/journal_frozenlake_open_rooms/README.md) gives
+[campaign guide](../../../campaigns/journal_frozenlake_open_rooms/README.md) gives
 profiles, limits and reproduction commands. Source inputs, frozen ICAPS data
 and existing campaign profiles remain unchanged.
 
@@ -116,7 +118,7 @@ MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python -m campaigns.journal_frozenlake_ope
 ```
 
 Reviewed PNG copies and their generated-source hashes are registered in the
-[figure manifest](figures/manifest.json).
+[figure manifest](../../figures/manifest.json).
 
 The construction now provides the requested open-room alternative to narrow
 staircase stages. A useful follow-up is to establish its general interface

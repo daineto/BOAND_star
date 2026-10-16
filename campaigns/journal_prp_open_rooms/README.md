@@ -48,7 +48,7 @@ PRP returned proper strong-cyclic policies on all six inputs. Each attained the
 minimum best cost with infinite worst cost; BOAND first policies had the same
 best and finite worst costs. All exports passed replay. PRP construction
 intervals were 0.011–0.031 seconds in single observations. See the
-[report and actual policy comparison](../../docs/prp-open-rooms-report.md).
+[report and actual policy comparison](../../docs/studies/frozenlake/prp-open-rooms-report.md).
 No full suite or extra PRP configurations were run.
 
 Regenerate the report:

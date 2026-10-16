@@ -1,5 +1,7 @@
 # Physical FrozenLake stages: bounded composition validation
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 On 2026-10-15, ordinary rectangular FrozenLake maps with one, two and three
 connected stages produced **two, three and four distinct finite Pareto pairs**.
 Both native heuristics matched independent complete references. All six searches
@@ -15,7 +17,7 @@ The limitations below describe the initial bounded study.
 
 ## The actual map
 
-![Two physical stages and their connection](figures/frozenlake-stages/physical-map.png)
+![Two physical stages and their connection](../../figures/frozenlake-stages/physical-map.png)
 
 A stage has two routes to a common exit:
 
@@ -36,7 +38,7 @@ new PDDL subgoal that must be visited at one exact coordinate.
 
 ## Fronts and policy combinations
 
-![Verified finite fronts](figures/frozenlake-stages/physical-fronts.png)
+![Verified finite fronts](../../figures/frozenlake-stages/physical-fronts.png)
 
 | Stages | Complete Pareto cost set |
 |---|---|
@@ -97,7 +99,7 @@ profile checks one stage count with both direct FD/hmax and FD/LM-cut.
 ## Provenance and next use
 
 Inputs, independent oracle and campaign definition were frozen at `fc2384a`.
-The [campaign guide](../campaigns/journal_frozenlake_stages/README.md) gives
+The [campaign guide](../../../campaigns/journal_frozenlake_stages/README.md) gives
 execution, replay and regeneration commands. Ignored evidence remains in
 `outputs/frozenlake-connected/`: `oracle.json`, `tests.log`, dry-run manifests,
 the three `*-analysis/` folders, `driver.log`, `status.json` and `report/`.
@@ -111,7 +113,7 @@ Execution directories:
 Figures are generated with
 `.venv/bin/python -m campaigns.journal_frozenlake_stages.figures --analysis-root outputs/frozenlake-connected --output outputs/frozenlake-connected/report`.
 Reviewed PNG copies and source hashes are registered in the
-[figure manifest](figures/manifest.json).
+[figure manifest](../../figures/manifest.json).
 
 The immediate result is a reproducible geometric quality benchmark seed.
 Before expanding it into a suite, establish the general composition argument,

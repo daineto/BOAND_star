@@ -1,5 +1,7 @@
 # PRP and BOAND* performance-suite timing probe
 
+> Supporting study · [Study index](../README.md) · [Milestone summaries](../../README.md).
+
 Three repetitions of the fixed 11-domain journal performance selection; one active planner at a time, seed 0, 30 seconds per invocation and 6,000,000 KB virtual memory. Planner order alternates by repetition. BOAND* uses direct FD/hmax; PRP uses the established configuration with its repair budget reduced to the common 30-second invocation cap. This is a separate timing probe, not a revision of either frozen campaign. Independent replay runs afterward under the same bounds.
 
 | Instance | PRP proper exports | BOAND first wall s | PRP certification wall s | BOAND first search s | PRP certification search s | PRP final construction search s |
