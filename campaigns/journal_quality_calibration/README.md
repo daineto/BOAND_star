@@ -81,3 +81,47 @@ although LM-cut completed it. Definition 3 retains that LM-cut anchor and omits
 the resource-limited Elevator hmax confirmation. It has seven smoke jobs and
 27 calibration jobs. Earlier failed/resource-limited anchor runs remain intact;
 this is an explicit profile revision, not evidence of hmax/LM-cut equivalence.
+
+## Definition 4 follow-up
+
+The separate `followup` module calibrates 17 predeclared FD/LM-cut jobs at
+60 seconds/job, 6,000,000 KB/job and two workers, seed/hash seed zero. It does
+not launch the proposed 120-case pool or add hmax confirmation jobs. It uses
+the same independent reference limits, original-PDDL replay and provenance
+checks as the initial calibration.
+
+| Family | Parameters | Jobs |
+|---|---|---:|
+| Responders | `(distance,victims)` = `(1,3)`, `(2,3)`, `(1,4)`, `(3,2)`, `(5,2)`, `(6,2)` | 6 |
+| Tires | `(detour,fallback)` = `(5,4)`, `(5,5)`, `(6,4)` | 3 |
+| Truck | `(risky,safe)` = `(5,7)`, `(6,8)`, `(8,10)`, `(8,16)` | 4 |
+| Elevators | Widths 10/11 crossed with floors 2/3, shaft 4, endpoint multiplicity one | 4 |
+
+The Tires jobs retry three identical inputs from the 15-second calibration with
+a longer budget. The other fourteen inputs are new. Retain both observations;
+this is difficulty calibration, not a timing-speedup comparison. Three/four
+victims test whether the proposed responder expansion is usable; the remaining
+two-victim distances bracket the previously completed distance-four case.
+Truck and Elevators extend the earlier cost/effort axes. Resource-limited and
+unknown outcomes remain in the record, without a claim of unsolvability.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.journal_quality_calibration.followup \
+  --directory outputs/quality-followup-dry --dry-run
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.journal_quality_calibration.followup \
+  --directory runs/journal_quality_calibration/example-followup
+```
+
+The shared controller now accepts explicit case/limit/confirmation definitions;
+its existing definition-3 smoke and calibration defaults are unchanged. Before
+and after the controller refactoring, run the seven-job smoke and compare
+completion, exported costs and replay. Run long remote calibration in a
+persistent session, keeping planner and recorded controller sources fixed.
+
+The first definition-4 attempt, `2026-11-26-followup-v4`, was interrupted
+after an external planner kill and identification of another active planning
+campaign. It is not a finished calibration. Its raw outcomes and interruption
+record are preserved. Do not run concurrently or resume it under changed source
+hashes; use a fresh directory during an exclusive campaign window. The initial
+executor submits its queue eagerly and waits for active/queued work when an
+unexpected future fails; improve cancellation before another long run.

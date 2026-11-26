@@ -38,16 +38,19 @@ def oracle(entry, directory):
     return result
 
 
-def prepare(directory, profile="calibration"):
+def prepare(directory, profile="calibration", *, cases=None, timeout_seconds=15, definition=3, confirmations=None):
     directory.mkdir(parents=True,exist_ok=False)
     (directory/'oracles').mkdir()
     entries=[]
-    cases = CASES if profile == 'calibration' else ANCHORS
+    if cases is None:
+        cases = CASES if profile == 'calibration' else ANCHORS
+    if confirmations is None:
+        confirmations = ANCHORS[:3]
     for family, params in cases:
         label=family+'-'+ '-'.join(f'{k}{v}' for k,v in params.items())
         record=generate(family,directory/'inputs'/label,**params)
         entries.append(dict(record,identity=record['instance'],case=(family,0,0),
-                            timeout_seconds=15,expected_front=[],check_expected_front=False,
+                            timeout_seconds=timeout_seconds,expected_front=[],check_expected_front=False,
                             replay_module='analysis.original_pddl_replay_job'))
     source_paths=sorted({*ROOT.joinpath('planner').rglob('*.py'),
                          *ROOT.joinpath('analysis').glob('*.py'),
@@ -57,10 +60,10 @@ def prepare(directory, profile="calibration"):
                          ROOT/'experiment_support/benchmark_generators/domain_tradeoffs.py',
                          ROOT/'campaigns/journal_frozenlake_calibration/run.py'})
     hashes={str(p.relative_to(ROOT)):digest(p) for p in source_paths}
-    manifest=dict(definition=3,profile=profile,native_provenance=translator_provenance(),scope='Exploratory 24-case calibration, not a frozen suite or timing comparison',
-                  workers=2,memory_kb=6000000,timeout_seconds=15,seed=0,hashseed=0,
+    manifest=dict(definition=definition,profile=profile,native_provenance=translator_provenance(),scope=f'Exploratory {len(entries)}-case calibration, not a frozen suite or timing comparison',
+                  workers=2,memory_kb=6000000,timeout_seconds=timeout_seconds,seed=0,hashseed=0,
                   oracle=dict(phase_seconds=2,wall_seconds=10,max_states=2000,max_bindings=100000,max_nodes=20000),
-                  configurations=['lmcut'],hmax_confirmation=[dict(family=f,parameters=p) for f,p in ANCHORS[:3]],
+                  configurations=['lmcut'],hmax_confirmation=[dict(family=f,parameters=p) for f,p in confirmations],
                   repetitions=1,entries=entries,source_sha256=hashes,
                   revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
     atomic_json(directory/'manifest.json',manifest)
@@ -69,17 +72,7 @@ def prepare(directory, profile="calibration"):
     return manifest
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory',type=Path,required=True)
-    parser.add_argument('--dry-run',action='store_true')
-    parser.add_argument('--profile',choices=('smoke','calibration'),default='calibration')
-    args=parser.parse_args()
-    if os.environ.get('PYTHONHASHSEED')!='0':raise ValueError('Set PYTHONHASHSEED=0')
-    if os.environ.get('BOAND_PROGRESS')=='1':raise ValueError('Disable diagnostic sampling for calibration')
-    directory=args.directory.resolve(); manifest=prepare(directory,args.profile)
-    print(directory,flush=True)
-    if args.dry_run:return
+def execute(directory,manifest):
     with run_lock(directory):
         atomic_json(directory/'status.json',dict(state='running',started=datetime.now(timezone.utc).isoformat()))
         try:
@@ -93,9 +86,9 @@ def main():
                     e.update(check_expected_front=True,expected_front=[[b,999999 if w=='infinity' else w] for b,w in r['result']['front']])
             atomic_json(directory/'resolved-entries.json',manifest['entries'])
             jobs=[('lmcut',e) for e in manifest['entries']]
-            jobs += [('hmax',next(e for e in manifest['entries'] if e['family']==f and all(e['parameters'][k]==v for k,v in params.items()))) for f,params in ANCHORS[:3]]
+            jobs += [('hmax',next(e for e in manifest['entries'] if e['family']==confirmation['family'] and all(e['parameters'][k]==v for k,v in confirmation['parameters'].items()))) for confirmation in manifest['hmax_confirmation']]
             rows=[]
-            with ThreadPoolExecutor(max_workers=2) as pool:
+            with ThreadPoolExecutor(max_workers=manifest['workers']) as pool:
                 futures=[pool.submit(job,directory,c,e) for c,e in jobs]
                 for f in futures:
                     rows.append(f.result());atomic_json(directory/'measurements.json',rows)
@@ -109,6 +102,20 @@ def main():
         except Exception as error:
             atomic_json(directory/'status.json',dict(state='failed',error=str(error)))
             raise
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--directory',type=Path,required=True)
+    parser.add_argument('--dry-run',action='store_true')
+    parser.add_argument('--profile',choices=('smoke','calibration'),default='calibration')
+    args=parser.parse_args()
+    if os.environ.get('PYTHONHASHSEED')!='0':raise ValueError('Set PYTHONHASHSEED=0')
+    if os.environ.get('BOAND_PROGRESS')=='1':raise ValueError('Disable diagnostic sampling for calibration')
+    directory=args.directory.resolve(); manifest=prepare(directory,args.profile)
+    print(directory,flush=True)
+    if args.dry_run:return
+    execute(directory,manifest)
 
 
 if __name__=='__main__':main()

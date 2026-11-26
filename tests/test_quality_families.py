@@ -4,6 +4,7 @@ from pathlib import Path
 from analysis.pddl_small_oracle import solve
 from experiment_support.benchmark_generators.quality_families import generate, render, ROOT
 from campaigns.journal_quality_calibration.run import CASES, ANCHORS
+from campaigns.journal_quality_calibration.followup import CASES as FOLLOWUP
 
 
 class QualityFamilyTests(unittest.TestCase):
@@ -19,6 +20,14 @@ class QualityFamilyTests(unittest.TestCase):
                     self.assertIsNone(m['reference_front'])
                     self.assertEqual(solve(m['domain_path'],m['problem_path'])['front'],front)
                     with self.assertRaises(FileExistsError):generate(family,folder,**params)
+
+    def test_followup_selection(self):
+        names=[render(f,**p)[0] for f,p in FOLLOWUP]
+        self.assertEqual(len(names),17)
+        self.assertEqual(len(set(names)),17)
+        self.assertEqual({f:sum(x==f for x,p in FOLLOWUP) for f in ('responders','tires','truck','elevators')},dict(responders=6,tires=3,truck=4,elevators=4))
+        original={render(f,**p)[0] for f,p in CASES}
+        self.assertEqual(len(set(names)&original),3)
 
     def test_parameters_and_selection(self):
         for family,params in [('responders',dict(victims=0)),('tires',dict(detour=4,fallback=5)),

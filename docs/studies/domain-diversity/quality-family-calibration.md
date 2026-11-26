@@ -3,7 +3,7 @@
 > Supporting study · [Study index](../README.md) · [Earlier witnesses](icaps-tradeoff-screen.md) · [Upstream screening](fond-upstream-screen.md).
 
 Four new parameterized generators provide a practical starting point for a
-larger quality benchmark alongside FrozenLake. Of 24 calibrated candidates,
+larger quality benchmark alongside FrozenLake. Of 24 initially calibrated candidates,
 **22 have an identified two-point finite front**: 17 completed FD/LM-cut searches
 and five additional cases with exact independent references but resource-limited
 searches. Two Elevator cases remain unknown. This is evidence for developing a
@@ -158,6 +158,69 @@ and width-nine pairs while increasing search work: width eight grows from
 an effort-control axis alongside the cost variation from width. The width-seven
 failures show that smaller geometry need not be easier. The four successful
 cases provide two distinct fronts, not four distinct cost landscapes.
+
+## Longer-budget follow-up interrupted by server contention
+
+Definition 4 predeclares 17 FD/LM-cut cases: six larger Responders, three Tires
+retries, four larger Truck and four larger Elevator inputs. It keeps two workers,
+6,000,000 KB/job and hash seed zero, with a 60-second planner limit. The Tires
+retries use byte-identical inputs from the initial run. The other fourteen
+inputs are new. This is a bounded calibration, not the proposed full pool.
+
+The run was **interrupted** after an externally killed planner and discovery
+of another active planning campaign on the server. Our process tree was stopped
+and checked for surviving jobs; the other campaign was left untouched. The kill
+returned `-9` at about 51 seconds, with recorded peak child RSS about 4.88 GiB.
+Kernel OOM logs were inaccessible, so its cause is unknown. It must not be
+relabelled as a confirmed per-job memory-limit failure or unsolvability.
+
+| Execution outcome | Cases | Interpretation |
+|---|---:|---|
+| Completed and replayed | 1 | Responders distance 3, victims 2: `(2,10), (9,9)` |
+| 60-second timeout, no policy | 2 | Responders `(distance,victims)=(2,3)` and `(1,4)`; no complete-front claim |
+| Externally killed | 1 | Responders `(1,3)`; cause unconfirmed |
+| Active when interrupted | 2 | Responders `(5,2)` and `(6,2)`; no finished execution record |
+| Not started | 11 | All three longer Tires searches, four Truck and four Elevator searches |
+
+The completed Responders case has two valid original-PDDL policy replays; its
+full-front oracle exceeded the small reference bounds. Its observed search time
+is about 1.37 seconds, but concurrent load prevents a controlled timing
+comparison. Neither the timeouts nor this single timing should set the final
+suite's difficulty cutoffs. In particular, the longer Tires budget has **not
+yet been evaluated**.
+
+All 17 independent checks ran before planner execution. Six completed, each
+with two finite pairs: Tires `(5,4)`, `(5,5)`, `(6,4)` reproduce the initial
+references; Truck `(5,7)`, `(6,8)`, `(8,10)` give fronts
+`{(6,11),(7,7)}`, `{(7,13),(8,8)}`, `{(9,17),(10,10)}`. The other eleven
+references bounded out; those checks are unknown, not singleton or unsolvable
+results. Truck `(8,16)` remains covered by the construction argument above,
+although its independent bounded oracle did not finish.
+
+Artifacts are in `runs/journal_quality_calibration/2026-11-26-followup-v4/`,
+with controller log `runs/quality-followup-20261126.log`. `interruption.json`
+records the administrative stop; raw exit codes and earlier artifacts remain
+unchanged. `outputs/quality-followup-review/partial-summary.json` inventories
+all 17 statuses separately. The normal finished-run analysis deliberately
+rejects this run. A future retry must use a fresh directory and preserve this
+interrupted observation; changed controller sources cannot silently resume it.
+
+The shared runner was factored into preparation and execution functions to
+support the explicit follow-up selection and budget. Before/after definition-3
+smokes in `2026-11-26-followup-before/` and `2026-11-26-followup-after/` both
+complete seven searches, replay fourteen policies and have identical cost sets.
+They occurred before the concurrent campaign was identified, so their timings
+are not controls for a performance claim. The dry-run and actual follow-up
+manifests match all 17 selected input hashes, limits and configurations. Nine
+relevant unit tests pass. No planner algorithm or generator semantics changed.
+
+**Next action:** wait for an exclusive campaign window, then retry the longer
+Tires cases and unresolved Responders settings. Until then, keep more-than-two
+victims and the larger Tires grid provisional; these results do not justify
+freezing the proposed 120-case pool. The first failed future also exposed that
+the controller waits for queued jobs when unwinding its executor; cancellation
+should be improved before another long run. The manual process-tree stop
+prevented the remaining queue from continuing in this interrupted run.
 
 ## Proposed larger selection matrix
 
