@@ -9,6 +9,7 @@ conclusions apply to the inputs and revisions each report records.
 
 | Study | Why consult it |
 |---|---|
+| [Parameterized quality family calibration](domain-diversity/quality-family-calibration.md) | Four uniform generators, 24 candidates, finite-front persistence, difficulty boundaries and a larger selection proposal |
 | [Upstream FOND collection screening](domain-diversity/fond-upstream-screen.md) | Pinned provenance matches, available generators, extra inputs and bounded original-PDDL checks |
 | [Two-point tradeoff screening](domain-diversity/icaps-tradeoff-screen.md) | Witnesses in seven domains, existing finite Elevator/First Responder cases, qualified singleton arguments and unresolved Blocksworld limits |
 

@@ -250,6 +250,12 @@
       "generator_source": "analysis/frozenlake_family_figures.py",
       "generator_sha256": "8bedde775d9edc4e218229765055f764627d85c26e79ebf9bd05571174f47c49",
       "parameters_source": "outputs/frozenlake-family-catalog/figures.json"
+    },
+    {
+      "report": "docs/studies/domain-diversity/quality-family-calibration.md",
+      "figure": "docs/figures/quality-calibration/fronts.png",
+      "generated_source": "outputs/quality-calibration-report/fronts.png",
+      "sha256": "611b19aa942fe14ba74420d98b380429241dec3166910930e818136206a24af7"
     }
   ]
 }
