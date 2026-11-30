@@ -1,0 +1,76 @@
+\documentclass[manuscript, screen, review]{jair}
+
+% Uncomment the JAIR Author Kit citation settings when adding references.
+% \RequirePackage[
+%   datamodel=acmdatamodel,
+%   style=acmauthoryear,
+%   backend=biber,
+%   giveninits=true,
+%   uniquename=init
+% ]{biblatex}
+% \renewcommand*{\bibopenbracket}{(}
+% \renewcommand*{\bibclosebracket}{)}
+% \addbibresource{references.bib}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\acmDOI{}
+\authorsaddresses{}
+
+\begin{document}
+
+\title[BOAND*]{BOAND* Journal Extension}
+\maketitle
+
+\section{Introduction}
+
+\section{Related Work}
+\subsection{Cost-Optimal FOND Planning}
+\subsection{Worst-Case Planning under Adversarial Outcomes}
+\subsection{Heuristic Search for Stochastic Shortest Paths}
+\subsection{Multi-Objective Planning under Uncertainty}
+
+\section{Problem Formulation}
+\subsection{FOND Tasks and State-Based Policies}
+\subsection{Strong and Strong-Cyclic Solutions}
+\subsection{Best- and Worst-Case Costs}
+\subsection{Pareto Coverage Sets}
+
+\section{Bi-Objective Search over Partial Policies}
+\subsection{Partial Policies and Their Extensions}
+\subsection{Search Order and Pruning}
+\subsection{Termination and Pareto Coverage}
+
+% Permit a page break while the outline consists only of consecutive headings.
+\pagebreak[0]
+
+\section{Heuristics for Partial Policies}
+\subsection{Admissibility and Exactness on Solutions}
+\subsection{Lower Bounds on Best-Case Cost}
+\subsection{Lower Bounds on Worst-Case Cost}
+\subsection{Single-Outcome Determinization for MaxSum}
+\subsection{Unbounded Estimates and Cyclic Completions}
+
+\section{Experimental Methodology}
+\subsection{Benchmark Suites and Certified Front Sizes}
+\subsection{Planner Implementations}
+\subsection{Single-Objective Baselines}
+\subsection{Pareto Coverage via Repeated Cost Bounds}
+\subsection{Correctness Checks and Evaluation Protocol}
+
+\section{Experimental Results}
+\subsection{Implementation Performance}
+\subsection{Scaling with Pareto Front Size}
+\subsection{Full Pareto Coverage and Single-Policy Quality}
+\subsection{Heuristic Accuracy and Evaluation Cost}
+
+\section{Discussion}
+
+\section{Conclusion}
+
+% \printbibliography
+
+\appendix
+\section{Reproducibility Checklist}
+
+\end{document}
