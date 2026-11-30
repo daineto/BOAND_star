@@ -1,0 +1,25 @@
+# Main takeaways from the BOAND* research notes
+
+## Single-outcome determinization for MaxSum
+
+**One outcome per action is enough to obtain a lower bound on worst-case cost.** Fix one of the original outcomes for each applicable action. If we follow a strong solution under those choices, we get one of the original policy's trajectories. The cheapest plan in the determinization costs at most as much as that trajectory, and the trajectory costs at most as much as the policy's worst case. An admissible classical heuristic for the determinization therefore also bounds the worst-case cost from below.
+
+**Tollund and Torralba already prove the lower bound from a state.** They also prove consistency for worst-case updates over all the outcomes when the heuristic is consistent along the selected transitions. Their solver, BLDFS, provides a candidate comparison with AND*-worst on tasks that admit a strong solution. [Tollund and Torralba (2026)](https://doi.org/10.1609/aaai.v40i43.40964).
+
+**The bound applies to partial policies.** MaxSum adds the cost already incurred along a trajectory to the estimate at its outgoing state and takes the maximum. The note proves that the result bounds the worst-case cost of every solution that extends the partial policy. It also proves that MaxSum is exact on solution policies. If the outcomes are fixed throughout search and the classical heuristic is consistent along those selected transitions, the MaxSum estimate cannot decrease when we add an action assignment.
+
+**An infinite estimate still allows a cyclic solution.** A cost-one action that either reaches the goal or returns to the same state can be retried arbitrarily many times. The retry policy is a strong-cyclic solution with best-case cost 1 and unbounded worst-case cost. If we keep only the retry outcome, the deterministic task has no plan. Its infinite estimate rules out a completion with finite worst-case cost, while the retry policy remains a valid completion.
+
+**For the extension.** Use the selected outcome only to compute the heuristic. Use all original outcomes when extending and checking policies. Keep the best-case heuristic separate because one chosen outcome can miss the cheapest trajectory. The proof establishes admissibility. Experiments would determine which outcomes to choose and whether the estimate improves runtime, memory use, or time to find the full Pareto coverage set. [Full research note](single-outcome-maxsum.md).
+
+## MOLAO* and MOLRTDP as possible baselines
+
+**The published methods keep enough pairs to cover all choices of weights.** They evaluate expected total costs and compute a convex coverage set. During search, a linear program looks for weights that make a candidate pair preferable to the alternatives. After search, the decision maker chooses weights that express a preference and uses those same weights at every state to extract a policy. BOAND* keeps one policy for every nondominated pair of best- and worst-case costs, including pairs that no weights select. For example, $(5,9)$ is nondominated among $(1,10)$, $(5,9)$, and $(6,6)$, but one of the outer pairs is always cheaper under a weighted sum.
+
+**Both trajectories must follow the same policy.** For a fixed policy, the best case takes the minimum over outcomes and the worst case takes the maximum. When two branches meet at a shared state, both must use the same action there. The note gives an acyclic example where combining different continuations at that state produces a pair that dominates both valid pairs, even though no state-based policy achieves it. Any adaptation that combines pairs must check agreement on action assignments, including when pruning continuations with equal costs.
+
+**We can recover the full Pareto coverage set from two searches.** First, find the Pareto coverage set among strong solutions. Then add one policy with the globally smallest best-case cost, using exact AND*-best over all valid policies. Remove dominated and duplicate pairs. Under positive costs, every genuinely cyclic solution has unbounded worst-case cost, so the added policy covers all the cyclic solutions. The note proves the decomposition. The published methods can handle cyclic policies under expected costs. For example, the retry policy above has expected cost 2 if both outcomes are equally likely, even though its worst-case cost is unbounded.
+
+**For the extension.** Discuss the published methods in related work. The first optional experimental baseline is an iMOLAO*-inspired search for the Pareto coverage set among strong solutions, paired with exact AND*-best. Check both the strong-solution set and the combined result against exhaustive policy enumeration on small tasks before benchmarking. Include both searches when measuring time to certify the full set. An MOLRTDP adaptation would additionally need a rule for when its trials can certify completion. [Full research note](molao-molrtdp.md).
+
+The [journal extension plan](research-plan.md) records how these results fit into the formalization, related work, and experiments.
