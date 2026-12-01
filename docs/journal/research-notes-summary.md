@@ -22,4 +22,12 @@
 
 **For the extension.** Discuss the published methods in related work. The first optional experimental baseline is an iMOLAO*-inspired search for the Pareto coverage set among strong solutions, paired with exact AND*-best. Check both the strong-solution set and the combined result against exhaustive policy enumeration on small tasks before benchmarking. Include both searches when measuring time to certify the full set. An MOLRTDP adaptation would additionally need a rule for when its trials can certify completion. [Full research note](molao-molrtdp.md).
 
+## Solution criteria and output choices
+
+**Strong-only search.** Require a closed policy with no reachable cycle. The journal plan uses this setting for matched worst-case comparisons, including BLDFS if it passes validation.
+
+**Pareto coverage and tied policies.** A Pareto coverage set keeps one policy per nondominated cost vector. Enumerating all Pareto-optimal policies also keeps distinct policies with equal vectors. The dominance proof will include a short remark on when equality permits pruning.
+
+**Weak policies.** If the solution test permits possible failure, the planner needs rules for when a policy is complete and how failure affects its cost. The journal plan treats this extension as future work.
+
 The [journal extension plan](research-plan.md) records how these results fit into the formalization, related work, and experiments.
