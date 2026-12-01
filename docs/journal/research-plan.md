@@ -32,6 +32,8 @@ The conference paper supplies the bi-objective formulation, BOAND*, policy-cost 
 
 **Algorithmic guarantees.** Replace proof sketches with a dependency-ordered set of lemmas and complete proofs of termination, validity of returned policies, preservation of all nondominated cost vectors, and removal of duplicate vectors. Make the frontier invariant explicit. Justify lexicographic extraction and each pruning rule, including equality cases and infinite values. Separate the unset-incumbent state from a legitimate infinite cost. Specify how a closed but improper policy is rejected without attempting to select a nonexistent outgoing state.
 
+**Remark in the dominance proof.** Give the pruning rule for enumerating all Pareto-optimal policies. Explain how strict dominance preserves distinct policies tied at a nondominated cost vector and identify the tie case in the lexicographic check.
+
 **Independent correctness validation.** Use exhaustive policy enumeration on small explicit tasks as an oracle. Compare complete cost-vector sets, rather than only checking individual returned policies. Include disconnected cycles, reachable cycles, deadlocks, reconvergent paths, equal vectors, cyclic-only solvable tasks, mixed strong and cyclic solutions, and unsolvable tasks. Test both objective orderings. Match every new pruning or representation change with a preservation argument and a targeted oracle check.
 
 ### Single-outcome determinization
@@ -123,6 +125,8 @@ For the proposed iMOLAO*-inspired baseline, start with small tasks that include 
 
 ### BLDFS comparison for worst-case cost
 
+Use a strong-only experimental setting for matched worst-case comparisons. Require closed policies without reachable cycles.
+
 Use the [authors' artifact](https://zenodo.org/records/17611158) to run BLDFS on the same positive-cost tasks as AND*-worst. The paper reports unit-cost experiments, so first check a small unit-cost task and a small non-unit-cost task against exhaustive policy enumeration. Verify that the input conversion preserves the goals, all outcomes, and the action costs. Also check the retry example to distinguish a solver certifying that no strong solution exists from a task having no FOND solution. Separate such cases from timeouts and report cost and runtime comparisons on tasks that admit strong solutions.
 
 Use common time and memory limits and count time for grounding and dominance preprocessing consistently. The main comparison measures time to certify one worst-case optimum. If reporting the best-case cost of a returned BLDFS policy, reconstruct the policy on the original task when outcome pruning is used and evaluate it with all original outcomes. The authors' pruning preserves the optimal worst-case value, and removing outcomes can change which trajectory determines the best case. Keep this comparison separate from the two solvers that compute the full PCS.
@@ -179,6 +183,8 @@ No fixed calendar is imposed here. The critical dependencies are semantic agreem
 The essential work covers complete proofs, related work in stochastic and adversarial planning, the improved implementation, the validated richer suite, and the experimental follow-up. Repeat the existing one-policy comparisons and prioritize a full-PCS comparison using repeated cost bounds. The single-outcome study can add a proof and evidence for its use in MaxSum once the relation to prior work and the implementation's treatment of cyclic solutions are clear.
 
 Optional directions include iMOLAO*-style search for the PCS among strong solutions, combined with exact AND*-best. An MOLRTDP adaptation is a follow-up if this approach is practical. Other options include new cost-preserving pruning, a general MOAND* algorithm, approximate or anytime frontier methods, constrained preference queries, alternative cycle metrics, and oversubscription planning.
+
+**Future work.** Extend the solution criterion to weak policies and define how possible failure affects policy costs and pruning.
 
 Before submission, assess whether the new evidence changes what can be concluded relative to ICAPS: complete correctness under explicit assumptions; a precise relationship to compatible stochastic or robust methods; measured behavior on certified larger fronts; and explanations for heuristic and implementation effects. Additional benchmark counts or implementation speed alone do not guarantee an adequate journal extension. The contribution comparison must identify concrete additional results and analyses without implying that any journal acceptance threshold has already been met.
 
