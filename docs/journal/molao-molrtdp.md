@@ -12,7 +12,7 @@ MOLAO* and MOLRTDP compute a **convex coverage set**. The set needs to contain a
 
 Consider three feasible cost pairs, written as (best case, worst case): $(1,10)$, $(5,9)$, and $(6,6)$. The middle pair is nondominated. The first pair improves the best case and worsens the worst case. The last pair improves the worst case and worsens the best case. Yet the average of the two outer pairs is $(3.5,8)$, which is strictly better than $(5,9)$ in both coordinates. For any choice of weights, the weighted cost of that average equals the average of the two outer weighted costs. At least one outer pair must therefore have strictly lower weighted cost than the middle pair. This arithmetic does not assume that the average itself is a feasible policy cost.
 
-A convex coverage set can omit $(5,9)$. The PCS must include it. An adaptation must therefore change both how policy costs are computed and which pairs are kept.
+A convex coverage set can omit $(5,9)$. The PCS must include it. An exact baseline for general BOAND* tasks must preserve nondominated pairs that weighted sums can miss. Evaluating the best and worst costs creates a separate requirement that remains even when weights can select every pair.
 
 ### How weights are used during search
 
@@ -38,6 +38,12 @@ The algorithms, their residual thresholds, and their assumptions are described i
 
 ## What changes for best and worst cases
 
+### Applicability with a fixed choice of weights
+
+Even if every nondominated best/worst pair is the unique optimum for some choice of weights, MOLAO*, iMOLAO*, and MOLRTDP require an adaptation. Such weights tell us which pairs can be recovered by solving weighted optimization problems. The algorithms still need to solve the right problem for each fixed choice.
+
+In the published methods, weighting the expected-cost objectives gives another expected total cost. We can apply the weights to the action costs, sum those costs along each execution, and take the expectation. For best and worst costs, fixed weights $\alpha$ and $1-\alpha$, with $0<\alpha<1$, give the objective $\alpha B_\pi(s_0)+(1-\alpha)W_\pi(s_0)$. Here we take the minimum and supremum of total cost over executions of the same policy before applying the weights. Different executions can determine the two costs, and which ones do depends on the policy. The published probability-weighted updates compute expectations. An adaptation needs updates that evaluate these extrema. [Chen et al. (2023), Sections 2–3](https://arxiv.org/html/2303.14363v1).
+
 ### Evaluation of a fixed policy
 
 Let $B_\pi(s)$ and $W_\pi(s)$ be the best and worst costs from $s$ under a solution policy $\pi$. Let $c(a)$ be the positive cost of action $a$. For any reachable non-goal state $s$, let $a=\pi(s)$. The policy values satisfy
@@ -61,6 +67,8 @@ Consider an initial action with outcomes $x$ and $y$. The two branches reconverg
 | $B$ with continuation costs $(50,50)$ | 52 | 152 |
 
 An independent combination can choose $A$ after $x$ and $B$ after $y$. Its best cost is $\min(2+1,102+50)=3$ and its worst cost is $\max(2+100,102+50)=152$. The resulting vector $(3,152)$ dominates both vectors in the table. It requires choosing different actions at $z$ depending on the preceding outcome, which a state-based policy cannot do.
+
+Both achievable pairs in the example are uniquely optimal for some positive weights. With weight $\alpha$ on the best case, $A$ has the lower weighted cost when $\alpha>50/99$, and $B$ has the lower weighted cost when $\alpha<50/99$. The unattainable pair arises even in this example because the two branches choose incompatible actions at $z$.
 
 One way to enforce agreement is to store the policy that produces each continuation's cost pair and combine continuations only when their action assignments agree. This also affects pruning. A continuation that looks better from one successor may assign an action that conflicts with the policy needed from another successor. Even two continuations with equal costs can make different action assignments, so discarding one requires an argument that the required solution pairs are preserved.
 
