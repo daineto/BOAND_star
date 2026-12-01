@@ -1,8 +1,9 @@
 # BOAND* journal manuscript
 
-[main.tex](main.tex) is the manuscript outline in JAIR review format. The
-[research plan](../../docs/journal/research-plan.md) describes the work behind
-the outline.
+[main.tex](main.tex) assembles the manuscript in JAIR review format. Each
+section and the reproducibility appendix have their own outline file in
+[sections/](sections/). The [research plan](../../docs/journal/research-plan.md)
+describes the work behind the outline.
 
 To build it, copy the following files from the `JAIR_Example_Template`
 directory of the JAIR Author Kit next to `main.tex`. Keep the kit files
