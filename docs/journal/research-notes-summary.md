@@ -38,4 +38,12 @@
 
 **Weak policies.** If the solution test permits possible failure, the planner needs rules for when a policy is complete and how failure affects its cost. The journal plan treats this extension as future work.
 
+## Expected costs and MDPs
+
+**Expected cost is monotone under policy extension.** Evaluate a partial policy up to its first goal or unassigned state. With fixed transition probabilities and nonnegative costs, the same outcomes give an execution prefix of every extension. The extension can only add cost. The expected prefix cost is therefore a lower bound and becomes exact on completed solution policies.
+
+**Best and worst costs are extrema over transition probabilities.** For a fixed closed, proper FOND policy with positive action costs, vary the probabilities independently at each state–action pair over the original outcomes. The infimum of expected cost is the best case and the supremum is the worst case. The result also holds with strictly positive probabilities. For example, the unit-cost retry policy has expected cost $1/p$, which becomes unbounded as the goal probability $p$ approaches zero.
+
+**The argument extends to deterministic policies in finite MDPs.** It supports two expected costs in a stochastic shortest-path problem, expected costs over a finite horizon, and nonnegative discounted costs. The resulting Pareto coverage set can answer expected-cost constraints within the same policy class. The note gives a small example where randomization improves a constrained optimum, so that broader policy class requires a separate treatment.
+
 The [journal extension plan](research-plan.md) records how these results fit into the formalization, related work, and experiments.
