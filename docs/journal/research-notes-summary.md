@@ -22,6 +22,12 @@
 
 **For the extension.** Discuss the published methods in related work. The first optional experimental baseline is an iMOLAO*-inspired search for the Pareto coverage set among strong solutions, paired with exact AND*-best. Check both the strong-solution set and the combined result against exhaustive policy enumeration on small tasks before benchmarking. Include both searches when measuring time to certify the full set. An MOLRTDP adaptation would additionally need a rule for when its trials can certify completion. [Full research note](molao-molrtdp.md).
 
+## Iterative baseline for the full Pareto coverage set
+
+**Repeat exact searches with a tighter worst-case bound.** Start by minimizing best-case cost and breaking ties on worst-case cost. After recording a pair, require a strictly smaller worst-case cost for the next search. If the first policy has unbounded worst-case cost, the next search admits only finite worst-case costs.
+
+**Certify completion.** Each feasible search yields a nondominated pair. Any remaining nondominated pair must have a strictly smaller worst-case cost. Stop when an exact search proves that no policy meets the next bound. Validate against exhaustive policy enumeration on small tasks and include every search, including the final one, in the runtime. [Journal research plan](research-plan.md#new-full-pcs-baseline-using-repeated-cost-bounds).
+
 ## Solution criteria and output choices
 
 **Strong-only search.** Require a closed policy with no reachable cycle. The journal plan uses this setting for matched worst-case comparisons, including BLDFS if it passes validation.
