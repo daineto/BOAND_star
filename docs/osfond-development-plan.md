@@ -11,10 +11,11 @@ subsequent instructions. The preserved handoff and evidence remain unchanged.
    and utility-loss measures, nonnegative compiled components and canonical
    terminal bookkeeping. See the [grounded interface](osfond-grounded.md) for
    the original/compiled correspondence and independent validation.
-3. **Robust-budget queries with blind guidance.** Add robust-budget pruning,
-   query-specific four-dimensional ordering and blind utility-frontier search.
-   Retain complete original-action outcome groups and stationary decisions at
-   shared logical states.
+3. **Robust-budget queries with blind guidance — implemented.** Finite Cmax
+   budgets, query-specific four-dimensional ordering and blind utility-frontier
+   search. Retains original-action outcome groups and stationary decisions at
+   shared logical states; exhaustive original-policy oracles validate coverage
+   and four-dimensional representatives.
 4. **Published bound-sensitive hmax and informed integration.** Implement the
    Katz–Keyder heuristic specified below, integrate extended parsing and required
    backend cost support, and validate every informed policy bound before use.

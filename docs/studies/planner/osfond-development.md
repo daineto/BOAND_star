@@ -42,3 +42,29 @@ two unsolvable controls complete without policies. Source stays fixed during
 each run. Raw smoke logs are in `outputs/osfond-stages/`.
 
 No frozen benchmark, campaign definition, archive or packaged evidence changes.
+
+## Stage 3: finite robust-budget query search
+
+Stage 2 parent: `684868a`. Query definition `robust-utility-v1` supports finite
+robust execution budgets with guaranteed, potential or joint utility objectives.
+It uses exact full recomputation, one stationary action per logical state,
+canonical suffix assignment and the manuscript's full four-dimensional keys.
+It rejects optimistic/infinite budgets and reports resource-limited searches as
+explicitly incomplete. No unit-cost classical heuristic is consulted.
+
+The eight new query tests enumerate all original stationary decision maps on
+35 random small tasks across all three query types, plus analytical cases.
+They compare original trajectory/terminal-value query fronts and verify that
+every returned representative is nondominated in the full four dimensions.
+The archived dominated-representative example returns the cheap policy with
+`(Cmin,Cmax,Umin,Umax)=(1,1,10,100)`. Shared-state and boundary-budget tests guard
+against treating differing histories as separate decisions.
+
+| Check | Result | Artifact |
+|---|---|---|
+| Stage 3 relevant tests | 35 passed | `outputs/osfond-stages/stage3-tests.log` |
+| Stage 3 smoke | 14/14 complete, 12/12 solvable solved, 14 policies replayed; 13.56 s | `runs/journal_development/2026-12-04T10-05-02Z-smoke-95a430a3/` |
+
+The unchanged stage-2 smoke is the before gate. Smoke settings, expected cost
+sets, native build and scientific selections remain unchanged. No timing
+improvement is claimed.
