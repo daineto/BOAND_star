@@ -3311,3 +3311,26 @@ recommend compact policy storage as the next focused optimization target,
 without excluding future policy-level guidance improvements. Diagnostics are
 sampled, add overhead and may fail under hard kills; no new optimization or
 full campaign was run.
+
+### 2026-12-04 — OS/FOND utility-bound exploration (no production optimization)
+
+User-requested hypothesis: independent per-variable terminal-loss bounds and
+bounded AND/OR lookahead can strengthen the implemented Katz–Keyder hmax.
+Parent `cea0b91`; diagnostic candidate is the commit containing this entry.
+No production planner, execution, campaign or benchmark changes. Reimplemented
+the two ideas in `analysis/osfond_heuristic_candidates.py`, using exact costs,
+separate best/worst loss backups and independent original-policy replay.
+
+One process, seed 2910, hashseed 0, 400 four-state tasks, five fixed budgets,
+32,400 enumerated decision maps and 59,564 feasible map/budget checks. No bound
+violations; sum beats Katz in 653/2,000 cases; depth-three worst/best bounds beat
+sum in 738/458 cases. All 41 relevant tests pass. See
+`docs/studies/planner/osfond-heuristic-candidates.md` for arguments, limitations
+and commands; raw evidence is `outputs/osfond-heuristic-candidates/`.
+
+Retain diagnostic implementations/tests and recommend sum as the first future
+integration candidate. Neither candidate is enabled in search. No runtime,
+memory, node-count or speedup claim; no timing baseline/comparison or campaign
+was run. Journal smoke is unnecessary for this isolated analysis change.
+Production adoption requires the documented correctness and repeated timing
+gates, with a separate OS/FOND baseline.
