@@ -191,6 +191,12 @@ class CompilationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             OSFONDTask(task.original, (task.variables[0], task.variables[0]))
 
+    def test_missing_utility_value_on_an_outcome_fails_before_pruning(self):
+        original = make_task({0: [('go', [1], 1)]}, {0: 0, 1: 0}).original
+        task = OSFONDTask(original, (UtilityVariable('v', (UtilityValue('only', 1, requires={'s0'}),)),))
+        with self.assertRaisesRegex(ValueError, 'no unique value'):
+            task.actions(task.initial_state)
+
     def test_random_policy_correspondence_and_exact_identities(self):
         rng = random.Random(902)
         for _ in range(120):

@@ -141,3 +141,116 @@ tasks, independently evaluate original trajectory costs and terminal utilities,
 and check both projected query coverage and full-vector nondominance. They
 include the archived cheap-versus-expensive representative counterexample,
 budget boundaries, shared states with unequal incoming costs and cycle pruning.
+
+## Published bound-sensitive hmax
+
+Select `search(task, query, heuristic='hmax')`. Model version
+`katz-keyder-hmax-v1` implements Katz and Keyder's published budget-filtered
+achiever recurrence. It is not the archived conditioned-Cmax estimator.
+[Primary source, section “Bound-Sensitive hmax,” Theorem 2](https://ctpelok77.github.io/papers/aaai2022b.pdf).
+
+The model uses loss as primary cost and execution as secondary cost. First
+compute ordinary secondary-cost hmax fact estimates. An action is eligible as
+an achiever only when its own secondary cost plus the maximum secondary
+precondition estimate fits the remaining budget. Compute primary-cost hmax over
+these eligible achievers, using minimum over achievers and maximum over
+preconditions/goals. Nonnegative costs, including zero components, reach a
+fixed point. No sum of per-variable utility bounds replaces this recurrence.
+
+The compiled relaxation uses all original deterministic outcomes, dual rails
+for Boolean conditions, a stop marker, and independent utility-accounting
+goals. It removes bookkeeping order from the heuristic model while real search
+retains the canonical accounting order. This is a delete relaxation of the
+implemented compilation. In particular two unreachable unit-utility soft goals
+give hmax loss 1 although their exact combined loss is 2. Canonical accounting
+would otherwise introduce a sequential additive chain into that example.
+
+For a pending state s, the available capacity is `B - g_execution_max(s)`.
+Every suffix of a robust stationary completion must fit this capacity after
+every incoming history. Positive original cycles are already infeasible under
+a finite robust budget. A real feasible suffix therefore has no action filtered
+out by its admissible secondary estimate, and its loss is at least the relaxed
+primary hmax estimate. Removing accounting order only enlarges the relaxation.
+This establishes a lower bound on each real suffix loss, rather than assuming
+the deterministic theorem establishes all FOND queue dimensions automatically.
+
+Combine these state estimates with minimum/maximum accumulated losses on the
+outgoing frontier using MinSum/MaxSum. The minimum combination lower-bounds the
+best terminal loss; the maximum combination lower-bounds the worst loss because
+every outgoing state must be handled. Completed goals contribute estimate zero,
+so both are exact on solutions. Execution bounds stay unconditional. Cache keys
+include logical state and remaining capacity. Tests check all four partial bounds
+against known robust completions, exact query fronts, and full-vector
+nondominance independently of compiled loss evaluation.
+
+## Restricted PDDL adapter and command line
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m planner.osfond DOMAIN.pddl PROBLEM.pddl \
+  --heuristic hmax --grounder downward-direct --utilities both \
+  --output outputs/osfond-answer.json
+```
+
+Use a fresh output file. Optional `--budget` overrides `:bound`, including exact
+fractions. The problem extension has this form:
+
+```lisp
+(:utility (= (delivered parcel1) 10) (= (not (damaged parcel1)) 3))
+(:bound 7.5)
+```
+
+Adapter `osfond-pddl-v1` supports typed Boolean STRIPS with conjunctive positive
+or negative preconditions, nondeterministic outcomes and constant increments
+of scalar `(total-cost)`. All outcomes of a lifted action must have the same
+finite positive total increment. Common outer increments and equal increments
+inside outcomes are supported. If any cost syntax is present, all original
+actions require a positive cost; missing, zero, negative, outcome-dependent or
+state-dependent costs fail. Plain PDDL without any cost syntax explicitly uses
+the unit-cost convention. Decimal/scientific literals and fraction tokens are
+read exactly as rationals.
+
+Utility annotations must refer to declared ground atoms. Positive/negative
+annotations for the same atom define its two Boolean utilities, with omitted
+values zero. Different atoms are different Boolean utility variables; the
+adapter does not infer a finite-domain grouping from one-hot predicates.
+Programmatic `UtilityVariable.one_hot` remains available for explicitly grouped
+models. The semantics and heuristic strength of this encoding must be recorded
+in a future scientific campaign.
+
+Original hard goals must be absent or empty; nonempty goals are rejected rather
+than silently ignored. General numeric fluents, cost conditions, nonzero initial
+accumulated cost, derived predicates, quantified/conditional effects, disjunction
+and logical equality are unsupported. The original source files are never
+modified. Stripped Boolean grounding happens in a temporary directory, using
+Pyperplan without relevance pruning or the pinned direct-FD grounder before SAS
+pruning. True original static facts are restored, including those mentioned only
+by utilities. The pinned PDDL frontend's empty-conjunction ambiguity is handled
+with a fresh immutable true identity atom for its parser-only goal/no-ops. It
+does not change original utility or action choices.
+
+`downward-direct` selects the native dependency's grounder; the new bound-sensitive
+heuristic is evaluated by the exact Python implementation. It does not invoke
+the native unit hmax or LM-cut. Build the pinned dependency first using the
+backend guide. The loader temporarily changes cwd because existing grounding
+helpers emit auxiliary files; use separate processes for concurrent loads.
+
+CLI jobs cap virtual memory at 6,000,000 KB. `--timeout` (default 30 seconds)
+limits search, excluding preprocessing; an external runner must bound the entire
+job. `--max-expansions` can impose an additional search cap. Complete results
+exit 0; explicit incomplete results exit 2. Output records exact cost/utility
+strings, query/compilation/heuristic versions, raw-input byte hashes, separate
+preprocessing/setup/bound-evaluation timings and original policies. Every answer
+is independently replayed against original grounded transitions and terminal
+utilities before output. Replay does not use compiled loss costs or the shared
+prefix evaluator. A valid incumbent in an incomplete run does not establish a
+complete frontier.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m unittest \
+  tests.test_osfond_hmax tests.test_osfond_parsing -v
+```
+
+This is a validated small-task implementation, not evidence that the archived
+manuscript benchmarks all fit this parser subset or that their old tables are
+reproduced. Native heuristic acceleration and larger-scale evaluation remain
+future work.

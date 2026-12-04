@@ -92,6 +92,12 @@ class RobustSearchTests(unittest.TestCase):
         self.assertEqual(result.answers[0].evaluation.vector, (0, 0, 100, 100))
         self.assertGreater(result.counters['pruned_budget'], 0)
 
+    def test_large_utilities_and_closed_traps_do_not_overflow(self):
+        huge = 10 ** 400
+        task = make_task({0: [('trap', [0], 1)]}, {0: 0, 1: huge})
+        result = self.compare_oracle(task, RobustQuery(huge))
+        self.assertEqual(result.answers[0].evaluation.vector, (0, 0, huge, huge))
+
     def test_limits_are_explicit_incomplete_outcomes(self):
         task = make_task({0: [('go', [1], 1)]}, {0: 0, 1: 1})
         for limits in ({'max_expansions': 0}, {'timeout': 0}):

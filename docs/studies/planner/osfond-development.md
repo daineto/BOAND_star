@@ -68,3 +68,61 @@ against treating differing histories as separate decisions.
 The unchanged stage-2 smoke is the before gate. Smoke settings, expected cost
 sets, native build and scientific selections remain unchanged. No timing
 improvement is claimed.
+
+## Stage 4: published hmax, restricted PDDL and original replay
+
+Parent: `0cb6f96`. Implemented the published single-secondary-bound hmax
+recurrence as `katz-keyder-hmax-v1`, with all-outcome/dual-rail relaxation and
+independent bookkeeping goals. The real compilation remains canonical; relaxing
+the accounting order preserves the cited max aggregation. Robust remaining
+capacity uses the worst incoming execution prefix. Only loss estimates are
+budget-sensitive; execution-cost estimates are unconditional. See the interface
+guide for the FOND lower-bound argument rather than applying the deterministic
+theorem to all queue components without justification.
+
+`osfond-pddl-v1` supports the documented Boolean/constant-action-cost subset,
+grounded positive/negative utilities and exact fractional bounds. It explicitly
+rejects outcome-dependent costs, general numeric constructs and nonempty original
+hard goals. Static utility-only true facts are retained. The parser-only empty
+goal/no-op representation adds a fresh immutable identity atom to work around an
+ambiguity in the pinned PDDL frontend. Original outcomes and utility are unchanged.
+Pyperplan and pinned direct-FD grounding are supported; the new heuristic is
+Python, not native unit hmax. Direct grounder output includes pinned translator
+provenance. Source input hashes preserve raw Windows line endings.
+
+CLI output includes exact metric strings, version identifiers, preprocessing,
+heuristic setup and bound-evaluation timings, explicit completion and independent
+original-task replay. `analysis.osfond_replay` evaluates original positive-cost
+trajectories and terminal utilities with NetworkX, without the compiled loss
+graph or prefix evaluator. CLI search deadlines exclude preprocessing; external
+job limits must include it.
+
+| Check | Result | Artifact |
+|---|---|---|
+| Full repository suite | 253 tests passed, 50.41 s | `outputs/osfond-stages/stage4-all-tests.log` |
+| Final OS/FOND focused suite, including added outcome-value validation | 45 tests passed, 3.93 s | `outputs/osfond-stages/stage4-final-targeted.log` |
+| First stage-4 smoke, sandbox | Deadline failure: 8 finished, 4 interrupted, 2 pending | `runs/journal_development/2026-12-04T10-21-39Z-smoke-89b3d2e5/` |
+| Unchanged sandbox retry | Same suite deadline failure after 8 jobs | `runs/journal_development/2026-12-04T10-23-00Z-smoke-c67aa390/` |
+| Identical smoke command on host | 14/14 complete, 12/12 solvable solved, 14 policies replayed; 11.96 s | `runs/journal_development/2026-12-04T10-25-37Z-smoke-baa01600/` |
+
+The host run used the same command, selection, four workers, job resource limits,
+hash seed and 60-second suite deadline. Interrupted sandbox jobs had no planner
+stdout/stderr; generated wrappers copy the source tree before launching timed
+search. Inspection found no competing planner campaign or memory shortage.
+The host success distinguishes the observed execution-context failure from a
+reproduced planner regression; its exact sandbox cause is unresolved. Failed
+attempts are retained, not counted as unsolvability or successful measurements.
+
+Heuristic validation includes the published two-unreachable-soft-goal reference
+(hmax 1 versus exact loss 2), own-action-cost budget filtering, exact threshold
+fractions, zero-cost fixed points, budget-keyed caching, 60 random deterministic
+tasks with exact path/budget oracles, and partial four-bound checks against
+independently evaluated robust completions. All scalar/joint query oracle tests
+also run with hmax, including the dominated-representative example. PDDL tests
+cover static utilities, negative utility literals, parameters/negative
+preconditions, no-op outcomes, both grounding paths, invalid input and CLI replay.
+
+One final metadata-only addition records direct-FD translation provenance; its
+dedicated parser tests are rerun before commit. No scientific timing comparison,
+full benchmark result, old-table reproduction or native heuristic acceleration
+is claimed.

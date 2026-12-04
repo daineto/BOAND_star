@@ -125,6 +125,7 @@ class OSFONDTask:
             self.utility(state)  # Check the value partition at each reached state.
             groups = {}
             for operator, child in self.original.get_successor_states(state):
+                self.utility(child)  # Reject missing values before any query pruning.
                 groups.setdefault(action_name(operator.name), []).append(child)
             actions = tuple(CompiledAction(name, 'original', tuple(dict.fromkeys(children)),
                                            self.original.execution_cost(name), 0)

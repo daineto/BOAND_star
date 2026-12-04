@@ -16,9 +16,11 @@ subsequent instructions. The preserved handoff and evidence remain unchanged.
    search. Retains original-action outcome groups and stationary decisions at
    shared logical states; exhaustive original-policy oracles validate coverage
    and four-dimensional representatives.
-4. **Published bound-sensitive hmax and informed integration.** Implement the
-   Katz–Keyder heuristic specified below, integrate extended parsing and required
-   backend cost support, and validate every informed policy bound before use.
+4. **Published bound-sensitive hmax and informed integration — implemented for
+   the documented grounded/PDDL subset.** The Katz–Keyder recurrence below,
+   robust policy-bound integration, restricted constant-cost PDDL parsing and
+   Pyperplan/pinned direct-FD grounding are available. General numeric PDDL and
+   native C++ evaluation of the new heuristic remain unsupported.
 5. **Scientific evaluation.** Add a separately versioned OS/FOND campaign,
    matched scalar baseline and refreshed experiments after solver validation.
 

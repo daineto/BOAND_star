@@ -60,8 +60,8 @@ def evaluate_policy(task, strategy):
     loss_max = max((bounds.maximum[1][state] for state in leaves), default=math.inf)
     return PolicyEvaluation(bounds, frozenset(pending), frozenset(goals), closed, proper,
                             c_min, c_max, loss_min, loss_max,
-                            task.maximum_utility - loss_max,
-                            task.maximum_utility - loss_min)
+                            -math.inf if loss_max == math.inf else task.maximum_utility - loss_max,
+                            -math.inf if loss_min == math.inf else task.maximum_utility - loss_min)
 
 
 def project_policy(strategy):
