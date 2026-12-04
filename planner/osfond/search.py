@@ -1,5 +1,5 @@
 """Query-specific stationary-policy search for finite robust OS/FOND budgets."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import heapq
 import itertools
 import math
@@ -7,6 +7,8 @@ import time
 
 from planner.costs import nonnegative_cost
 from .evaluation import evaluate_policy
+from .heuristics import (HEURISTIC_VERSIONS, AndOrUtilityBounds, BoundSensitiveHMax,
+                         IndependentUtilityBounds, LookaheadTimeout, LossBounds)
 
 
 @dataclass(frozen=True)
@@ -56,25 +58,27 @@ class QueryResult:
     heuristic: str
     heuristic_setup_seconds: float = 0
     heuristic_seconds: float = 0
+    lookahead_depth: object = None
+    heuristic_cache: dict = field(default_factory=dict)
 
 
-def policy_bounds(evaluation, query, estimate_loss=None):
+def policy_bounds(evaluation, query, estimate_losses=None):
     """Admissible and goal-aware four-dimensional bounds for robust queries.
 
     Every suffix at a shared state must fit B minus its *worst* prefix, since
     stationary continuations are available after every incoming history.
     This conditions only the loss estimate; execution bounds stay unconditional.
+    The callback returns (worst-loss, best-loss) lower bounds. MaxSum uses the
+    former, MinSum the latter; a worst-loss bound need not bound each trajectory.
     """
-    if estimate_loss is None or evaluation.c_max > query.budget:
+    if estimate_losses is None or evaluation.c_max > query.budget:
         return evaluation.vector
     low, high = [], []
     for state in evaluation.pending | evaluation.goals:
-        h = (0 if state in evaluation.goals else
-             estimate_loss(state, query.budget - evaluation.prefixes.maximum[0][state]))
-        if h == math.inf:
-            return evaluation.c_min, evaluation.c_max, math.inf, math.inf
-        low.append(evaluation.prefixes.minimum[1][state] + h)
-        high.append(evaluation.prefixes.maximum[1][state] + h)
+        worst, best = (LossBounds(0, 0) if state in evaluation.goals else
+                       estimate_losses(state, query.budget - evaluation.prefixes.maximum[0][state]))
+        low.append(evaluation.prefixes.minimum[1][state] + best)
+        high.append(evaluation.prefixes.maximum[1][state] + worst)
     return evaluation.c_min, evaluation.c_max, max(high, default=math.inf), min(low, default=math.inf)
 
 
@@ -82,7 +86,8 @@ def weakly_dominates(left, right):
     return all(x <= y for x, y in zip(left, right))
 
 
-def search(task, query, *, heuristic='blind', max_expansions=None, timeout=None):
+def search(task, query, *, heuristic='blind', lookahead_depth=None,
+           max_expansions=None, timeout=None):
     """Return query coverage representatives only if complete is true.
 
     Stop assigns the entire unique bookkeeping suffix without searching its
@@ -92,72 +97,87 @@ def search(task, query, *, heuristic='blind', max_expansions=None, timeout=None)
     """
     if not isinstance(query, RobustQuery):
         raise ValueError('Expected RobustQuery')
-    if heuristic not in ('blind', 'hmax'):
-        raise ValueError('Guidance must be blind or hmax (Katz–Keyder)')
+    if heuristic not in HEURISTIC_VERSIONS:
+        raise ValueError('Guidance must be blind, hmax, utility-sum or andor')
+    if heuristic == 'andor':
+        lookahead_depth = 2 if lookahead_depth is None else lookahead_depth
+        if type(lookahead_depth) is not int or lookahead_depth < 0:
+            raise ValueError('Lookahead depth must be a nonnegative integer')
+    elif lookahead_depth is not None:
+        raise ValueError('lookahead_depth is only supported with andor guidance')
     if max_expansions is not None and (type(max_expansions) is not int or max_expansions < 0):
         raise ValueError('max_expansions must be a nonnegative integer')
     if timeout is not None:
         timeout = nonnegative_cost(timeout)
     started = time.monotonic()
     setup_started = time.perf_counter()
-    estimate = None
+    model = None
     heuristic_seconds = 0
     if heuristic == 'hmax':
-        from .heuristics import BoundSensitiveHMax
-        estimate = BoundSensitiveHMax(task).evaluate
+        model = BoundSensitiveHMax(task)
+    elif heuristic == 'utility-sum':
+        model = IndependentUtilityBounds(task)
+    elif heuristic == 'andor':
+        model = AndOrUtilityBounds(task, lookahead_depth,
+                                  expired=lambda: timeout is not None and time.monotonic() - started >= timeout)
     setup_seconds = time.perf_counter() - setup_started
     def bounds_for(evaluation):
         nonlocal heuristic_seconds
         tick = time.perf_counter()
-        vector = policy_bounds(evaluation, query, estimate)
-        heuristic_seconds += time.perf_counter() - tick
-        return vector
+        try:
+            return policy_bounds(evaluation, query, None if model is None else model.estimate)
+        finally:
+            heuristic_seconds += time.perf_counter() - tick
     serial, queue, answers = itertools.count(), [], []
     counters = dict.fromkeys(('iterations', 'expansions', 'generations', 'pruned_budget',
                               'pruned_query', 'pruned_improper', 'max_open'), 0)
-    root = evaluate_policy(task, {})
-    root_vector = bounds_for(root)
-    heapq.heappush(queue, (query.key(root_vector), next(serial), {}, root, root_vector))
-    counters['max_open'] = 1
     complete = True
-    while queue:
-        if timeout is not None and time.monotonic() - started >= timeout:
-            complete = False
-            break
-        _, _, strategy, evaluation, vector = heapq.heappop(queue)
-        counters['iterations'] += 1
-        if evaluation.c_max > query.budget:
-            counters['pruned_budget'] += 1
-            continue
-        if any(weakly_dominates(query.objectives(answer.evaluation.vector),
-                               query.objectives(vector)) for answer in answers):
-            counters['pruned_query'] += 1
-            continue
-        if evaluation.closed:
-            if evaluation.proper:
-                answers.append(Solution(strategy, evaluation))
-            else:
-                counters['pruned_improper'] += 1
-            continue
-        if max_expansions is not None and counters['expansions'] >= max_expansions:
-            complete = False
-            break
-        counters['expansions'] += 1
-        # Terminal suffixes are assigned immediately; pending states are original.
-        state = min(evaluation.pending, key=lambda value: tuple(sorted(value)))
-        for action in task.actions(state):
-            counters['generations'] += 1
-            if action.kind == 'stop':
-                child = task.terminal_extension(strategy, state)
-            else:
-                child = dict(strategy)
-                child[state] = action
-            bounds = evaluate_policy(task, child)
-            if bounds.c_max > query.budget:
+    try:
+        root = evaluate_policy(task, {})
+        root_vector = bounds_for(root)
+        heapq.heappush(queue, (query.key(root_vector), next(serial), {}, root, root_vector))
+        counters['max_open'] = 1
+        while queue:
+            if timeout is not None and time.monotonic() - started >= timeout:
+                complete = False
+                break
+            _, _, strategy, evaluation, vector = heapq.heappop(queue)
+            counters['iterations'] += 1
+            if evaluation.c_max > query.budget:
                 counters['pruned_budget'] += 1
                 continue
-            vector = bounds_for(bounds)
-            heapq.heappush(queue, (query.key(vector), next(serial), child, bounds, vector))
-        counters['max_open'] = max(counters['max_open'], len(queue))
+            if any(weakly_dominates(query.objectives(answer.evaluation.vector),
+                                   query.objectives(vector)) for answer in answers):
+                counters['pruned_query'] += 1
+                continue
+            if evaluation.closed:
+                if evaluation.proper:
+                    answers.append(Solution(strategy, evaluation))
+                else:
+                    counters['pruned_improper'] += 1
+                continue
+            if max_expansions is not None and counters['expansions'] >= max_expansions:
+                complete = False
+                break
+            counters['expansions'] += 1
+            # Terminal suffixes are assigned immediately; pending states are original.
+            state = min(evaluation.pending, key=lambda value: tuple(sorted(value)))
+            for action in task.actions(state):
+                counters['generations'] += 1
+                if action.kind == 'stop':
+                    child = task.terminal_extension(strategy, state)
+                else:
+                    child = dict(strategy)
+                    child[state] = action
+                bounds = evaluate_policy(task, child)
+                if bounds.c_max > query.budget:
+                    counters['pruned_budget'] += 1
+                    continue
+                vector = bounds_for(bounds)
+                heapq.heappush(queue, (query.key(vector), next(serial), child, bounds, vector))
+            counters['max_open'] = max(counters['max_open'], len(queue))
+    except LookaheadTimeout:
+        complete = False
     return QueryResult(answers, complete, counters, time.monotonic() - started, query,
-                       heuristic, setup_seconds, heuristic_seconds)
+                       heuristic, setup_seconds, heuristic_seconds, lookahead_depth,
+                       {} if model is None else model.cache_statistics())

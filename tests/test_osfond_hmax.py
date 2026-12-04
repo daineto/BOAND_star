@@ -97,11 +97,11 @@ class PublishedRecurrenceTests(unittest.TestCase):
             for _ in range(4):
                 partial = {s: a for s, a in compiled.items() if rng.random() < .6}
                 evaluation = evaluate_policy(task, partial)
-                bounds = policy_bounds(evaluation, query, model.evaluate)
+                bounds = policy_bounds(evaluation, query, model.estimate)
                 self.assertTrue(all(b <= v for b, v in zip(bounds, exact)), (bounds, exact))
                 checked += 1
             closed = evaluate_policy(task, compiled)
-            self.assertEqual(policy_bounds(closed, query, model.evaluate), exact)
+            self.assertEqual(policy_bounds(closed, query, model.estimate), exact)
         self.assertGreater(checked, 100)
 
 

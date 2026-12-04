@@ -12,6 +12,7 @@ conclusions apply to the inputs and revisions each report records.
 | [Positive execution costs](planner/positive-execution-costs.md) | Weighted grounded-task interface, infinity audit and independent correctness validation |
 | [OS/FOND development](planner/osfond-development.md) | Two-measure compilation and subsequent query/heuristic validation milestones |
 | [OS/FOND utility-bound candidates](planner/osfond-heuristic-candidates.md) | Per-variable sum and separate best/worst AND/OR loss bounds, admissibility arguments and small-task oracle study |
+| [OS/FOND heuristic integration](planner/osfond-heuristic-integration.md) | Opt-in production variants, separate MaxSum/MinSum suffix inputs, cache/deadline behavior and validation |
 
 ## Other ICAPS domains
 

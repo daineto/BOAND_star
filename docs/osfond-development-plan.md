@@ -27,6 +27,12 @@ subsequent instructions. The preserved handoff and evidence remain unchanged.
    modes. It defines no full paper selection or full run. An independent AND*
    baseline, larger supported-input protocol and refreshed manuscript experiments
    still require specification/review and explicit full-run authorization.
+6. **Additional utility guidance — implemented as opt-in variants.** The
+   user-requested independent utility sum and bounded AND/OR lookahead use a
+   generalized separate best/worst suffix-loss interface to MinSum/MaxSum.
+   `osfond_icaps2027` definition 2 adds these variants to the same analytical
+   inputs, preserving definition 1's default smoke and all expected costs.
+   See the [integration record](studies/planner/osfond-heuristic-integration.md).
 
 ## Stage 4: the intended hmax variant
 
@@ -65,6 +71,7 @@ Implementation and validation requirements:
   distinguishes the definitions; it does not by itself prove the archive's
   utility-loss estimate inadmissible.
 
-The bounded AND/OR extension is a separate future candidate. Its cutoff and
-backup semantics require independent specification and validation. This plan
-does not authorize implementation of later stages or a full campaign by itself.
+The bounded AND/OR extension was subsequently explored and implemented at the
+user's explicit request. Its cutoff and separate best/worst backups have their
+own specification and validation; they are not the published Katz recurrence.
+No full campaign or performance claim follows from this integration.

@@ -150,9 +150,13 @@ class OSFONDCLITests(unittest.TestCase):
             root = Path(tmp)
             d, p = root/'domain.pddl', root/'problem.pddl'
             d.write_text(DOMAIN); p.write_text(PROBLEM)
-            for flags, expected_code, complete in ((['--heuristic', 'hmax'], 0, True),
-                                                    (['--max-expansions', '0'], 2, False)):
-                output = root/f'{complete}.json'
+            cases = ((['--heuristic', 'hmax'], 0, True),
+                     (['--heuristic', 'utility-sum'], 0, True),
+                     (['--heuristic', 'andor', '--lookahead-depth', '1'], 0, True),
+                     (['--heuristic', 'andor', '--timeout', '0'], 2, False),
+                     (['--max-expansions', '0'], 2, False))
+            for index, (flags, expected_code, complete) in enumerate(cases):
+                output = root/f'{index}.json'
                 result = subprocess.run([sys.executable, '-m', 'planner.osfond', str(d), str(p),
                                           '--output', str(output), *flags], capture_output=True, text=True)
                 self.assertEqual(result.returncode, expected_code, result.stderr)
@@ -160,6 +164,11 @@ class OSFONDCLITests(unittest.TestCase):
                 self.assertEqual(record['complete'], complete)
                 self.assertEqual(record['budget'], '1/2')
                 self.assertIn('parsing_compilation_grounding_seconds', record['timings'])
+                self.assertEqual(record['loss_bounds_version'], 'separate-suffix-loss-v1')
+                if 'andor' in flags:
+                    self.assertEqual(record['heuristic'], 'andor-utility-loss-v1')
+                    self.assertEqual(record['lookahead_depth'], 1 if complete else 2)
+                    self.assertIn('lookahead_state_budget_depth', record['heuristic_cache'])
                 if complete:
                     answer = record['answers'][0]
                     self.assertTrue(answer['replayed'])

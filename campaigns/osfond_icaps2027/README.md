@@ -51,3 +51,24 @@ stationary original-policy enumeration. A larger campaign needs a separately
 reviewed/versioned input and utility protocol, supported-parser audit, baseline
 specification and explicit authorization to run its full selection. Native C++
 heuristic acceleration and reproducing the old tables remain future work.
+
+## Definition 2: opt-in heuristic validation
+
+`heuristic_campaign.py` declares definition 2 on exactly the same four frozen
+inputs, budgets, three query modes, metric expectations and resource limits.
+It adds `independent-utility-sum-v1` and depth-two `andor-utility-loss-v1` to
+blind and Katz guidance: 48 jobs, with 52 policies requiring independent replay.
+The separate suffix interface is `separate-suffix-loss-v1`; output records the
+effective lookahead depth and per-model cache statistics. This is feature
+validation, not a finalized benchmark selection or speedup evaluation.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke --heuristic-variants --dry-run
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke --heuristic-variants
+```
+
+The default command continues to use definition 1 and its original 24 jobs.
+Definition 2 reads the unchanged exact metric expectations under its own version;
+no historical manifest or frozen expected result is rewritten. Run the suites
+sequentially. See the [integration record](../../docs/studies/planner/osfond-heuristic-integration.md)
+for validation and limitations.

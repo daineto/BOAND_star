@@ -7,6 +7,12 @@ the implemented Katz–Keyder hmax within the finite robust-budget scope. This
 study provides exact-arithmetic diagnostic implementations and admissibility
 arguments, not production integration or performance measurements.
 
+Subsequent status: the user then authorized production integration. The
+[integration record](osfond-heuristic-integration.md) documents that later work.
+The analysis command now delegates to the shared production implementations;
+this section's measurements and description of the original diagnostic commit
+remain historical evidence.
+
 The production planner, queue, campaign versions, frozen inputs and archived
 extBOAND code are unchanged. The candidates are in
 [`analysis/osfond_heuristic_candidates.py`](../../../analysis/osfond_heuristic_candidates.py)

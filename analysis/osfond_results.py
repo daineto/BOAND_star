@@ -2,6 +2,7 @@
 from fractions import Fraction
 
 from .osfond_replay import replay_policy
+from planner.osfond.heuristics import HEURISTIC_VERSIONS
 
 
 FIELDS = ('c_min', 'c_max', 'u_min', 'u_max')
@@ -16,9 +17,16 @@ def check_record(record, expected, task, configuration, entry):
         raise ValueError('Incomplete query does not establish coverage')
     mode = configuration.utilities
     wanted_utilities = ['umin', 'umax'] if mode == 'both' else [mode]
-    wanted_heuristic = 'blind-v1' if configuration.heuristic == 'blind' else 'katz-keyder-hmax-v1'
+    wanted_heuristic = HEURISTIC_VERSIONS[configuration.heuristic]
     if record.get('utilities') != wanted_utilities or record.get('heuristic') != wanted_heuristic:
         raise ValueError('Result configuration mismatch')
+    if configuration.heuristic in ('utility-sum', 'andor'):
+        if record.get('loss_bounds_version') != 'separate-suffix-loss-v1':
+            raise ValueError('Unsupported suffix-loss interface')
+        depth = ((2 if configuration.lookahead_depth is None else configuration.lookahead_depth)
+                 if configuration.heuristic == 'andor' else None)
+        if record.get('lookahead_depth') != depth:
+            raise ValueError('Result lookahead depth mismatch')
     provenance = record.get('input', {})
     if provenance.get('grounder') != configuration.grounder:
         raise ValueError('Grounder mismatch')

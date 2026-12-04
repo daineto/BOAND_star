@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from analysis.osfond_results import check_record
 from campaigns.osfond_icaps2027.campaign import CAMPAIGN, QueryConfiguration
+from campaigns.osfond_icaps2027.heuristic_campaign import CAMPAIGN as HEURISTIC_CAMPAIGN
 from experiment_support.campaigns import digest, input_path, read_instances
 from experiment_support.osfond_campaign import manifest, run_smoke
 from planner.osfond import RobustQuery, search
@@ -20,6 +21,35 @@ from tests.test_osfond_search import enumerated_policies, dominates
 
 
 class OSFONDCampaignTests(unittest.TestCase):
+    def test_opt_in_heuristic_definition_preserves_selection_and_original_jobs(self):
+        original = manifest(CAMPAIGN, Path('/RUN'))
+        expanded = manifest(HEURISTIC_CAMPAIGN, Path('/RUN'))
+        self.assertEqual(expanded['campaign']['version'], '2')
+        self.assertEqual(expanded['instances'], original['instances'])
+        self.assertEqual(len(expanded['jobs']), 48)
+        self.assertTrue(all(job in expanded['jobs'] for job in original['jobs']))
+        for key in ('workers', 'timeout_seconds', 'memory_kb'):
+            self.assertEqual(expanded[key], original[key])
+        andor = [job for job in expanded['jobs'] if 'andor' in job['label']]
+        self.assertEqual(len(andor), 12)
+        for job in andor:
+            flags = job['command']
+            self.assertEqual(flags[flags.index('--lookahead-depth')+1], '2')
+
+    def test_validator_checks_new_heuristic_and_depth_provenance(self):
+        entry = read_instances(CAMPAIGN, 'smoke')[1]
+        task, budget = load_pddl_task(input_path(entry['domain_path']), input_path(entry['problem_path']))
+        for heuristic in ('utility-sum', 'andor'):
+            depth = 1 if heuristic == 'andor' else None
+            config = QueryConfiguration('both', heuristic, grounder='pyperplan', lookahead_depth=depth)
+            result = search(task, RobustQuery(budget), heuristic=heuristic, lookahead_depth=depth)
+            record = json.loads(json.dumps(result_record(task, result, 0)))
+            self.assertEqual(check_record(record, [['1', '1', '13', '103']], task, config, entry)['policies'], 1)
+            for key, value in (('lookahead_depth', 7), ('loss_bounds_version', 'unknown'), ('heuristic', 'blind-v1')):
+                bad = copy.deepcopy(record); bad[key] = value
+                with self.assertRaises(ValueError):
+                    check_record(bad, [['1', '1', '13', '103']], task, config, entry)
+
     def test_fixed_manifests_commands_and_resource_limits(self):
         data = manifest(CAMPAIGN, Path('/RUN'))
         self.assertEqual(data, manifest(CAMPAIGN, Path('/RUN')))

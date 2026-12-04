@@ -1,11 +1,10 @@
-"""Diagnostic loss bounds; deliberately not selectable by production search.
+"""Oracle study of utility bounds now available in production search.
 
 Reimplement the archived utility-bound ideas with exact arithmetic, the current
 terminal semantics, and distinct best/worst loss estimates. Run the bounded
 original-policy oracle study with ``python -m analysis.osfond_heuristic_candidates``.
 """
 import argparse
-from functools import lru_cache
 from fractions import Fraction
 from itertools import product
 import json
@@ -15,81 +14,28 @@ import random
 from pyperplan.task import Operator, Task
 
 from analysis.osfond_replay import replay_policy
-from planner.costs import WeightedTask, nonnegative_cost
-from planner.osfond import AccountingState, OSFONDTask, UtilityVariable
-from planner.osfond.heuristics import BoundSensitiveHMax, hmax_facts
+from planner.costs import WeightedTask
+from planner.osfond import OSFONDTask, UtilityVariable
+from planner.osfond.heuristics import AndOrUtilityBounds
+from planner.osfond.search import RobustQuery, policy_bounds
 
 
 class UtilityBounds:
-    """Independent variable losses and depth-limited outcome-aware backups.
-
-    ``lookahead`` returns (worst-loss lower bound, best-loss lower bound).
-    Caches include logical state, exact remaining budget and depth. History and
-    budget dependent choices relax the stationary-policy requirement.
-    """
+    """Study facade over the shared implementations; no duplicate recurrence."""
     version = 'diagnostic-utility-bounds-v1'
 
     def __init__(self, task, maxsize=65536):
-        self.task = task
-        self.relaxation = BoundSensitiveHMax(task, maxsize=maxsize)
-        self.independent = lru_cache(maxsize=maxsize)(self._independent)
-        self.lookahead = lru_cache(maxsize=maxsize)(self._lookahead)
-
-    def _independent(self, state, budget):
-        budget = nonnegative_cost(budget)
-        if isinstance(state, AccountingState):
-            # The frozen suffix has no remaining decisions or execution cost.
-            return sum(v.maximum - v.value(state.original).utility
-                       for v in self.task.variables[state.index:])
-        self.task.utility(state)  # Validate the utility partition.
-        secondary = hmax_facts(self.relaxation.actions,
-                               self.relaxation.facts(state), 'execution')
-        total = 0
-        for variable in self.task.variables:
-            reachable_utilities = []
-            for value in variable.values:
-                literals = ({self.relaxation.literal(f, True) for f in value.requires} |
-                            {self.relaxation.literal(f, False) for f in value.forbids})
-                distance = max((secondary.get(f, float('inf')) for f in literals), default=0)
-                if distance <= budget:
-                    reachable_utilities.append(value.utility)
-            # Stopping now supplies at least the current value at zero cost.
-            total += variable.maximum - max(reachable_utilities)
-        return total
-
-    def _lookahead(self, state, budget, depth):
-        budget = nonnegative_cost(budget)
-        if type(depth) is not int or depth < 0:
-            raise ValueError('Lookahead depth must be a nonnegative integer')
-        base = self.independent(state, budget)
-        if depth == 0 or isinstance(state, AccountingState):
-            return base, base
-        stop = self.task.maximum_utility - self.task.utility(state)
-        worst, best = stop, stop
-        for action in self.task.actions(state):
-            if action.kind != 'original' or action.execution > budget:
-                continue
-            children = [self.lookahead(child, budget - action.execution, depth - 1)
-                        for child in action.successors]
-            worst = min(worst, max(pair[0] for pair in children))
-            best = min(best, min(pair[1] for pair in children))
-        # Both constituents are lower bounds. Taking max explicitly retains
-        # the cutoff bound, without assuming its Bellman consistency.
-        return max(base, worst), max(base, best)
+        self.model = AndOrUtilityBounds(task, maxsize=maxsize)
+        self.relaxation = self.model.cutoff.relaxation
+        self.independent = self.model.cutoff.evaluate
+        self.lookahead = self.model.lookahead
 
 
 def partial_bounds(evaluation, budget, estimate):
-    """Diagnostic counterpart of policy_bounds with separate suffix metrics."""
+    """Study adapter using production MaxSum/MinSum with separate estimates."""
     if evaluation.c_max > budget:
         raise ValueError('Partial policy already exceeds the robust budget')
-    low, high = [], []
-    for state in evaluation.pending | evaluation.goals:
-        worst, best = ((0, 0) if state in evaluation.goals else
-                       estimate(state, budget - evaluation.prefixes.maximum[0][state]))
-        low.append(evaluation.prefixes.minimum[1][state] + best)
-        high.append(evaluation.prefixes.maximum[1][state] + worst)
-    return (evaluation.c_min, evaluation.c_max,
-            max(high, default=float('inf')), min(low, default=float('inf')))
+    return policy_bounds(evaluation, RobustQuery(budget), estimate)
 
 
 def random_task(rng, index):

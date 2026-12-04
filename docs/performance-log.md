@@ -3334,3 +3334,32 @@ memory, node-count or speedup claim; no timing baseline/comparison or campaign
 was run. Journal smoke is unnecessary for this isolated analysis change.
 Production adoption requires the documented correctness and repeated timing
 gates, with a separate OS/FOND baseline.
+
+### 2026-12-04 — Requested OS/FOND heuristic features (opt-in, no speedup claim)
+
+The user explicitly requested production implementation of both explored
+candidates and the separate best/worst suffix interface. Parent/original control
+revision `c562f0a`; candidate is the commit containing this entry. This is a
+feature integration, not a default optimization or a performance attempt.
+Added `utility-sum` and explicit-depth `andor`, generalized MaxSum/MinSum inputs,
+task-local caches including intermediate lookahead, cooperative deadlines,
+versioned CLI metadata and opt-in campaign definition 2. Original defaults,
+scientific objectives, frozen selection and metric expectations are unchanged.
+
+Full suite: 289 tests pass with no skips. Before/after journal smoke passes
+14/14 cases, 12/12 solvable solved, two unsolvable returning no policies and
+14 replays (11.96/11.92 s); solution costs and search-work counters unchanged.
+Original OS/FOND smoke passes 24 queries/26 replays before and after (3.76/3.78 s),
+with unchanged costs/work. Expanded smoke passes 48 queries/52 replays (6.17 s).
+The 400-task exact-policy study reproduces all original diagnostic counts.
+Dry-run manifests preserve original jobs, selection, input hashes and limits.
+Suites ran sequentially, four workers, 6,000,000 KB/job, hashseed 0, same pinned
+direct-FD grounder and fixed 60-second suite limits. No full campaign was run.
+
+Keep both as user-requested opt-in functionality. No repeated timing baseline,
+speedup average, memory reduction or search-work benefit is claimed. Journal
+performance inputs do not exercise these features; a future OS/FOND performance
+study needs fixed inputs and repeated matched measurements before any default
+recommendation. Raw logs/manifests/oracles/comparisons are in
+`outputs/osfond-heuristic-integration/`; detailed paths, implementation and
+limitations are in `docs/studies/planner/osfond-heuristic-integration.md`.

@@ -183,6 +183,69 @@ include logical state and remaining capacity. Tests check all four partial bound
 against known robust completions, exact query fronts, and full-vector
 nondominance independently of compiled loss evaluation.
 
+## Independent utility sum and AND/OR lookahead
+
+The opt-in variants use their own names and versions; neither changes the Katz
+recurrence or enables the archived utility-conditioned execution-cost estimate.
+
+| `heuristic` | Version | Suffix estimates |
+|---|---|---|
+| `blind` (default) | `blind-v1` | Zero future loss |
+| `hmax` | `katz-keyder-hmax-v1` | Published max aggregation, same estimate for both loss criteria |
+| `utility-sum` | `independent-utility-sum-v1` | Sum independent terminal-variable loss bounds, same estimate for both criteria |
+| `andor` | `andor-utility-loss-v1` | Separate worst/best loss backups, with utility-sum at the cutoff |
+
+`utility-sum` uses execution-cost hmax to upper-bound each variable's independently
+reachable utility under the remaining budget, then sums maximum-minus-upper-bound
+losses. It is at least as strong as our current Katz model because the compiled
+losses occur on independent accounting goals. This does not claim that summing
+arbitrary hmax achievement distances is admissible.
+
+`andor` minimizes over stopping and affordable original actions. It maximizes over
+outcomes for worst loss, minimizes over outcomes for best loss, and evaluates
+every action/outcome at each visited node. A depth cutoff substitutes admissible
+utility-sum estimates for further expansion. Depth zero equals utility-sum;
+larger depths cannot weaken the estimates. The lookahead relaxes stationary
+decisions by allowing history/budget-dependent choices, so its values remain
+lower bounds rather than feasibility certificates. Frozen accounting suffixes
+are evaluated exactly by both new variants.
+
+```python
+result = search(task, RobustQuery(10), heuristic='utility-sum', timeout=30)
+result = search(task, RobustQuery(10), heuristic='andor',
+                lookahead_depth=2, timeout=30)
+print(result.heuristic_cache)
+```
+
+AND/OR's default depth is 2. Depth must be a nonnegative integer; providing
+`lookahead_depth` with another heuristic fails explicitly. Prefer shallow
+depths: the implementation uses recursive lookahead, and large depths can exhaust
+resources. The search deadline is checked between lookahead nodes and actions.
+An interrupted evaluation is not cached; the query returns `complete=False`
+with any previously found incumbents. Fixed-point cutoff evaluations are atomic
+between these checks, so the CLI deadline is cooperative; the campaign runner
+additionally enforces its whole-process limit.
+
+The generalized policy-bound callback is
+`estimate_losses(state, remaining_budget) -> LossBounds(worst, best)`.
+`policy_bounds(evaluation, query, estimate_losses)` feeds the worst estimate to
+MaxSum with maximum loss prefixes, and the best estimate to MinSum with minimum
+loss prefixes. It uses `B - maximum_execution_prefix(state)` for both. Execution
+bounds, query keys, policy semantics and dominance rules are unchanged. Katz and
+utility-sum adapt their scalar `evaluate` values via `.estimate`, returning the
+same value twice. Custom scalar callbacks must make this adaptation explicitly.
+The interface identifier is `separate-suffix-loss-v1`.
+
+Each search owns a single model. Bounded LRU caches retain up to 65,536 entries
+per cache: state/budget for Katz or utility-sum; state/budget/depth for every
+intermediate AND/OR result, plus a separate cached utility-sum cutoff. Different
+partial policies and later lookahead calls reuse these entries within a query.
+`result.heuristic_cache` reports hits, misses, limits and retained entries; CLI
+JSON also records these statistics and the effective depth. Stronger bounds are
+not a runtime improvement claim. See the
+[arguments and oracle study](studies/planner/osfond-heuristic-candidates.md)
+and [integration validation](studies/planner/osfond-heuristic-integration.md).
+
 ## Restricted PDDL adapter and command line
 
 ```bash
@@ -190,6 +253,9 @@ PYTHONHASHSEED=0 .venv/bin/python -m planner.osfond DOMAIN.pddl PROBLEM.pddl \
   --heuristic hmax --grounder downward-direct --utilities both \
   --output outputs/osfond-answer.json
 ```
+
+For the new variants, use `--heuristic utility-sum`, or
+`--heuristic andor --lookahead-depth 2`, with a fresh output path.
 
 Use a fresh output file. Optional `--budget` overrides `:bound`, including exact
 fractions. The problem extension has this form:

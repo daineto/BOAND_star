@@ -10,6 +10,7 @@ from analysis.osfond_replay import replay_policy
 from .parsing import load_pddl_task
 from .evaluation import project_policy
 from .search import RobustQuery, search
+from .heuristics import HEURISTIC_VERSIONS
 
 
 def result_record(task, result, preprocessing_seconds):
@@ -28,7 +29,10 @@ def result_record(task, result, preprocessing_seconds):
                         'replayed': True})
     return {'schema_version': 1, 'compilation': task.compilation_version,
             'query_version': result.query.version,
-            'heuristic': 'katz-keyder-hmax-v1' if result.heuristic == 'hmax' else 'blind-v1',
+            'heuristic': HEURISTIC_VERSIONS[result.heuristic],
+            'loss_bounds_version': 'separate-suffix-loss-v1',
+            'lookahead_depth': result.lookahead_depth,
+            'heuristic_cache': result.heuristic_cache,
             'input': getattr(task, 'input_provenance', {'adapter': 'programmatic'}),
             'budget': str(result.query.budget), 'budget_semantics': 'cmax',
             'utilities': result.query.utilities, 'maximum_utility': str(task.maximum_utility),
@@ -45,7 +49,9 @@ def main(argv=None):
     parser.add_argument('problem', type=Path)
     parser.add_argument('--budget', type=Fraction, help='Override the PDDL :bound exactly')
     parser.add_argument('--utilities', choices=('umin', 'umax', 'both'), default='both')
-    parser.add_argument('--heuristic', choices=('blind', 'hmax'), default='blind')
+    parser.add_argument('--heuristic', choices=tuple(HEURISTIC_VERSIONS), default='blind')
+    parser.add_argument('--lookahead-depth', type=int,
+                        help='AND/OR lookahead depth (default 2); only valid with --heuristic andor')
     parser.add_argument('--grounder', choices=('pyperplan', 'downward-direct'), default='pyperplan')
     parser.add_argument('--max-expansions', type=int)
     parser.add_argument('--timeout', type=float, default=30, help='Search deadline in seconds, excluding preprocessing')
@@ -66,7 +72,7 @@ def main(argv=None):
             raise ValueError('Provide :bound or --budget')
         query = RobustQuery(budget, ('umin', 'umax') if args.utilities == 'both' else (args.utilities,))
         preprocessing = time.perf_counter() - started
-        result = search(task, query, heuristic=args.heuristic,
+        result = search(task, query, heuristic=args.heuristic, lookahead_depth=args.lookahead_depth,
                         max_expansions=args.max_expansions, timeout=args.timeout)
         record = result_record(task, result, preprocessing)
     except ValueError as error:
