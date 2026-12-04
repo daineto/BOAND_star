@@ -254,3 +254,27 @@ This is a validated small-task implementation, not evidence that the archived
 manuscript benchmarks all fit this parser subset or that their old tables are
 reproduced. Native heuristic acceleration and larger-scale evaluation remain
 future work.
+
+## Reproducible validation example
+
+The [analytical campaign](../campaigns/osfond_icaps2027/README.md) freezes four
+inputs with exact joint/scalar query expectations. For one joint query:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m planner.osfond \
+  benchmarks/osfond/validation_v1/domain.pddl \
+  benchmarks/osfond/validation_v1/instances/budget2.pddl \
+  --heuristic hmax --grounder downward-direct \
+  --output outputs/osfond-budget2.json
+```
+
+Its terminal utility pairs are `(13,103)` and `(53,53)`, including the static
+bonus. To execute all 24 validation jobs with external job/suite limits:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke
+```
+
+Run the OS/FOND and journal campaigns separately. See the
+[development validation record](studies/planner/osfond-development.md) for all
+milestones, independent-oracle coverage, failed sandbox attempts and final gates.

@@ -21,8 +21,12 @@ subsequent instructions. The preserved handoff and evidence remain unchanged.
    robust policy-bound integration, restricted constant-cost PDDL parsing and
    Pyperplan/pinned direct-FD grounding are available. General numeric PDDL and
    native C++ evaluation of the new heuristic remain unsupported.
-5. **Scientific evaluation.** Add a separately versioned OS/FOND campaign,
-   matched scalar baseline and refreshed experiments after solver validation.
+5. **Scientific evaluation — validation scaffold implemented; full study pending.**
+   `osfond_icaps2027` definition 1 supplies four analytical inputs and 24 smoke
+   jobs, with joint and matched shared-engine scalar queries under both guidance
+   modes. It defines no full paper selection or full run. An independent AND*
+   baseline, larger supported-input protocol and refreshed manuscript experiments
+   still require specification/review and explicit full-run authorization.
 
 ## Stage 4: the intended hmax variant
 

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "campaign_id": "osfond_icaps2027",
+  "dataset_version": "validation-v1",
+  "instances": [
+    {
+      "domain": "validation",
+      "instance": "budget0",
+      "domain_path": "benchmarks/osfond/validation_v1/domain.pddl",
+      "problem_path": "benchmarks/osfond/validation_v1/instances/budget0.pddl",
+      "domain_sha256": "acea933b12bfb924bde11a7f1ee662bf4bfc7460394d1fa9762f2a502e6b3d22",
+      "problem_sha256": "687115cfc86f9ff60cb6a15a4e61ddf22f9cdd9f268a570f6431a81aa21170b0"
+    },
+    {
+      "domain": "validation",
+      "instance": "budget1",
+      "domain_path": "benchmarks/osfond/validation_v1/domain.pddl",
+      "problem_path": "benchmarks/osfond/validation_v1/instances/budget1.pddl",
+      "domain_sha256": "acea933b12bfb924bde11a7f1ee662bf4bfc7460394d1fa9762f2a502e6b3d22",
+      "problem_sha256": "850ea67dc961819752bc9efab8961c0161662a998be0dc3efd97b45da7e2332c"
+    },
+    {
+      "domain": "validation",
+      "instance": "budget2",
+      "domain_path": "benchmarks/osfond/validation_v1/domain.pddl",
+      "problem_path": "benchmarks/osfond/validation_v1/instances/budget2.pddl",
+      "domain_sha256": "acea933b12bfb924bde11a7f1ee662bf4bfc7460394d1fa9762f2a502e6b3d22",
+      "problem_sha256": "3faff96a7cbb61e404c6656e6ff0eb78e13c43ce5db035e8171d1cbb728ea807"
+    },
+    {
+      "domain": "validation",
+      "instance": "budget6",
+      "domain_path": "benchmarks/osfond/validation_v1/domain.pddl",
+      "problem_path": "benchmarks/osfond/validation_v1/instances/budget6.pddl",
+      "domain_sha256": "acea933b12bfb924bde11a7f1ee662bf4bfc7460394d1fa9762f2a502e6b3d22",
+      "problem_sha256": "66932600d0b6c1a56fe53f15b22824e8b5a4eedb8a98ebd12117f5c011fabd8e"
+    }
+  ]
+}

@@ -126,3 +126,67 @@ One final metadata-only addition records direct-FD translation provenance; its
 dedicated parser tests are rerun before commit. No scientific timing comparison,
 full benchmark result, old-table reproduction or native heuristic acceleration
 is claimed.
+
+## Stage 5: analytical campaign scaffold and final gates
+
+Parent: `0d24936`. Added `osfond_icaps2027` definition 1, with only a smoke
+profile. The new frozen `benchmarks/osfond/validation_v1/` collection has one
+shared domain, four problems differing only in robust budget, and per-instance
+manual-construction/hash records. Its Boolean utility encoding and M=163 are
+explicit. It contains static utility, a cheap/expensive representative control,
+a utility tradeoff, an optional upgrade and a retry cycle excluded by finite
+robust budgets. Its [analytical argument](../../../benchmarks/osfond/validation_v1/README.md)
+exhausts the relevant policies; tests independently enumerate original stationary
+policies for all query expectations.
+
+The 24 jobs combine four inputs, three utility-query modes and two guidance
+modes. Scalar queries are matched shared-engine controls, not a separately
+validated external AND* implementation. Full-frontier and scalar outputs differ;
+their timings must not be interpreted as equal-output speedups. No full paper
+profile is defined or run.
+
+The shared dedicated JSON runner enforces four workers, 6,000,000 KB/job,
+30-second whole-job deadlines and a 60-second suite deadline, and cancels worker
+sessions on timeout. It preserves manifests, exact commands, source/input hashes,
+selected runtime package versions, Git base, native/translator provenance, raw
+logs, execution/completion states and peak child RSS. It checks hashes again at
+completion. All answers are replayed again independently of the CLI's replay
+flag before comparing exact metric vectors. Interrupted/incomplete cases fail.
+
+| Final check | Result | Artifact |
+|---|---|---|
+| Full repository suite | 258 passed, no skips, 51.97 s | `outputs/osfond-stages/final-tests.log` |
+| OS/FOND smoke on host | 24/24 completed, 26 policies independently replayed, exact joint/scalar expectations; 3.73 s | `runs/osfond_icaps2027/2026-12-04T10-36-22Z-smoke-b4d53ccc/` |
+| Final journal smoke on host | 14/14 completed, 12/12 solvable solved, 14 policies replayed; 12.53 s | `runs/journal_development/2026-12-04T10-37-08Z-smoke-8b196d7a/` |
+| Two identical final dry-run manifests | 24 commands, selection/configurations/limits stable | `outputs/osfond-stages/stage5-dry-run-final.json` |
+
+The suites ran separately. All five successful journal gates (baseline, stages
+2/3/4 and final) have identical per-instance Pareto sets, iterations, expansions,
+generations and maximum open sizes. The full comparison is retained in
+`outputs/osfond-stages/journal-comparison.json`. No speedup is claimed. Native
+dependency/build and frozen ICAPS inputs remain unchanged. Documentation links,
+patch whitespace and all 29 preserved handoff-file hashes are checked at delivery.
+
+The new timeout-cleanup test caught Python 3.10's separate
+`concurrent.futures.TimeoutError` type; the runner now converts it to a clear
+suite-timeout exception after cleanup. Final tests verify cancellation and a
+failed execution status, plus rejection of incomplete artifacts, altered input
+hashes, duplicate policy states and a falsely reported cheap policy whose action
+actually executes the expensive alternative.
+
+## Remaining work and interpretation limits
+
+The grounded/compiler/query/hmax path and restricted PDDL adapter are implemented
+and validated on independent small cases. This is not a full numeric planner,
+an audit of all archived inputs, or a reproduced paper evaluation. PDDL Boolean
+utilities do not infer SAS finite-domain groups; explicitly grouped utilities
+remain programmatic. Only finite robust Cmax queries are supported. Original
+positive cycles can be evaluated but cannot satisfy these finite budgets.
+
+A full scientific study still needs supported-input/provenance auditing,
+reviewed utility/cost conventions and benchmark selection, a properly specified
+independent AND* comparison, and refreshed experiments under explicit full-run
+authorization. Native C++ evaluation of the new heuristic is optional future
+engineering. The rejected manuscript's old tables and which source generated
+them remain unresolved. No manuscript, published archive, historical result,
+frozen ICAPS metadata or preserved evidence was modified.

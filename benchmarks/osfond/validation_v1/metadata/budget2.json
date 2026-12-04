@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "collection": "osfond-validation-v1",
+  "instance": "budget2",
+  "construction": "Manually authored analytical control; identical transitions and utilities, differing robust budget only.",
+  "budget": 2,
+  "domain_sha256": "acea933b12bfb924bde11a7f1ee662bf4bfc7460394d1fa9762f2a502e6b3d22",
+  "problem_sha256": "3faff96a7cbb61e404c6656e6ff0eb78e13c43ce5db035e8171d1cbb728ea807",
+  "utility_encoding": "Boolean fact-additive, positive annotations and zero omitted values",
+  "maximum_utility": 163,
+  "selection_status": "Correctness validation only; not a manuscript benchmark selection"
+}

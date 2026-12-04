@@ -1,0 +1,53 @@
+# OS/FOND campaign definition 1: validation scaffold
+
+This definition contains **only a smoke profile**, with four analytical inputs
+from `benchmarks/osfond/validation_v1/`. It does not define a full paper campaign,
+reproduce the rejected manuscript tables, select paper benchmarks or replace the
+fixed journal profiles. Its scientific conventions are explicit:
+
+- `canonical-terminal-v1`, Boolean fact-additive utilities and M=163.
+- `robust-utility-v1`, finite Cmax budgets 0, 1, 2 and 6.
+- Exact rational execution/loss arithmetic and extended-real cycle costs.
+- Joint Umin/Umax, scalar Umin and scalar Umax queries.
+- Blind and published `katz-keyder-hmax-v1` guidance for each query type.
+- Pinned direct-FD grounding, with the Python bound-sensitive heuristic.
+
+The scalar configurations are matched shared-engine controls: same task,
+compilation, guidance, properness, budget test and resources, with one selected
+utility objective instead of two. They are not a separately validated external
+AND* implementation, and they produce different outputs from complete joint
+front enumeration. Timings must not be presented as equal-output speedups.
+
+Build the pinned native dependency first (see `docs/fast-downward-backend.md`).
+Use the dedicated JSON runner, not the historical BOAND statistics executor:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke --dry-run
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke
+```
+
+The profile has 24 jobs (4 inputs x 3 query modes x 2 heuristics), four concurrent
+jobs, 30 seconds wall time and 6,000,000 KB virtual memory per job. Its 60-second
+suite deadline includes startup and validation. Whole-job limits include PDDL
+processing, unlike the CLI's search-only deadline. Run it alone, never alongside
+another campaign. No fallback is allowed if the pinned dependency is absent.
+
+Results go to a fresh ignored `runs/osfond_icaps2027/` directory. Artifacts include
+the exact manifest and commands, selected input hashes, source hashes and Git
+base, runtime package versions, native/translator provenance, raw per-job output,
+execution states and peak child RSS. CLI artifacts separate preprocessing,
+heuristic setup, bound evaluation and search-including-heuristic times.
+Source/input/backend hashes are verified again at completion.
+
+All jobs must finish successfully with `complete=true`, match the frozen exact
+metric vectors and pass independent original-task policy replay. Incomplete,
+failed and timed-out jobs fail validation rather than establish unsolvability.
+The runner cancels worker sessions on a suite timeout. Joint and scalar
+expectations differ intentionally; all 26 returned policies must be replayed.
+
+The [input explanation](../../benchmarks/osfond/validation_v1/README.md) gives
+the analytical argument. Unit tests also derive exact query fronts by exhaustive
+stationary original-policy enumeration. A larger campaign needs a separately
+reviewed/versioned input and utility protocol, supported-parser audit, baseline
+specification and explicit authorization to run its full selection. Native C++
+heuristic acceleration and reproducing the old tables remain future work.

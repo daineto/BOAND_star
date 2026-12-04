@@ -25,6 +25,16 @@ Intermediate experiments, calibration reports and proofs are indexed under
 [supporting studies](docs/studies/README.md). Deferred optimization candidates
 are in the [algorithm roadmap](docs/algorithm-roadmap.md).
 
+The OS/FOND development branch adds positive weighted execution costs, canonical
+terminal utility accounting, robust-budget queries and published bound-sensitive
+hmax. See the [grounded OS/FOND guide](docs/osfond-grounded.md) and its
+[validation campaign](campaigns/osfond_icaps2027/README.md). Run its analytical
+smoke profile separately from other campaigns:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke
+```
+
 New benchmark collections are exploratory and separate from the preserved
 ICAPS inputs:
 
