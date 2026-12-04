@@ -72,3 +72,28 @@ Definition 2 reads the unchanged exact metric expectations under its own version
 no historical manifest or frozen expected result is rewritten. Run the suites
 sequentially. See the [integration record](../../docs/studies/planner/osfond-heuristic-integration.md)
 for validation and limitations.
+
+## Definition 3: repeated constrained baseline
+
+`baseline_campaign.py` pairs joint search and `repeated-constrained-v1` on the
+same four inputs, using blind, Katz hmax, utility-sum and depth-two AND/OR.
+It has 32 jobs and expects 40 independently replayed policies. Every job computes
+the joint frontier; the scalar-only query controls from definitions 1/2 are not
+part of this comparison. All matched joint jobs are unchanged from definition 2.
+Definitions 1/2 and their default commands remain available unchanged.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke --repeated-baseline --dry-run
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke --repeated-baseline
+```
+
+The 30-second job limit, 6,000,000 KB/job, four workers and 60-second suite limit
+are unchanged. Repeated scalar rounds share a job's total allowance, grounding,
+successor and heuristic caches. They restart policy search and OPEN. Reports
+record per-round thresholds, times/work and a final infeasibility result before
+claiming complete coverage. Analysis rejects the wrong algorithm or incomplete
+round traces and independently replays all exported policies.
+
+This is a correctness smoke, not a full campaign or performance evaluation.
+See the [baseline report](../../docs/studies/planner/osfond-repeated-baseline.md)
+for the exact enumeration rule, oracle tests and limitations.

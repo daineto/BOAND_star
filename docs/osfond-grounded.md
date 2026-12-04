@@ -142,6 +142,63 @@ and check both projected query coverage and full-vector nondominance. They
 include the archived cheap-versus-expensive representative counterexample,
 budget boundaries, shared states with unequal incoming costs and cycle pruning.
 
+## Repeated constrained baseline
+
+`repeated_constrained_search` is an alternative exact algorithm for the same
+joint utility-frontier query, with identifier `repeated-constrained-v1`:
+
+```python
+from planner.osfond import RobustQuery, repeated_constrained_search
+
+result = repeated_constrained_search(task, RobustQuery(10),
+                                     heuristic='utility-sum', timeout=30)
+```
+
+It solves a sequence of constrained scalar subproblems. Each minimizes worst
+loss Lmax, breaking ties by Lmin, Cmax and Cmin. After a certified optimum with
+best loss e, the next solve requires **Lmin < e**, equivalently strictly better
+optimistic utility. This exact strict comparison handles rational utilities
+without an epsilon step. A final solve proving no feasible policy under the
+threshold establishes frontier completion. It is not weighted-sum optimization
+and can recover unsupported intermediate Pareto points.
+
+The scalar worker shares the existing stationary-policy engine, compilation,
+budget tests, estimates and full-dimensional representative guarantee. It
+prunes when the best-loss lower bound is at least the strict threshold, and
+stops at the first proper solution removed from OPEN. It does not first compute
+a joint frontier and then extract an endpoint. This is a matched shared-engine
+baseline, not a separately validated external AND* planner. The additional
+lexicographic criteria are explicit tie-breakers for each scalar objective.
+
+Every round restarts OPEN and policy search. Grounding, task successor caches
+and budget-sensitive heuristic caches are shared across rounds. The estimates
+are independent of the tightening loss threshold, so that reuse is safe. Timeout
+and expansion caps apply to the **whole sequence**. Interrupted enumeration
+returns only earlier certified points, with `complete=False`; even finding all
+points without completing the final infeasibility solve does not certify
+coverage. Only joint `('umin','umax')` queries are accepted.
+
+The result records `algorithm`, aggregate counters and a `rounds` list containing
+strict thresholds, optimal/infeasible/incomplete status, exact objective vectors,
+per-round times/work and cumulative cache snapshots. `elapsed_seconds` in each
+round measures from the start of enumeration, including heuristic setup; the
+first optimal round gives time to the first certified frontier point. Aggregate
+maximum open size is the maximum across sequential rounds, not their sum.
+Shared caches' final statistics are reported once in `heuristic_cache`; summing
+their cumulative round snapshots would double count. The final infeasible round
+means no further frontier point exists, not that the original OS/FOND task is
+unsolvable. The original joint algorithm is identified as `joint-frontier-v1`
+and remains the default.
+
+CLI selection is `--algorithm repeated --utilities both`; it accepts the same
+heuristic and grounder flags. A matched analytical comparison is available via:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_icaps2027.smoke --repeated-baseline
+```
+
+See the [baseline specification and validation](studies/planner/osfond-repeated-baseline.md).
+
 ## Published bound-sensitive hmax
 
 Select `search(task, query, heuristic='hmax')`. Model version

@@ -11,6 +11,7 @@ from .parsing import load_pddl_task
 from .evaluation import project_policy
 from .search import RobustQuery, search
 from .heuristics import HEURISTIC_VERSIONS
+from .repeated import repeated_constrained_search
 
 
 def result_record(task, result, preprocessing_seconds):
@@ -29,6 +30,7 @@ def result_record(task, result, preprocessing_seconds):
                         'replayed': True})
     return {'schema_version': 1, 'compilation': task.compilation_version,
             'query_version': result.query.version,
+            'algorithm': result.algorithm, 'rounds': result.rounds,
             'heuristic': HEURISTIC_VERSIONS[result.heuristic],
             'loss_bounds_version': 'separate-suffix-loss-v1',
             'lookahead_depth': result.lookahead_depth,
@@ -50,6 +52,8 @@ def main(argv=None):
     parser.add_argument('--budget', type=Fraction, help='Override the PDDL :bound exactly')
     parser.add_argument('--utilities', choices=('umin', 'umax', 'both'), default='both')
     parser.add_argument('--heuristic', choices=tuple(HEURISTIC_VERSIONS), default='blind')
+    parser.add_argument('--algorithm', choices=('joint', 'repeated'), default='joint',
+                        help='Joint search or exact repeated constrained scalar solves')
     parser.add_argument('--lookahead-depth', type=int,
                         help='AND/OR lookahead depth (default 2); only valid with --heuristic andor')
     parser.add_argument('--grounder', choices=('pyperplan', 'downward-direct'), default='pyperplan')
@@ -72,8 +76,9 @@ def main(argv=None):
             raise ValueError('Provide :bound or --budget')
         query = RobustQuery(budget, ('umin', 'umax') if args.utilities == 'both' else (args.utilities,))
         preprocessing = time.perf_counter() - started
-        result = search(task, query, heuristic=args.heuristic, lookahead_depth=args.lookahead_depth,
-                        max_expansions=args.max_expansions, timeout=args.timeout)
+        solve = search if args.algorithm == 'joint' else repeated_constrained_search
+        result = solve(task, query, heuristic=args.heuristic, lookahead_depth=args.lookahead_depth,
+                       max_expansions=args.max_expansions, timeout=args.timeout)
         record = result_record(task, result, preprocessing)
     except ValueError as error:
         parser.error(str(error))

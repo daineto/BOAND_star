@@ -12,15 +12,55 @@ from unittest.mock import patch
 from analysis.osfond_results import check_record
 from campaigns.osfond_icaps2027.campaign import CAMPAIGN, QueryConfiguration
 from campaigns.osfond_icaps2027.heuristic_campaign import CAMPAIGN as HEURISTIC_CAMPAIGN
+from campaigns.osfond_icaps2027.baseline_campaign import CAMPAIGN as BASELINE_CAMPAIGN
 from experiment_support.campaigns import digest, input_path, read_instances
 from experiment_support.osfond_campaign import manifest, run_smoke
-from planner.osfond import RobustQuery, search
+from planner.osfond import RobustQuery, search, repeated_constrained_search
 from planner.osfond.__main__ import result_record
 from planner.osfond.parsing import load_pddl_task
 from tests.test_osfond_search import enumerated_policies, dominates
 
 
 class OSFONDCampaignTests(unittest.TestCase):
+    def test_baseline_definition_matches_joint_inputs_heuristics_and_limits(self):
+        data = manifest(BASELINE_CAMPAIGN, Path('/RUN'))
+        control = manifest(HEURISTIC_CAMPAIGN, Path('/RUN'))
+        self.assertEqual(data['campaign']['version'], '3')
+        self.assertEqual(len(data['jobs']), 32)
+        self.assertEqual(data['instances'], control['instances'])
+        for key in ('workers', 'timeout_seconds', 'memory_kb'):
+            self.assertEqual(data[key], control[key])
+        for job in data['jobs']:
+            config = BASELINE_CAMPAIGN.configurations[job['label']]
+            self.assertEqual(config.utilities, 'both')
+            if config.algorithm == 'joint':
+                self.assertIn(job, control['jobs'])
+            else:
+                command = job['command']
+                self.assertEqual(command[command.index('--algorithm')+1], 'repeated')
+                counterpart = BASELINE_CAMPAIGN.configurations[job['label'].removesuffix(' repeated')]
+                self.assertEqual((config.heuristic, config.lookahead_depth, config.grounder, config.timeout),
+                                 (counterpart.heuristic, counterpart.lookahead_depth,
+                                  counterpart.grounder, counterpart.timeout))
+
+    def test_validator_rejects_wrong_algorithm_and_missing_final_scalar_certificate(self):
+        entry = read_instances(CAMPAIGN, 'smoke')[1]
+        task, budget = load_pddl_task(input_path(entry['domain_path']), input_path(entry['problem_path']))
+        config = QueryConfiguration('both', 'hmax', grounder='pyperplan', algorithm='repeated')
+        result = repeated_constrained_search(task, RobustQuery(budget), heuristic='hmax')
+        record = json.loads(json.dumps(result_record(task, result, 0)))
+        expected = [['1', '1', '13', '103']]
+        self.assertEqual(check_record(record, expected, task, config, entry)['policies'], 1)
+        variants = []
+        bad = copy.deepcopy(record); bad['algorithm'] = 'joint-frontier-v1'; variants.append(bad)
+        bad = copy.deepcopy(record); bad['rounds'].pop(); variants.append(bad)
+        bad = copy.deepcopy(record); bad['rounds'][-1]['status'] = 'incomplete'; variants.append(bad)
+        bad = copy.deepcopy(record); bad['rounds'][-1]['loss_min_lt'] = 'wrong'; variants.append(bad)
+        bad = copy.deepcopy(record); bad['rounds'][0]['vector'][0] = '999'; variants.append(bad)
+        for bad in variants:
+            with self.assertRaises(ValueError):
+                check_record(bad, expected, task, config, entry)
+
     def test_opt_in_heuristic_definition_preserves_selection_and_original_jobs(self):
         original = manifest(CAMPAIGN, Path('/RUN'))
         expanded = manifest(HEURISTIC_CAMPAIGN, Path('/RUN'))

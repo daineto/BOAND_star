@@ -3363,3 +3363,34 @@ study needs fixed inputs and repeated matched measurements before any default
 recommendation. Raw logs/manifests/oracles/comparisons are in
 `outputs/osfond-heuristic-integration/`; detailed paths, implementation and
 limitations are in `docs/studies/planner/osfond-heuristic-integration.md`.
+
+### 2026-12-04 — Requested repeated constrained baseline (no speedup claim)
+
+The user requested an exact repeated constrained optimization baseline while
+redesigning the OS/FOND study. Original/control revision and parent `3c7aa43`;
+baseline candidate is the commit containing this entry. This adds an alternative
+algorithm for comparison, not a default optimization or a performance attempt.
+Each scalar solve minimizes Lmax with Lmin/Cmax/Cmin tie-breakers, then tightens
+the strict Lmin threshold. OPEN restarts; grounding, successor and heuristic
+caches are shared. Global time/expansion limits span the whole sequence. The
+last infeasibility solve certifies complete coverage. Versioned CLI selection,
+round traces and definition-3 matched analytical smoke are opt-in.
+
+Full suite: 299 tests pass, no skips, including exhaustive original-policy
+oracles, nonconvex three-point fronts, rational utilities, representative ties,
+cache reuse and global resource allowances. Before/after journal smoke passes
+14/14 cases and 14 replays (11.69/11.74 s), with unchanged costs/work. Existing
+OS/FOND definition 2 passes 48 queries/52 replays before and after (5.87/6.18 s),
+also with unchanged costs/work. Matched definition 3 passes 32 queries/40 replays
+(4.71 s); all 16 algorithm pairs agree and 36 scalar solves are certified.
+Suite times are correctness diagnostics, not comparable performance estimates.
+
+Keep the user-requested opt-in baseline. No speedup, memory advantage, repeated
+timing baseline or full campaign is claimed. Scientific output semantics,
+default algorithm, frozen inputs/expectations and prior campaign definitions
+are preserved. Suites run sequentially with seed/hashseed 0, the same pinned
+direct-FD grounder, four workers, 6,000,000 KB/job and fixed suite deadlines.
+See `docs/studies/planner/osfond-repeated-baseline.md`; raw evidence, including
+the interrupted preliminary test log, is in `outputs/osfond-repeated-baseline/`.
+A real performance evaluation still needs fixed representative tasks and
+repeated matched measurements under the repository protocol.

@@ -33,6 +33,12 @@ subsequent instructions. The preserved handoff and evidence remain unchanged.
    `osfond_icaps2027` definition 2 adds these variants to the same analytical
    inputs, preserving definition 1's default smoke and all expected costs.
    See the [integration record](studies/planner/osfond-heuristic-integration.md).
+7. **Repeated constrained baseline — implemented for joint robust queries.**
+   Sequential lexicographic scalar optimization with strict best-loss thresholds,
+   shared heuristic caches and total resource limits. Definition 3 provides a
+   matched analytical smoke under all four heuristics. See the
+   [baseline record](studies/planner/osfond-repeated-baseline.md). This is a
+   shared-engine baseline; external AND* and full paper evaluation remain pending.
 
 ## Stage 4: the intended hmax variant
 

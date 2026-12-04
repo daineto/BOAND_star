@@ -15,6 +15,10 @@ def check_record(record, expected, task, configuration, entry):
         raise ValueError('Wrong compilation or budget semantics')
     if record.get('complete') is not True:
         raise ValueError('Incomplete query does not establish coverage')
+    algorithm = getattr(configuration, 'algorithm', 'joint')
+    wanted_algorithm = {'joint': 'joint-frontier-v1', 'repeated': 'repeated-constrained-v1'}[algorithm]
+    if record.get('algorithm', 'joint-frontier-v1') != wanted_algorithm:
+        raise ValueError('Result algorithm mismatch')
     mode = configuration.utilities
     wanted_utilities = ['umin', 'umax'] if mode == 'both' else [mode]
     wanted_heuristic = HEURISTIC_VERSIONS[configuration.heuristic]
@@ -51,4 +55,23 @@ def check_record(record, expected, task, configuration, entry):
     wanted = [tuple(Fraction(v) for v in row) for row in expected]
     if sorted(actual) != sorted(wanted):
         raise ValueError(f'Expected {wanted}, got {actual}')
+    if algorithm == 'repeated':
+        rounds = record.get('rounds', [])
+        if len(rounds) != len(actual) + 1 or record['counters'].get('scalar_calls') != len(rounds):
+            raise ValueError('Missing constrained scalar solves or final certificate')
+        threshold = None
+        for step, costs in zip(rounds, actual):
+            cmin, cmax, umin, umax = costs
+            vector = cmin, cmax, task.maximum_utility - umin, task.maximum_utility - umax
+            if (step.get('status') != 'optimal' or step.get('complete') is not True or
+                    step.get('loss_min_lt') != threshold or
+                    step.get('vector') != [str(v) for v in vector]):
+                raise ValueError('Invalid constrained scalar optimum trace')
+            if threshold is not None and vector[3] >= Fraction(threshold):
+                raise ValueError('Constrained scalar threshold did not strictly improve')
+            threshold = str(vector[3])
+        last = rounds[-1]
+        if (last.get('status') != 'infeasible' or last.get('complete') is not True or
+                last.get('loss_min_lt') != threshold or last.get('vector') is not None):
+            raise ValueError('Missing final constrained infeasibility certificate')
     return {'policies': len(actual), 'costs': [[str(v) for v in row] for row in actual]}

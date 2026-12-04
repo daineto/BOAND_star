@@ -12,17 +12,23 @@ class QueryConfiguration:
     timeout: int = 30
     grounder: str = 'downward-direct'
     lookahead_depth: object = None
+    algorithm: str = 'joint'
 
     @property
     def name(self):
         depth = '' if self.lookahead_depth is None else f'_d{self.lookahead_depth}'
-        return f'{self.utilities}_{self.heuristic}{depth}_{self.grounder}'
+        algorithm = '' if self.algorithm == 'joint' else f'_{self.algorithm}'
+        return f'{self.utilities}_{self.heuristic}{depth}{algorithm}_{self.grounder}'
 
     @property
     def flags(self):
         flags = ('--utilities', self.utilities, '--heuristic', self.heuristic,
                  '--grounder', self.grounder, '--timeout', str(self.timeout))
-        return flags if self.lookahead_depth is None else flags + ('--lookahead-depth', str(self.lookahead_depth))
+        if self.lookahead_depth is not None:
+            flags += ('--lookahead-depth', str(self.lookahead_depth))
+        if self.algorithm != 'joint':
+            flags += ('--algorithm', self.algorithm)
+        return flags
 
 
 CONFIGURATIONS = {f'{mode} {heuristic}': QueryConfiguration(mode, heuristic)

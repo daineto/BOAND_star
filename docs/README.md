@@ -26,6 +26,7 @@ that justify particular claims.
 - [OS/FOND development plan](osfond-development-plan.md): compilation, budget queries and the published bound-sensitive hmax target.
 - [Grounded OS/FOND interface](osfond-grounded.md): execution/loss measures and canonical terminal compilation.
 - [OS/FOND heuristic exploration](studies/planner/osfond-heuristic-candidates.md): stronger utility bounds and bounded AND/OR lookahead, with links to their subsequent production integration and validation.
+- [OS/FOND repeated constrained baseline](studies/planner/osfond-repeated-baseline.md): exact alternative enumeration and a matched analytical comparison with joint search.
 - [Campaign guide](campaigns.md): organization, versioning and adding evaluations.
 - [Performance log](performance-log.md): attempt-by-attempt evidence and keep/revert decisions.
 - [Supporting-study index](studies/README.md): intermediate evaluations and technical arguments, grouped by purpose.

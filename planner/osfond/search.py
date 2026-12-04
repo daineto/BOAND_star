@@ -60,6 +60,8 @@ class QueryResult:
     heuristic_seconds: float = 0
     lookahead_depth: object = None
     heuristic_cache: dict = field(default_factory=dict)
+    algorithm: str = 'joint-frontier-v1'
+    rounds: list = field(default_factory=list)
 
 
 def policy_bounds(evaluation, query, estimate_losses=None):
@@ -86,15 +88,7 @@ def weakly_dominates(left, right):
     return all(x <= y for x, y in zip(left, right))
 
 
-def search(task, query, *, heuristic='blind', lookahead_depth=None,
-           max_expansions=None, timeout=None):
-    """Return query coverage representatives only if complete is true.
-
-    Stop assigns the entire unique bookkeeping suffix without searching its
-    deterministic steps. The compiled evaluation still includes all suffix
-    edges. Bounds are recomputed exactly for every extension. No accumulated
-    cost is put into logical state and no history-dependent decisions are made.
-    """
+def _validate_options(query, heuristic, lookahead_depth, max_expansions, timeout):
     if not isinstance(query, RobustQuery):
         raise ValueError('Expected RobustQuery')
     if heuristic not in HEURISTIC_VERSIONS:
@@ -109,17 +103,49 @@ def search(task, query, *, heuristic='blind', lookahead_depth=None,
         raise ValueError('max_expansions must be a nonnegative integer')
     if timeout is not None:
         timeout = nonnegative_cost(timeout)
+    return lookahead_depth, timeout
+
+
+def search(task, query, *, heuristic='blind', lookahead_depth=None,
+           max_expansions=None, timeout=None):
+    """Return query coverage representatives only if complete is true.
+
+    Stop assigns the entire unique bookkeeping suffix without searching its
+    deterministic steps. Bounds are recomputed exactly for every extension.
+    Logical states and stationary decisions are independent of accumulated cost.
+    """
+    return _search(task, query, heuristic=heuristic, lookahead_depth=lookahead_depth,
+                   max_expansions=max_expansions, timeout=timeout)
+
+
+def _make_heuristic(task, heuristic, lookahead_depth, expired):
+    if heuristic == 'hmax':
+        return BoundSensitiveHMax(task)
+    if heuristic == 'utility-sum':
+        return IndependentUtilityBounds(task)
+    if heuristic == 'andor':
+        return AndOrUtilityBounds(task, lookahead_depth, expired=expired)
+    return None
+
+
+def _search(task, query, *, heuristic='blind', lookahead_depth=None,
+            max_expansions=None, timeout=None, _first_solution=False, _loss_min_lt=None,
+            _model=None, _reuse_model=False):
+    """Shared engine; first-solution mode certifies a constrained scalar optimum.
+
+    The private mode uses the joint lexicographic order, a strict best-loss
+    constraint, and stops at the first proper solution removed from OPEN.
+    Its complete flag certifies that scalar subproblem, not an entire frontier.
+    """
+    lookahead_depth, timeout = _validate_options(query, heuristic, lookahead_depth, max_expansions, timeout)
+    if _loss_min_lt is not None:
+        _loss_min_lt = nonnegative_cost(_loss_min_lt)
     started = time.monotonic()
     setup_started = time.perf_counter()
-    model = None
     heuristic_seconds = 0
-    if heuristic == 'hmax':
-        model = BoundSensitiveHMax(task)
-    elif heuristic == 'utility-sum':
-        model = IndependentUtilityBounds(task)
-    elif heuristic == 'andor':
-        model = AndOrUtilityBounds(task, lookahead_depth,
-                                  expired=lambda: timeout is not None and time.monotonic() - started >= timeout)
+    model = (_model if _reuse_model else
+             _make_heuristic(task, heuristic, lookahead_depth,
+                             expired=lambda: timeout is not None and time.monotonic() - started >= timeout))
     setup_seconds = time.perf_counter() - setup_started
     def bounds_for(evaluation):
         nonlocal heuristic_seconds
@@ -131,6 +157,8 @@ def search(task, query, *, heuristic='blind', lookahead_depth=None,
     serial, queue, answers = itertools.count(), [], []
     counters = dict.fromkeys(('iterations', 'expansions', 'generations', 'pruned_budget',
                               'pruned_query', 'pruned_improper', 'max_open'), 0)
+    if _first_solution:
+        counters['pruned_constraint'] = 0
     complete = True
     try:
         root = evaluate_policy(task, {})
@@ -146,6 +174,9 @@ def search(task, query, *, heuristic='blind', lookahead_depth=None,
             if evaluation.c_max > query.budget:
                 counters['pruned_budget'] += 1
                 continue
+            if _loss_min_lt is not None and vector[3] >= _loss_min_lt:
+                counters['pruned_constraint'] += 1
+                continue
             if any(weakly_dominates(query.objectives(answer.evaluation.vector),
                                    query.objectives(vector)) for answer in answers):
                 counters['pruned_query'] += 1
@@ -153,6 +184,8 @@ def search(task, query, *, heuristic='blind', lookahead_depth=None,
             if evaluation.closed:
                 if evaluation.proper:
                     answers.append(Solution(strategy, evaluation))
+                    if _first_solution:
+                        break
                 else:
                     counters['pruned_improper'] += 1
                 continue
@@ -174,10 +207,14 @@ def search(task, query, *, heuristic='blind', lookahead_depth=None,
                     counters['pruned_budget'] += 1
                     continue
                 vector = bounds_for(bounds)
+                if _loss_min_lt is not None and vector[3] >= _loss_min_lt:
+                    counters['pruned_constraint'] += 1
+                    continue
                 heapq.heappush(queue, (query.key(vector), next(serial), child, bounds, vector))
             counters['max_open'] = max(counters['max_open'], len(queue))
     except LookaheadTimeout:
         complete = False
     return QueryResult(answers, complete, counters, time.monotonic() - started, query,
                        heuristic, setup_seconds, heuristic_seconds, lookahead_depth,
-                       {} if model is None else model.cache_statistics())
+                       {} if model is None else model.cache_statistics(),
+                       algorithm='constrained-scalar-v1' if _first_solution else 'joint-frontier-v1')
