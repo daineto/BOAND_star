@@ -23,6 +23,7 @@ that justify particular claims.
 - [Deferred algorithm work](algorithm-roadmap.md): candidates to revisit when optimization resumes.
 - [Backend guide](fast-downward-backend.md): native dependency and backend details.
 - [Positive execution costs](weighted-costs.md): opt-in grounded weighted search, exact arithmetic and scope.
+- [OS/FOND development plan](osfond-development-plan.md): compilation, budget queries and the published bound-sensitive hmax target.
 - [Campaign guide](campaigns.md): organization, versioning and adding evaluations.
 - [Performance log](performance-log.md): attempt-by-attempt evidence and keep/revert decisions.
 - [Supporting-study index](studies/README.md): intermediate evaluations and technical arguments, grouped by purpose.

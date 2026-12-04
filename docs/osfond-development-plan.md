@@ -1,0 +1,63 @@
+# OS/FOND development plan
+
+This plan follows the supplied `REMOTE_DEVELOPMENT_HANDOFF.md` and the user's
+subsequent instructions. The preserved handoff and evidence remain unchanged.
+
+1. **Positive execution costs — implemented.** Exact positive weighted grounded
+   tasks and blind search, with independent validation. See the
+   [interface](weighted-costs.md) and
+   [validation record](studies/planner/positive-execution-costs.md).
+2. **Two measures and terminal closure.** Add separate execution-cost and
+   utility-loss measures, support their required zero components, and implement
+   canonical terminal bookkeeping. Prove the original/compiled correspondence
+   and validate terminal utilities and losses independently.
+3. **Robust-budget queries with blind guidance.** Add robust-budget pruning,
+   query-specific four-dimensional ordering and blind utility-frontier search.
+   Retain complete original-action outcome groups and stationary decisions at
+   shared logical states.
+4. **Published bound-sensitive hmax and informed integration.** Implement the
+   Katz–Keyder heuristic specified below, integrate extended parsing and required
+   backend cost support, and validate every informed policy bound before use.
+5. **Scientific evaluation.** Add a separately versioned OS/FOND campaign,
+   matched scalar baseline and refreshed experiments after solver validation.
+
+## Stage 4: the intended hmax variant
+
+The requested variant is **bound-sensitive hmax** from Michael Katz and Emil
+Keyder, *A\* Search and Bound-Sensitive Heuristics for Oversubscription Planning*,
+AAAI 2022, pp. 9813–9820, section “Bound-Sensitive hmax,” Theorem 2.
+[Primary source](https://ctpelok77.github.io/papers/aaai2022b.pdf).
+
+On the compiled multiple-cost task, compute primary-cost hmax using only
+achievers whose secondary-cost hmax estimate, including the action's own cost,
+fits the remaining bound. Aggregate goal estimates by maximum. For the OS/FOND
+compilation, primary cost is utility loss and secondary cost is execution cost.
+
+This replaces the plan to adapt the archive's utility-conditioned Cmax estimate.
+Do not port that estimate or treat the archive's per-variable utility sum as an
+implementation of the cited recurrence. Execution-cost queue bounds need their
+own admissibility justification; the published loss estimator does not by itself
+provide a utility-conditioned Cmax estimate.
+
+Implementation and validation requirements:
+
+- Start from a transparent deterministic reference of the published recurrence
+  on the compiled task, including zero-cost accounting and fixed-point handling.
+- Define the nondeterministic relaxation and justify how each resulting state
+  estimate contributes to the requested policy/query bounds. The deterministic
+  theorem alone does not establish correctness of all four FOND queue dimensions.
+- Define remaining-budget semantics at shared states with unequal prefix costs;
+  verify the interaction with robust feasibility and canonical terminal closure.
+  Include the relevant remaining bounds in heuristic cache keys.
+- Compare against independent exact small-task solutions across budgets,
+  including equality at the bound, unreachable achievements, multiple utility
+  variables, nondeterministic outcomes and merged states.
+- Preserve the archive's dominated-representative example as a regression test.
+  Also retain the two unreachable unit-utility soft goals: the published compiled
+  hmax reference yields loss 1, whereas the archived utility sum yields 2. This
+  distinguishes the definitions; it does not by itself prove the archive's
+  utility-loss estimate inadmissible.
+
+The bounded AND/OR extension is a separate future candidate. Its cutoff and
+backup semantics require independent specification and validation. This plan
+does not authorize implementation of later stages or a full campaign by itself.
