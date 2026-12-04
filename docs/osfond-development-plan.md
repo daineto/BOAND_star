@@ -7,10 +7,10 @@ subsequent instructions. The preserved handoff and evidence remain unchanged.
    tasks and blind search, with independent validation. See the
    [interface](weighted-costs.md) and
    [validation record](studies/planner/positive-execution-costs.md).
-2. **Two measures and terminal closure.** Add separate execution-cost and
-   utility-loss measures, support their required zero components, and implement
-   canonical terminal bookkeeping. Prove the original/compiled correspondence
-   and validate terminal utilities and losses independently.
+2. **Two measures and terminal closure — implemented.** Separate execution-cost
+   and utility-loss measures, nonnegative compiled components and canonical
+   terminal bookkeeping. See the [grounded interface](osfond-grounded.md) for
+   the original/compiled correspondence and independent validation.
 3. **Robust-budget queries with blind guidance.** Add robust-budget pruning,
    query-specific four-dimensional ordering and blind utility-frontier search.
    Retain complete original-action outcome groups and stationary decisions at

@@ -24,6 +24,7 @@ that justify particular claims.
 - [Backend guide](fast-downward-backend.md): native dependency and backend details.
 - [Positive execution costs](weighted-costs.md): opt-in grounded weighted search, exact arithmetic and scope.
 - [OS/FOND development plan](osfond-development-plan.md): compilation, budget queries and the published bound-sensitive hmax target.
+- [Grounded OS/FOND interface](osfond-grounded.md): execution/loss measures and canonical terminal compilation.
 - [Campaign guide](campaigns.md): organization, versioning and adding evaluations.
 - [Performance log](performance-log.md): attempt-by-attempt evidence and keep/revert decisions.
 - [Supporting-study index](studies/README.md): intermediate evaluations and technical arguments, grouped by purpose.

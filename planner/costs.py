@@ -27,6 +27,18 @@ def positive_cost(value):
     return value.numerator if value.denominator == 1 else value
 
 
+def nonnegative_cost(value):
+    """Exact nonnegative components for compiled measures, never original costs."""
+    if type(value) not in (int, float, Fraction):
+        raise ValueError('Measure components must be int, float or Fraction (not bool)')
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError('Measure components must be finite and nonnegative')
+    value = Fraction(value)
+    if value < 0:
+        raise ValueError('Measure components must be finite and nonnegative')
+    return value.numerator if value.denominator == 1 else value
+
+
 class WeightedTask:
     """Attach one required cost to each grouped original grounded action.
 

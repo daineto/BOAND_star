@@ -10,6 +10,7 @@ conclusions apply to the inputs and revisions each report records.
 | Study | Why consult it |
 |---|---|
 | [Positive execution costs](planner/positive-execution-costs.md) | Weighted grounded-task interface, infinity audit and independent correctness validation |
+| [OS/FOND development](planner/osfond-development.md) | Two-measure compilation and subsequent query/heuristic validation milestones |
 
 ## Other ICAPS domains
 
