@@ -50,6 +50,8 @@ def native_module():
 
 def boolean_sas(task):
     """Lossless unit-cost encoding; Pyperplan's add effects win over deletes."""
+    if hasattr(task, 'execution_cost'):
+        raise ValueError('Native unit-cost encoding does not support weighted tasks')
     facts = sorted(set(task.facts) | set(task.initial_state) | set(task.goals) |
                    {fact for op in task.operators for fact in
                     op.preconditions | op.add_effects | op.del_effects})

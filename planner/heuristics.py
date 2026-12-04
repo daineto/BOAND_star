@@ -4,7 +4,7 @@ from functools import lru_cache
 import math
 from pyperplan.heuristics.heuristic_base import Heuristic
 from pyperplan.search.searchspace import SearchNode
-from .policy import Policy, CYCLE_COST
+from .policy import Policy
 
 
 class CachedStateHeuristic(Heuristic):
@@ -78,14 +78,14 @@ class MaxSumWorstCaseHeuristic(FondHeuristic):
         for state in Out:
             g_worst = policy.get_worst_g(state)
             h = h_values[state]
-            if g_worst == CYCLE_COST:
-                f_worst_values += [max(CYCLE_COST, h)]
+            if g_worst == policy.cycle_cost:
+                f_worst_values += [max(policy.cycle_cost, h)]
             else:
                 f_worst_values += [g_worst + h]
         f_worst = max(f_worst_values, default=math.inf)
 
         # DEADLOCK in the policy: it cannot become proper
-        if policy.cyclic and f_worst < CYCLE_COST:
+        if policy.cyclic and f_worst < policy.cycle_cost:
             f_worst = math.inf
 
         return f_worst

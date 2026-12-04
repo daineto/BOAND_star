@@ -1,11 +1,14 @@
 
+# Frozen unit-cost output convention. Weighted policies use cycle_cost=math.inf;
+# never compare arbitrary execution costs to this historical finite marker.
 CYCLE_COST = 999999
 
 class Policy:
   __slots__ = ("strategy", "pending", "goal_states", "best_costs",
-               "worst_costs", "closed", "cyclic", "proper")
+               "worst_costs", "closed", "cyclic", "proper", "cycle_cost")
 
-  def __init__(self, strategy, pending, goal_states):
+  def __init__(self, strategy, pending, goal_states, *, cycle_cost=CYCLE_COST):
+    self.cycle_cost = cycle_cost
     self.strategy = strategy  # tile-action map
     
     # Pending are tiles reached that have not been mapped to an action yet
@@ -20,7 +23,7 @@ class Policy:
     self.proper = False
 
   def copy(self):
-    new_policy = Policy(dict(),set(),set())
+    new_policy = Policy(dict(),set(),set(), cycle_cost=self.cycle_cost)
     new_policy.strategy = self.strategy.copy()
     new_policy.pending = self.pending.copy()
     new_policy.goal_states = self.goal_states.copy()
@@ -50,7 +53,7 @@ class Policy:
       return -1 if state == "dummy" else self.best_costs[state]
 
   def get_worst_g(self, state):
-      return -1 if state == "dummy" else self.worst_costs.get(state, CYCLE_COST)
+      return -1 if state == "dummy" else self.worst_costs.get(state, self.cycle_cost)
 
   def is_proper(self, task):
     if self.proper:

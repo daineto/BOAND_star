@@ -12,6 +12,7 @@ from pddl import parse_domain, parse_problem
 
 from experiment_support.configurations import MINI_CONFIGURATIONS, MINI_DOMAINS, REPOSITORY_ROOT
 from planner.policy import CYCLE_COST
+from planner.costs import execution_cost
 from planner.preprocessing import get_alloutcome_determinization
 from .results import load_results
 from experiment_support.campaigns import load_campaign, resolve_dataset
@@ -48,7 +49,7 @@ def validate_policy(task, strategy):
         if not successors:
             raise ValueError(f"Inapplicable policy action: {strategy[state]}")
         for successor in successors:
-            graph.add_edge(state, successor)
+            graph.add_edge(state, successor, weight=execution_cost(task, strategy[state]))
             if successor not in seen:
                 seen.add(successor)
                 pending.append(successor)
@@ -57,16 +58,17 @@ def validate_policy(task, strategy):
         can_reach_goal.update(nx.ancestors(graph, goal))
     if can_reach_goal != seen:
         raise ValueError("Policy has a reachable state from which no goal is reachable")
-    distances = nx.single_source_shortest_path_length(graph, task.initial_state)
+    distances = nx.single_source_dijkstra_path_length(graph, task.initial_state)
     best = min(distances[goal] for goal in goals)
     if nx.is_directed_acyclic_graph(graph):
         longest = {task.initial_state: 0}
         for state in nx.topological_sort(graph):
             for successor in graph.successors(state):
-                longest[successor] = max(longest.get(successor, 0), longest[state] + 1)
+                longest[successor] = max(longest.get(successor, 0),
+                                         longest[state] + graph[state][successor]['weight'])
         worst = max(longest[goal] for goal in goals)
     else:
-        worst = CYCLE_COST
+        worst = getattr(task, 'cycle_cost', CYCLE_COST)
     return {"best": best, "worst": worst, "reachable_states": len(seen)}
 
 

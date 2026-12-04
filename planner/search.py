@@ -4,7 +4,6 @@ import json
 from functools import lru_cache
 import math
 import os
-import re
 import time
 from pathlib import Path
 from pddl import parse_domain, parse_problem
@@ -13,6 +12,7 @@ from pyperplan.heuristics.lm_cut import LmCutHeuristic
 from pyperplan.task import Task
 from pyperplan.search.searchspace import SearchNode
 from .policy import Policy, CYCLE_COST
+from .costs import WeightedTask, action_name, reject_pddl_costs
 from .preprocessing import get_alloutcome_determinization
 from .backends import get_backend
 from .output import write_solution, write_stats
@@ -45,6 +45,20 @@ def select_pending_state(policy, task, heuristic):
 
 
 def update_g_values(policy, state, reached_states, task):
+    # Weighted extensions conservatively rebuild whenever they touch an old
+    # state. This includes merges, self-loops and edges back to the root.
+    if isinstance(task, WeightedTask):
+        policy.cycle_cost = math.inf
+        if any(child in policy.best_costs for child in reached_states):
+            update_g_brute(policy, task)
+        else:
+            cost = task.execution_cost(policy.strategy[state][0])
+            for child in reached_states:
+                policy.best_costs[child] = policy.best_costs[state] + cost
+                parent_worst = policy.worst_costs[state]
+                policy.worst_costs[child] = (math.inf if parent_worst == math.inf
+                                             else parent_worst + cost)
+        return
     best = policy.best_costs
     worst = policy.worst_costs
     child_best = best[state] + 1
@@ -67,6 +81,9 @@ def update_g_values(policy, state, reached_states, task):
 
 def update_g_brute(policy: Policy, task: Task):
     """Compute shortest best bounds and cycle-aware worst bounds in graph passes."""
+    if isinstance(task, WeightedTask):
+        update_weighted_g(policy, task)
+        return
     root = task.initial_state
     best = {root: 0}
     indegrees = {root: 0}
@@ -106,6 +123,52 @@ def update_g_brute(policy: Policy, task: Task):
     policy.best_costs = best
     policy.worst_costs = distances
     policy.cyclic = bool(cyclic_states)
+
+
+def update_weighted_g(policy, task):
+    """Dijkstra minimum prefixes; Kahn maximum prefixes and cycle descendants."""
+    policy.cycle_cost = math.inf
+    root = task.initial_state
+    successors, indegrees, costs = {}, {root: 0}, {}
+    frontier = [root]
+    for state in frontier:
+        action = policy.strategy.get(state)
+        costs[state] = task.execution_cost(action[0]) if action is not None else 0
+        reached = (task.policy_outcomes(state, action[0])
+                   if action is not None and hasattr(task, 'policy_outcomes') else
+                   {op.apply(state) for op in action[1]} if action is not None else ())
+        successors[state] = reached
+        for child in reached:
+            if child not in indegrees:
+                indegrees[child] = 0
+                frontier.append(child)
+            indegrees[child] += 1
+
+    best, queue, serial = {root: 0}, [(0, 0, root)], 0
+    while queue:
+        distance, _, state = heapq.heappop(queue)
+        if distance != best[state]:
+            continue
+        candidate = distance + costs[state]
+        for child in successors[state]:
+            if candidate < best.get(child, math.inf):
+                best[child] = candidate
+                serial += 1  # States need only be hashable, never comparable.
+                heapq.heappush(queue, (candidate, serial, child))
+
+    worst = {root: 0}
+    ready = [state for state, degree in indegrees.items() if degree == 0]
+    for state in ready:
+        candidate = worst[state] + costs[state]
+        for child in successors[state]:
+            worst[child] = max(worst.get(child, 0), candidate)
+            indegrees[child] -= 1
+            if indegrees[child] == 0:
+                ready.append(child)
+    unbounded = {state for state, degree in indegrees.items() if degree}
+    worst.update(dict.fromkeys(unbounded, math.inf))
+    policy.best_costs, policy.worst_costs = best, worst
+    policy.cyclic = bool(unbounded)
 
 
 def extension_has_escape(policy, state, successors, task):
@@ -170,14 +233,14 @@ def compute_f_value(policy: Policy, task: Task, heuristic: hMaxHeuristic):
         if best < f_best:
             f_best = best
         g_worst = policy.get_worst_g(state)
-        worst = max(CYCLE_COST, h) if g_worst == CYCLE_COST else g_worst + h
+        worst = max(policy.cycle_cost, h) if g_worst == policy.cycle_cost else g_worst + h
         if worst > f_worst:
             f_worst = worst
         if state in policy.pending and h > pending_max:
             pending_max = h
     # In the existing ascending sort, h[i] + i is monotone; its last term wins.
     f_size = pending_max + len(policy.pending) - 1 if policy.pending else 0
-    if policy.cyclic and f_worst < CYCLE_COST:
+    if policy.cyclic and f_worst < policy.cycle_cost:
         f_worst = math.inf
     return f_best, f_worst, f_size
 
@@ -200,7 +263,7 @@ def grouped_successors(task, state):
     nondet_action_to_successors = {}
     nondet_to_det_action = {}
     for op, succ in task.get_successor_states(state):
-        nondet_action = re.sub('_detdup_' + '[0-9]*', '', op.name)
+        nondet_action = action_name(op.name)
         successors = nondet_action_to_successors.get(nondet_action, set())
         successors.add(succ)
         nondet_action_to_successors[nondet_action] = successors
@@ -227,6 +290,7 @@ def boand_star(
     initialization_started = time.perf_counter()
 
     # Read FOND task
+    reject_pddl_costs(domain_file, problem_file)
     domain = parse_domain(domain_file)
     problem = parse_problem(problem_file)
 
@@ -249,6 +313,40 @@ def boand_star(
         print("heuristic must be 'hmax' or 'lmcut'")
         exit()
 
+    return _search(task, solution_folder, pname, cp_heuristic,
+                   use_metric, use_cp_heuristic, use_best_case_heuristic,
+                   use_worst_case_heuristic, use_size_heuristic, use_selector,
+                   backend, grounding_seconds, heuristic_started,
+                   translation_provenance, backend_spec.native)
+
+
+def search_grounded(task, solution_folder, *, name='grounded', use_metric='bw',
+                    use_cp_heuristic='blind', use_best_case_heuristic='Blind',
+                    use_worst_case_heuristic='Blind', use_size_heuristic='Zero',
+                    use_selector='bounds', backend='grounded'):
+    """Search an explicitly weighted grounded task without PDDL or unit h.
+
+    Construct task with WeightedTask(base_task, {grouped_action_name: cost}).
+    Only blind classical guidance is supported in positive-execution-v1.
+    """
+    if not isinstance(task, WeightedTask):
+        raise ValueError('search_grounded requires WeightedTask with explicit action costs')
+    if backend != 'grounded' or use_cp_heuristic != 'blind':
+        raise ValueError('Weighted search supports only grounded backend and blind guidance')
+    if use_size_heuristic != 'Zero':
+        raise ValueError('Weighted search requires Zero size heuristic; cost is not policy size')
+    if Path(name).name != name or name in ('', '.', '..'):
+        raise ValueError('Task name must be a single filename component')
+    return _search(task, solution_folder, name, lambda node: 0,
+                   use_metric, use_cp_heuristic, use_best_case_heuristic,
+                   use_worst_case_heuristic, use_size_heuristic, use_selector,
+                   backend, 0, time.perf_counter(), None, False)
+
+
+def _search(task, solution_folder, pname, cp_heuristic, use_metric,
+            use_cp_heuristic, use_best_case_heuristic, use_worst_case_heuristic,
+            use_size_heuristic, use_selector, backend, grounding_seconds,
+            heuristic_started, translation_provenance, native):
     cp_heuristic = CachedStateHeuristic(cp_heuristic)
     heuristic_setup_seconds = time.perf_counter() - heuristic_started
     successors_for_state = lru_cache(maxsize=65_536)(lambda state: grouped_successors(task, state))
@@ -320,7 +418,7 @@ def boand_star(
     # closed_list = set()
 
     # Generate empty policy
-    empty_policy = Policy(dict(),set(), set())
+    empty_policy = Policy(dict(),set(), set(), cycle_cost=getattr(task, "cycle_cost", CYCLE_COST))
     # Goal states terminate a policy, including when the root is already a goal.
     if task.goal_reached(task.initial_state):
         empty_policy.goal_states.add(task.initial_state)
@@ -439,8 +537,12 @@ def boand_star(
                     f_worst = worst_heuristic.get_f_value(new_policy)
                     f_size = size_heuristic.get_f_value(new_policy)
 
-                # Uncomment to discard weak policies
-                if f_worst == math.inf or f_size == math.inf:
+                # Infinity is a valid execution supremum for a weighted cyclic
+                # policy, not a dead-end certificate. Classical dead ends and
+                # newly closed traps were checked explicitly above.
+                if (f_size == math.inf or
+                        (f_worst == math.inf and not
+                         (isinstance(task, WeightedTask) and new_policy.cyclic))):
                     if progress is not None: counters['pruned_bound'] += 1
                     continue
 
@@ -481,8 +583,13 @@ def boand_star(
     metadata = {"backend": backend, "heuristic": use_cp_heuristic,
                 "parsing_compilation_grounding_seconds": grounding_seconds,
                 "backend_heuristic_setup_seconds": heuristic_setup_seconds}
-    if backend_spec.native:
+    if native:
         metadata["native_build"] = task.backend_provenance
+    if isinstance(task, WeightedTask):
+        metadata['cost_model'] = {'version': task.cost_model_version,
+                                  'finite_encoding': 'exact-rational',
+                                  'unbounded': 'inf',
+                                  'actions': {k: str(v) for k, v in task.action_costs.items()}}
     if translation_provenance is not None:
         metadata["translation"] = translation_provenance
     Path(solution_folder, f"{pname}.backend.json").write_text(json.dumps(metadata, indent=2) + "\n")

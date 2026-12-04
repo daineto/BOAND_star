@@ -5,6 +5,12 @@ Read the summaries first for the current state; use the studies below to inspect
 individual measurements, proofs, rejected directions and limitations. Historical
 conclusions apply to the inputs and revisions each report records.
 
+## Planner correctness and extensions
+
+| Study | Why consult it |
+|---|---|
+| [Positive execution costs](planner/positive-execution-costs.md) | Weighted grounded-task interface, infinity audit and independent correctness validation |
+
 ## Other ICAPS domains
 
 | Study | Why consult it |

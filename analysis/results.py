@@ -1,6 +1,7 @@
 """Read planner artifacts without trusting the external runner's summary.csv."""
 from dataclasses import dataclass
 from pathlib import Path
+from fractions import Fraction
 import json
 
 import pandas as pd
@@ -13,7 +14,13 @@ def parse_stats_line(line):
     values = line.strip().split(";")
     if len(values) != len(STAT_FIELDS):
         raise ValueError(f"Expected eight statistics fields, got {len(values)}: {line!r}")
-    return {name: float(value) if name == "time" else int(value)
+    def parse_cost(value):
+        if value == 'inf':
+            return float('inf')
+        result = Fraction(value)
+        return result.numerator if result.denominator == 1 else result
+    return {name: float(value) if name == "time" else
+            parse_cost(value) if name in ('best', 'worst') else int(value)
             for name, value in zip(STAT_FIELDS, values)}
 
 

@@ -1,4 +1,9 @@
-"""Historical policy text and eight-column statistics formats."""
+"""Policy text and eight-column statistics (unit or exact weighted costs).
+
+Weighted costs serialize as integers, numerator/denominator, or ``inf``.
+Unit-cost statistics preserve the historical integer/sentinel representation.
+The search's backend sidecar identifies the explicit weighted cost model.
+"""
 
 
 def write_solution(policy, sol_number, pname, solution_folder, task=None):
