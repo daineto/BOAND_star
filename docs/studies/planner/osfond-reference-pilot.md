@@ -186,3 +186,8 @@ has been run. Reference availability measures this implementation and resource
 allowance; it is not a general hardness or unsolvability claim.
 
 See [campaign commands and exact protocol](../../../campaigns/osfond_reference_pilot/README.md).
+
+Follow-up after review: the user retained Katz's goal-10 / 5%-facts / utility-1–5
+construction and authorized the completed
+[construction calibration](osfond-construction-pilot.md). Its frozen metadata
+and report specify the two normalization controls and limited sensitivity sample.

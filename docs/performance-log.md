@@ -3457,3 +3457,28 @@ Detailed paths/protocol: `docs/studies/planner/osfond-construction-pilot.md`.
 Keep as requested construction functionality. No speedup, repeated performance
 baseline or planner superiority is claimed. The authorized calibration follows
 this commit; the paper comparison remains separate and pending protocol review.
+
+Calibration completed at revision `6ae0603`, run
+`runs/osfond_construction_pilot/2026-12-06T14-49-37Z-9152cdac/`: 188/188 workers
+exited zero with verified unchanged source/input/backend hashes. Search coverage
+is 89 complete/99 incomplete, not 188 solved. Primary: 81/166 complete, 20
+multiple-point fronts; additional sensitivity: 8/22 complete, four multiple-point
+fronts. All 188 stop checkpoints and 141 search policies replayed. Completed
+fronts pass 58 budget-monotonicity checks. There were no execution/memory errors
+or external timeouts; incomplete searches reached the cooperative allowance.
+Wall time 673.29 s, maximum child peak RSS 1,328,348 KB. These single-run
+construction measurements do not support speedup or superiority claims.
+
+Seven of 22 genuinely resampled pairs complete on both assignments; six additional
+identical-assignment controls do not establish sensitivity. The report retains
+all tasks and explicitly limits inference to completed fronts. Exported CSV has
+188 rows; paired sensitivity JSON has 28 comparisons. A derived four-budget
+doubling-grid option reduces primary queries by 30.1%, or the entire design by
+19.7% when its paired sensitivity controls are retained. The frozen pilot was
+not changed and no new planner jobs were run for that subset analysis. Raw
+results, table generator and exports remain in the previously recorded output
+directory. Main-comparison grid, allowances and planner configurations await
+review; no full scientific comparison was launched.
+The final post-pilot suite also passes all 315 tests without skips (58.632 s),
+covering the final source revision's reporting/export changes. Report counts,
+frozen input hashes and local documentation links were verified.
