@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "selection_version": 1,
+  "scope": "original-source-selection-only",
+  "selected_on": "2026-12-06",
+  "description": "User-selected original Icylake source for the future uniform OSFOND construction; not a generated OS benchmark or final experimental selection.",
+  "domain": "icylake",
+  "source_collection": "icaps2025",
+  "source_domain_label": "frozenlake",
+  "source_revision": "c22121a8c4dfd5028204925bf0929b84199b31ab",
+  "domain_path": "benchmarks/icaps2025/frozenlake/domain.pddl",
+  "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+  "source_annotations": "Original FOND with hard goals; no OS utilities or budget annotations.",
+  "determinization": "Not supplied here; future construction protocol must define it.",
+  "instances": [
+    {
+      "instance": "motivating",
+      "problem_path": "benchmarks/icaps2025/frozenlake/motivating.pddl",
+      "problem_sha256": "17b92b37bc4baff683b4fa03a46e2f74a2ac33eef8147820b1b92219ac078ab6",
+      "role": "illustrative-example"
+    },
+    {
+      "instance": "p01",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p01.pddl",
+      "problem_sha256": "d6d69ac4a773a4625582434d60c331be6dad0816a081e5ab5509547a53a27ee0",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p02",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p02.pddl",
+      "problem_sha256": "772db22bdf0e26a98c50d8b87781330d647d53b4b9730d5e883c516579edf9f6",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p03",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p03.pddl",
+      "problem_sha256": "eca43a329283a0544e668325e437033ea8f61c196fd8f474916d8f04bd74dd6e",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p04",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p04.pddl",
+      "problem_sha256": "03916748b4a0a3f0eb92a067c2e7ed61a9d316ba4828dbeddb8e38f46b5057c0",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p05",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p05.pddl",
+      "problem_sha256": "dc66f297a86e4665bca57f99b77f8817e817fd0084594887dbf90f69e7786689",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p06",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p06.pddl",
+      "problem_sha256": "6f3ed812abc9f397adec362f7c4ba7e2baf2ee5ade9db948865a6d17e2b66f70",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p07",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p07.pddl",
+      "problem_sha256": "8e8177bfbc40c69f47750eabeb302e3d83a86b7358e07e569bd7f9505aa0bb93",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p08",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p08.pddl",
+      "problem_sha256": "bbf2d8088b9df88f84390083a111f8492603c5b06462de5f284727cc3ded2e2a",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p09",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p09.pddl",
+      "problem_sha256": "a7cfb077cb8392e5dbed95fcd82ea7c1ed0279ed4d258d78d756b168ed838eef",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p10",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p10.pddl",
+      "problem_sha256": "73a1aaaa56ad8670739b154ec681e3da995dddfcc3683d3a2b043f579db110a8",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p11",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p11.pddl",
+      "problem_sha256": "1bdff09ee4b6fa1e18c799b07e667610dfb7e1b972058755afbb66cfb12c03b3",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p12",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p12.pddl",
+      "problem_sha256": "99ec30e73f1397c7e357d0af96764674a5d914c7da1a726dd21cb5d436af265e",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p13",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p13.pddl",
+      "problem_sha256": "5e3c1bf57feae0b21899c213e310a564c304fb5d177482142f6261c6c0055637",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p14",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p14.pddl",
+      "problem_sha256": "4c8b7b87eaf49c35000ebfc18f9124b12fc3ab38ca2b6fff635bb6fa92c88c1b",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p15",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p15.pddl",
+      "problem_sha256": "4b6ebdab303001d3d83f77af21c6cdd7ebd2ce6a759a9e61cb16c1e70bfae701",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p16",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p16.pddl",
+      "problem_sha256": "7e58e3098aa2569462f0b35b6728f25a99561f042e3b3ed7ffa3d6902b1dbde8",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p17",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p17.pddl",
+      "problem_sha256": "a48e5cbd7ad77c990e122c73eafe4833359795214e4da00364b06e3626660856",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p18",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p18.pddl",
+      "problem_sha256": "c869bc9b0e98e78a9bcee922774166d4664ea36108ed89c2c1b3f66f4904417b",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p19",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p19.pddl",
+      "problem_sha256": "948d604a17b76f71b24efcb787f104bf9b85d076da617d5e92609f9d0b35a9cd",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p20",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p20.pddl",
+      "problem_sha256": "3d96b34eab813a4897764bb4cd5b4e66c8b4573d21febfabc89f6d7ae1bb1822",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p21",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p21.pddl",
+      "problem_sha256": "c04a3f2ecaa3e82d1b63b23af1a759d76116c444f1e3332886c03920801dcdd7",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p22",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p22.pddl",
+      "problem_sha256": "4c35e11728bde7e52c66776880cd4ac163e86012bfbb42b4a5df01ce1d81887c",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p23",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p23.pddl",
+      "problem_sha256": "2cf417a08332805c05d7c1e4b0c68b8867a3445ceeb24f1d27012792ff39affd",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p24",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p24.pddl",
+      "problem_sha256": "1cf697cc7bcb098c337562a557ab5deb608814a2179266e94f0ee7877ad89e86",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p25",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p25.pddl",
+      "problem_sha256": "a0b7604516fa6d8bd0097818f34005eedfefaff1076efd285208bafef11b58a3",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p26",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p26.pddl",
+      "problem_sha256": "e0a98545598f2ffeaec4c92fac4695946fd872f5d797789b186561f626647324",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p27",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p27.pddl",
+      "problem_sha256": "b681ea927fed45b5e32de2f9fc1fd838ba8eef63747702806fdbc6bd42bd9edc",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p28",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p28.pddl",
+      "problem_sha256": "bcde12f75c0cf33f699c0265d3af9b7240ad6d8f2c4cbe4afbb045eceaa51684",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p29",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p29.pddl",
+      "problem_sha256": "7784c2dfd0292e1dc8472aef67cff19af826529f3ea6d6d56937bb979da75670",
+      "role": "numbered-source-candidate"
+    },
+    {
+      "instance": "p30",
+      "problem_path": "benchmarks/icaps2025/frozenlake/p30.pddl",
+      "problem_sha256": "d9680c37289fe86b184e85844d2519435c2e6d1f3e3be48498476bf9fb528617",
+      "role": "numbered-source-candidate"
+    }
+  ]
+}
