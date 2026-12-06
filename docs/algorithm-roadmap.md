@@ -37,3 +37,23 @@ When resuming:
 Keep changes focused and independently evaluated. No policy representation,
 heuristic, pruning rule or scientific selection was changed by recording this
 candidate.
+
+
+## OS/FOND follow-up: compact queued evaluations
+
+The [matched-pilot memory probes](studies/planner/osfond-memory-diagnostics.md)
+identify an OS/FOND-specific target at revision `8592a32`. Four bounded probes
+retain 31k–72k open policies after 20k expansions. Sampled container estimates
+account for 88–96% of RSS; four prefix-bound maps plus forward/reverse graph
+containers contribute 75–89% of estimated entry storage. hmax caches have only
+116–798 entries at these checkpoints. These are bounded samples, not exact heap
+attribution or out-of-memory endpoint repeats.
+
+Investigate compact queued evaluation data after the exact queue vector has
+been computed; preserve full returned solution evaluations and replay. Child
+bounds are currently recomputed from strategies. Treat this as a separate,
+focused representation candidate with unchanged semantics/work-count checks,
+repeated performance controls and fixed diagnostic memory comparisons. No
+implementation is retained yet. Review rejected parent-linked strategy attempts
+21/22 before considering structural sharing; strategy dictionaries represent
+only 6–7% of the sampled OS/FOND containers here.

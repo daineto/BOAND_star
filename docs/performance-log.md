@@ -3545,3 +3545,25 @@ baseline/instrumentation; this single pilot establishes neither repeatable timin
 superiority nor a clear joint-search coverage advantage. Memory profiling is a
 recommended diagnostic, not an additional launched campaign. Documentation-only
 completion record; no planner changes or new experiment runs.
+
+
+### 2026-12-06 — OS/FOND memory attribution after the matched pilot
+
+Parent/source `8592a32`; diagnostic-only, no planner implementation candidate.
+Hypothesis: copied per-policy evaluations dominate the 48 memory-limited jobs,
+rather than hmax caches. Four fixed probes (Elevators p1 B13 joint/repeated,
+Acrobatics p5 B17 joint, Earth Observation p1 B9 joint), direct FD/hmax, hashseed
+0, 6,000,000 KB/job, up to four workers, 60 search seconds/20,000 expansions and
+90-second external guard. All exit zero at 20,000 expansions, incomplete.
+Heap-hook samples of 64 policies every 4096 enqueues estimate 88–96% of RSS in
+retained frontier containers, primarily prefix-bound maps and graph adjacency
+(75–89% of sampled entry bytes). Elevators methods share identical early work
+and 71,702 open policies; no timing advantage is inferred. Caches remain in the
+hundreds. Full method, counts, shared-empty-tuple correction and limitations:
+`docs/studies/planner/osfond-memory-diagnostics.md`. Raw scripts/hashes,
+requests, logs, execution status and summaries:
+`outputs/osfond-memory-diagnostics/`. Source hashes verified unchanged before
+and after. No production code, campaign definitions or benchmark inputs changed;
+smoke/performance suites were not rerun for this diagnostic/docs-only work.
+Keep the measurements and defer a focused compact queued-evaluation candidate;
+no optimization or repeatable speedup is claimed. Roadmap/index links updated.
