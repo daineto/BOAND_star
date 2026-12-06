@@ -29,6 +29,7 @@ that justify particular claims.
 - [OS/FOND repeated constrained baseline](studies/planner/osfond-repeated-baseline.md): exact alternative enumeration and a matched analytical comparison with joint search.
 - [OS/FOND reference-cost pilot](studies/planner/osfond-reference-pilot.md): original-task audit and reference-cost calibration before rebuilding the scientific collection.
 - [OS/FOND construction pilot](studies/planner/osfond-construction-pilot.md): Katz-style utility assignments, fixed budget calibration and limited utility sensitivity.
+- [OS/FOND matched pilot](studies/planner/osfond-matched-pilot.md): fixed joint/repeated comparison on the 28-task construction pilot with longer limits and durable policy checkpoints.
 - [Campaign guide](campaigns.md): organization, versioning and adding evaluations.
 - [Performance log](performance-log.md): attempt-by-attempt evidence and keep/revert decisions.
 - [Supporting-study index](studies/README.md): intermediate evaluations and technical arguments, grouped by purpose.

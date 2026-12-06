@@ -8,7 +8,7 @@ VERSION = 'repeated-constrained-v1'
 
 
 def repeated_constrained_search(task, query, *, heuristic='blind', lookahead_depth=None,
-                                max_expansions=None, timeout=None):
+                                max_expansions=None, timeout=None, checkpoint=None):
     """Enumerate the joint frontier by tightening a strict best-loss threshold.
 
     Each scalar solve minimizes (Lmax,Lmin,Cmax,Cmin), initially unconstrained,
@@ -73,6 +73,12 @@ def repeated_constrained_search(task, query, *, heuristic='blind', lookahead_dep
             break
         answers.append(solution)
         threshold = solution.evaluation.loss_min
+        if checkpoint is not None:
+            checkpoint(QueryResult(list(answers), False, dict(counters),
+                time.monotonic()-started, query, heuristic, setup_seconds,
+                heuristic_seconds, lookahead_depth,
+                {} if model is None else model.cache_statistics(),
+                algorithm=VERSION, rounds=list(rounds)))
     counters['scalar_calls'] = len(rounds)
     return QueryResult(answers, complete, counters, time.monotonic() - started, query,
                        heuristic, setup_seconds, heuristic_seconds, lookahead_depth,

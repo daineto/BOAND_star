@@ -107,7 +107,7 @@ def _validate_options(query, heuristic, lookahead_depth, max_expansions, timeout
 
 
 def search(task, query, *, heuristic='blind', lookahead_depth=None,
-           max_expansions=None, timeout=None):
+           max_expansions=None, timeout=None, checkpoint=None):
     """Return query coverage representatives only if complete is true.
 
     Stop assigns the entire unique bookkeeping suffix without searching its
@@ -115,7 +115,7 @@ def search(task, query, *, heuristic='blind', lookahead_depth=None,
     Logical states and stationary decisions are independent of accumulated cost.
     """
     return _search(task, query, heuristic=heuristic, lookahead_depth=lookahead_depth,
-                   max_expansions=max_expansions, timeout=timeout)
+                   max_expansions=max_expansions, timeout=timeout, checkpoint=checkpoint)
 
 
 def _make_heuristic(task, heuristic, lookahead_depth, expired):
@@ -130,7 +130,7 @@ def _make_heuristic(task, heuristic, lookahead_depth, expired):
 
 def _search(task, query, *, heuristic='blind', lookahead_depth=None,
             max_expansions=None, timeout=None, _first_solution=False, _loss_min_lt=None,
-            _model=None, _reuse_model=False):
+            _model=None, _reuse_model=False, checkpoint=None):
     """Shared engine; first-solution mode certifies a constrained scalar optimum.
 
     The private mode uses the joint lexicographic order, a strict best-loss
@@ -186,6 +186,11 @@ def _search(task, query, *, heuristic='blind', lookahead_depth=None,
                     answers.append(Solution(strategy, evaluation))
                     if _first_solution:
                         break
+                    if checkpoint is not None:
+                        checkpoint(QueryResult(list(answers), False, dict(counters),
+                            time.monotonic()-started, query, heuristic, setup_seconds,
+                            heuristic_seconds, lookahead_depth,
+                            {} if model is None else model.cache_statistics()))
                 else:
                     counters['pruned_improper'] += 1
                 continue

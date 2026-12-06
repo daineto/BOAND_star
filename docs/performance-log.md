@@ -3482,3 +3482,36 @@ review; no full scientific comparison was launched.
 The final post-pilot suite also passes all 315 tests without skips (58.632 s),
 covering the final source revision's reporting/export changes. Report counts,
 frozen input hashes and local documentation links were verified.
+
+### 2026-12-06 — Requested matched joint/repeated pilot and durable checkpoints
+
+Parent/control `cb06b1b`; candidate is the implementation commit containing this
+entry. This is user-requested execution/observability functionality, not a
+performance optimization attempt. Adds optional checkpoints to joint/repeated
+search, independently replayed durable policies and a fixed 112-job matched
+campaign on the existing 28 primary utility assignments. Inputs/utility seeds,
+objectives, existing default calls and historical campaign definitions remain
+unchanged. Checkpoint replay/output consumes the same allowance in both methods;
+report callback work and search time excluding it separately. Resource-failure
+counters may cover only the last checkpoint and must not be treated as final
+work/time measurements.
+
+321 tests pass, no skips; six targeted checkpoint/certification/manifest tests
+also pass after reporting refinements. Simulated MemoryError preserves valid
+replayed policies for both algorithms. Checkpoint opt-in leaves solution vectors
+and work counters unchanged on exact controls. Journal before/after smoke passes
+14 cases/14 replays (12.45/14.31 s); existing OS/FOND smoke passes 32 queries/40
+replays (4.21/4.56 s). New smoke passes 12 complete queries and 12 policy replays,
+six exact matching pairs, repeated certificates and numerical expectations.
+Smoke CSV/JSON exports and the full dry-run manifest validate. Single suite times
+are correctness diagnostics, not performance baselines or speedup claims.
+
+Keep as requested instrumentation/campaign functionality. Authorized long pilot:
+112 jobs/56 pairs, primary seed 0, budgets 1x/4x or explicit absolute 1/16 controls,
+600 seconds/job, 590 cooperative seconds including preprocessing/checkpoints,
+6,000,000 KB/job, four workers, hashseed 0, pinned direct FD and Katz hmax. Run
+alone with fixed source after this commit. No utility/heuristic factorial or
+248-task main campaign is authorized by this pilot. Detailed provenance and
+limitations: `docs/studies/planner/osfond-matched-pilot.md`; raw validation and
+analysis: `outputs/osfond-matched-pilot/`. One matched pilot will not establish
+repeatable timing superiority; report coverage and feasible resource incumbents.
