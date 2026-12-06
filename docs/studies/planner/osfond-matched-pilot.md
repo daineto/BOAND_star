@@ -62,5 +62,18 @@ If memory exhaustion prevents a final search result, only the last checkpoint's
 work counters are available. They are labeled partial lower bounds; final search
 time fields are blank. Execution wall time and peak RSS remain available.
 
-The authorized long run follows the validated implementation commit. Its source
-will remain fixed and results will be recorded here after execution.
+The authorized long run launched from `bb73fa14e3af6958ab3c0f5afbcad3e64f705162`:
+`runs/osfond_matched_pilot/2026-12-06T15-50-18Z-fe524dd1/`. Detached controller PID
+1651304, launch record `outputs/osfond-matched-pilot/launch.json`, controller log
+`outputs/osfond-matched-pilot/pilot.log`. Keep planner/execution/analysis source
+fixed until execution ends. Progress and worker memory/certification records are
+durable in that run. Results will be recorded here after completion.
+
+Automatic postprocessing is also detached (PID 1654124). Its recorded script and
+SHA256 are in `outputs/osfond-matched-pilot/postprocess-launch.json`; its log is
+`postprocess.log` in the same folder. On successful campaign completion it
+verifies source hashes and exports paired analysis, per-query CSV and domain
+summaries into `outputs/osfond-matched-pilot/analysis/`, without launching more
+planner jobs. `postprocess-status.json` records completion or an interrupted run.
+The campaign and analysis continue independently of this chat turn. No completed
+long-run outcome is claimed by this launch record.

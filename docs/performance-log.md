@@ -3515,3 +3515,14 @@ alone with fixed source after this commit. No utility/heuristic factorial or
 limitations: `docs/studies/planner/osfond-matched-pilot.md`; raw validation and
 analysis: `outputs/osfond-matched-pilot/`. One matched pilot will not establish
 repeatable timing superiority; report coverage and feasible resource incumbents.
+
+Long run launched from `bb73fa1` at
+`runs/osfond_matched_pilot/2026-12-06T15-50-18Z-fe524dd1/`, detached controller PID
+1651304. Launch/progress log: `outputs/osfond-matched-pilot/pilot.log`, with PID
+and source revision in `launch.json`. Source stays fixed. The first resource-
+limited Acrobatics cases preserved independently replayed incumbent checkpoints;
+these remain incomplete searches, not coverage successes. Automatic postprocessing
+(PID 1654124, recorded script/hash in `postprocess-launch.json`) will export
+validated per-query/pair/domain analysis after successful execution, with no
+additional planner jobs. This entry records a running experiment, not final
+results; consult the run status and postprocessing completion status.
