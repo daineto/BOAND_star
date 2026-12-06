@@ -1,0 +1,124 @@
+{
+  "domain": "earth-observation",
+  "instance": "p9",
+  "domain_sha256": "aa54f33233637111bcf74ed86ba1caf1faec8a5f0b1b0abc01db9a7a40719dc4",
+  "problem_sha256": "c36544274235c74d47cd2c4dc01d631bf5a0f3abec1dc88c87c1c4d7da615519",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "earth-observation/domain.pddl",
+    "problem_member": "earth-observation/p9.pddl"
+  },
+  "objects": 20,
+  "structural_sha256": "5391f521ce51e8cd5d28059e3985a05d65903f3ac743a2864bd6bfaa5c59912f",
+  "features": {
+    "oneof": 1,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "selection_role": "upper-median",
+  "selection_index": 7,
+  "domain_path": "benchmarks/osfond/reference_pilot_v1/earth-observation/domain.pddl",
+  "problem_path": "benchmarks/osfond/reference_pilot_v1/earth-observation/instances/p9.pddl",
+  "reference_domain_path": "benchmarks/osfond/reference_pilot_v1/earth-observation/reference/domain-2e65f7d8cba9bb87.pddl",
+  "reference_problem_path": "benchmarks/osfond/reference_pilot_v1/earth-observation/reference/instances/p9.pddl",
+  "reference_domain_sha256": "2e65f7d8cba9bb87e42aead97f712e65c759badda4fd3d8be9fe35cddf7d5032",
+  "reference_problem_sha256": "6b2bdb1a55d54025fc860a9c6b494a6918cc7f1d21636e35efc8ada30759053e",
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "slew_1_detdup_0",
+        "original_action": "slew_1",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "slew_2_detdup_0",
+        "original_action": "slew_2",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "take-image_detdup_0",
+        "original_action": "take-image",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "not",
+            [
+              "is-target",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "take-image_detdup_1",
+        "original_action": "take-image",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  }
+}

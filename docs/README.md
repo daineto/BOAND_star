@@ -27,6 +27,7 @@ that justify particular claims.
 - [Grounded OS/FOND interface](osfond-grounded.md): execution/loss measures and canonical terminal compilation.
 - [OS/FOND heuristic exploration](studies/planner/osfond-heuristic-candidates.md): stronger utility bounds and bounded AND/OR lookahead, with links to their subsequent production integration and validation.
 - [OS/FOND repeated constrained baseline](studies/planner/osfond-repeated-baseline.md): exact alternative enumeration and a matched analytical comparison with joint search.
+- [OS/FOND reference-cost pilot](studies/planner/osfond-reference-pilot.md): original-task audit and reference-cost calibration before rebuilding the scientific collection.
 - [Campaign guide](campaigns.md): organization, versioning and adding evaluations.
 - [Performance log](performance-log.md): attempt-by-attempt evidence and keep/revert decisions.
 - [Supporting-study index](studies/README.md): intermediate evaluations and technical arguments, grouped by purpose.

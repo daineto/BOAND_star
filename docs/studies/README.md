@@ -14,6 +14,7 @@ conclusions apply to the inputs and revisions each report records.
 | [OS/FOND utility-bound candidates](planner/osfond-heuristic-candidates.md) | Per-variable sum and separate best/worst AND/OR loss bounds, admissibility arguments and small-task oracle study |
 | [OS/FOND heuristic integration](planner/osfond-heuristic-integration.md) | Opt-in production variants, separate MaxSum/MinSum suffix inputs, cache/deadline behavior and validation |
 | [OS/FOND repeated constrained baseline](planner/osfond-repeated-baseline.md) | Exact frontier enumeration by strict constrained scalar optimization, matched smoke and independent policy checks |
+| [OS/FOND reference-cost pilot](planner/osfond-reference-pilot.md) | Original-source selection, uniform all-outcome preparation and finite robust versus deterministic references |
 
 ## Other ICAPS domains
 

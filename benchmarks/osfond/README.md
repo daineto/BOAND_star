@@ -1,5 +1,10 @@
 # OS/FOND benchmark preparation
 
+`reference_pilot_v1/` freezes the subsequently authorized original-task reference
+pilot: 28 selected tasks from 14 domains, with a source audit and uniform
+all-outcome preparation. See its README and `campaigns/osfond_reference_pilot/`.
+It generates no OS utility/budget variants and is not the final paper selection.
+
 `validation_v1/` is the existing analytical correctness collection used by the
 OS/FOND smoke definitions. It is not the rejected paper's benchmark suite or a
 final scientific selection.

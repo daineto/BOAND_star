@@ -1,0 +1,265 @@
+{
+  "domain": "first-responders",
+  "instance": "p1",
+  "domain_sha256": "0a94a36626950e3cb182ec041ea95468484600c0e0bd7dbd555e4dff37d67a3a",
+  "problem_sha256": "531e5aa15e5d5d4c45e2a2863b8d5d2bdc1eb6d4f8da20e1b88488a559bebe2d",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "first-responders/domain.pddl",
+    "problem_member": "first-responders/p1.pddl"
+  },
+  "objects": 4,
+  "structural_sha256": "08299ccb7f5566136c56681eb82ebdfd01ca85a9a2f1ac6334b60b783fbde3e7",
+  "features": {
+    "oneof": 3,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "selection_role": "smallest",
+  "selection_index": 0,
+  "domain_path": "benchmarks/osfond/reference_pilot_v1/first-responders/domain.pddl",
+  "problem_path": "benchmarks/osfond/reference_pilot_v1/first-responders/instances/p1.pddl",
+  "reference_domain_path": "benchmarks/osfond/reference_pilot_v1/first-responders/reference/domain-80c559134317fb6f.pddl",
+  "reference_problem_path": "benchmarks/osfond/reference_pilot_v1/first-responders/reference/instances/p1.pddl",
+  "reference_domain_sha256": "80c559134317fb6f5ce8dac757b296d61fb71b151d745eebe7e54897cd1cdc08",
+  "reference_problem_sha256": "5f8090488e125615b0ba217f6a0fce2371fdbeb0fc7fb8d48cba026409f9ac06",
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "drive-fire-unit_detdup_0",
+        "original_action": "drive-fire-unit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "fire-unit-at",
+            "?u",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "fire-unit-at",
+              "?u",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "drive-medical-unit_detdup_0",
+        "original_action": "drive-medical-unit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "medical-unit-at",
+            "?u",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "medical-unit-at",
+              "?u",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "load-fire-unit_detdup_0",
+        "original_action": "load-fire-unit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "have-water",
+            "?u"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "load-medical-unit_detdup_0",
+        "original_action": "load-medical-unit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "have-victim-in-unit",
+            "?v",
+            "?u"
+          ],
+          [
+            "not",
+            [
+              "victim-at",
+              "?v",
+              "?l"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "unload-fire-unit_detdup_0",
+        "original_action": "unload-fire-unit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "have-water",
+              "?u"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "unload-fire-unit_detdup_1",
+        "original_action": "unload-fire-unit",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "have-water",
+              "?u"
+            ]
+          ],
+          [
+            "nfire",
+            "?l1"
+          ],
+          [
+            "not",
+            [
+              "fire",
+              "?l1"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "unload-medical-unit_detdup_0",
+        "original_action": "unload-medical-unit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "victim-at",
+            "?v",
+            "?l"
+          ],
+          [
+            "not",
+            [
+              "have-victim-in-unit",
+              "?v",
+              "?u"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "treat-victim-on-scene-medical_detdup_0",
+        "original_action": "treat-victim-on-scene-medical",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "treat-victim-on-scene-medical_detdup_1",
+        "original_action": "treat-victim-on-scene-medical",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "victim-status",
+            "?v",
+            "healthy"
+          ],
+          [
+            "not",
+            [
+              "victim-status",
+              "?v",
+              "hurt"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "treat-victim-on-scene-fire_detdup_0",
+        "original_action": "treat-victim-on-scene-fire",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "treat-victim-on-scene-fire_detdup_1",
+        "original_action": "treat-victim-on-scene-fire",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "victim-status",
+            "?v",
+            "healthy"
+          ],
+          [
+            "not",
+            [
+              "victim-status",
+              "?v",
+              "hurt"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "treat-victim-at-hospital_detdup_0",
+        "original_action": "treat-victim-at-hospital",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "victim-status",
+            "?v",
+            "healthy"
+          ],
+          [
+            "not",
+            [
+              "victim-status",
+              "?v",
+              "hurt"
+            ]
+          ],
+          [
+            "not",
+            [
+              "victim-status",
+              "?v",
+              "dying"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  }
+}

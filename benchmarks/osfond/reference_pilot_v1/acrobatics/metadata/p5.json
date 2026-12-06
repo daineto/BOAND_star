@@ -1,0 +1,290 @@
+{
+  "domain": "acrobatics",
+  "instance": "p5",
+  "domain_sha256": "c0fa63e1db7f454a2c867235487349cddb968775bc8dcdd38d39c234bd2fe1d9",
+  "problem_sha256": "c233cfbe4719a204def9f63bdf82a693a76a7297283a12c44fbf7ce6ee0d35d8",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "acrobatics/domain.pddl",
+    "problem_member": "acrobatics/p5.pddl"
+  },
+  "objects": 32,
+  "structural_sha256": "0f9ba07e63eb8c5ba7e76fd458ca58ebb393ac15821cce1b394a347343d34ef9",
+  "features": {
+    "oneof": 2,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "selection_role": "upper-median",
+  "selection_index": 4,
+  "domain_path": "benchmarks/osfond/reference_pilot_v1/acrobatics/domain.pddl",
+  "problem_path": "benchmarks/osfond/reference_pilot_v1/acrobatics/instances/p5.pddl",
+  "reference_domain_path": "benchmarks/osfond/reference_pilot_v1/acrobatics/reference/domain-1a65a2e11ec1e6b7.pddl",
+  "reference_problem_path": "benchmarks/osfond/reference_pilot_v1/acrobatics/reference/instances/p5.pddl",
+  "reference_domain_sha256": "1a65a2e11ec1e6b7466107a20ddae1472fd86d13c8e2c475f9112f67ef12c671",
+  "reference_problem_sha256": "73c3c3ec87a01a66ef1be43bdf167c7bbb0445d56c3cb6923f13fa9c8aa6547a",
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "walk-on-beam_detdup_0",
+        "original_action": "walk-on-beam",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "walk-on-beam_detdup_1",
+        "original_action": "walk-on-beam",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "walk-left_detdup_0",
+        "original_action": "walk-left",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "walk-right_detdup_0",
+        "original_action": "walk-right",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "climb_detdup_0",
+        "original_action": "climb",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "up"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "climb-down_detdup_0",
+        "original_action": "climb-down",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "jump-over_detdup_0",
+        "original_action": "jump-over",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "broken-leg"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "jump-over_detdup_1",
+        "original_action": "jump-over",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "broken-leg"
+          ],
+          [
+            "position",
+            "?middle"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "jump-over_detdup_2",
+        "original_action": "jump-over",
+        "outcome_index": 2,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "position",
+            "?middle"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "jump-over_detdup_3",
+        "original_action": "jump-over",
+        "outcome_index": 3,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "broken-leg"
+          ],
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "jump-over_detdup_4",
+        "original_action": "jump-over",
+        "outcome_index": 4,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "jump-over_detdup_5",
+        "original_action": "jump-over",
+        "outcome_index": 5,
+        "effect": [
+          "and",
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  }
+}

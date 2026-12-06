@@ -3394,3 +3394,28 @@ See `docs/studies/planner/osfond-repeated-baseline.md`; raw evidence, including
 the interrupted preliminary test log, is in `outputs/osfond-repeated-baseline/`.
 A real performance evaluation still needs fixed representative tasks and
 repeated matched measurements under the repository protocol.
+
+### 2026-12-06 — Requested original-task reference pilot (no speedup claim)
+
+Parent/control revision `8db39c7`; candidate is the implementation commit
+containing this entry. The user authorized the first reference-cost stage of
+benchmark reconstruction. Adds a separate versioned campaign, uniform
+all-outcome preparation, unit A* and acyclic minimax reference generators,
+independent replay and a frozen smallest/median 28-task selection from 14 domains.
+Existing planner defaults, frozen ICAPS inputs and scientific objectives remain
+unchanged. This is requested functionality, not a performance optimization.
+
+All 307 tests pass, no skips. Journal smoke before/after completes 14/14,
+solves 12/12 solvable cases and replays all 14 policies (12.20/11.99 seconds).
+Existing OS/FOND definition-3 smoke passes 32 queries/40 replays (4.80/4.63 s).
+New six-job reference smoke passes explicit numerical/infeasibility checks.
+Suites ran sequentially, four workers, hashseed 0, 6,000,000 KB/job.
+The reference dry run contains exactly 56 jobs with 60-second whole-job limits.
+A preliminary universal-precondition compiler failure was fixed and its evidence
+retained. See `docs/studies/planner/osfond-reference-pilot.md` and raw logs in
+`outputs/osfond-reference-pilot/` for exact paths, oracle checks and limitations.
+
+Retain as user-requested reference-generation functionality. No timing benefit,
+repeated performance baseline or algorithm superiority is claimed. The authorized
+56-job pilot follows this implementation commit; utility/budget construction
+waits for review of its results.
