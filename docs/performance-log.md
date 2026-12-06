@@ -3417,5 +3417,12 @@ retained. See `docs/studies/planner/osfond-reference-pilot.md` and raw logs in
 
 Retain as user-requested reference-generation functionality. No timing benefit,
 repeated performance baseline or algorithm superiority is claimed. The authorized
-56-job pilot follows this implementation commit; utility/budget construction
-waits for review of its results.
+56-job pilot followed implementation revision `3676034` at
+`runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/`. All 56 workers exited
+zero; input/source/backend hashes matched after execution. Classical references:
+27 optimal, one unavailable at limit. Robust references: 10 optimal, 10 proven
+without an acyclic full-goal policy, eight unavailable at limit. All 37 available
+references replayed. No infeasibility is inferred from limits; initially satisfied
+Zenotravel p1 has cost zero and no defined ratio. One bounded run took 178.72 s,
+maximum child-process peak RSS 2,870,096 KB; neither number supports a comparative
+performance claim. No utility/budget stage was launched; it waits for review.
