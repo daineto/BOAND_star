@@ -3526,3 +3526,22 @@ these remain incomplete searches, not coverage successes. Automatic postprocessi
 validated per-query/pair/domain analysis after successful execution, with no
 additional planner jobs. This entry records a running experiment, not final
 results; consult the run status and postprocessing completion status.
+
+
+Matched pilot final result (`bb73fa1`, same run above): 112/112 jobs processed,
+4,263.11 seconds total wall time. Joint completes 29/56 queries, repeated 30/56;
+all 29 jointly completed pairs agree on utility fronts and representative cost
+vectors, including nine multiple-point fronts. Repeated alone completes
+Elevators p1 B=13; joint retains the same `(30,30)` utility incumbent without a
+completion proof. Neither method completes on 26 pairs. Joint statuses: 26
+memory limits/one cooperative time limit; repeated: 22/four. No worker/execution
+errors or numerical contradictions. All 112 stopping checkpoints and 103 search
+policies replayed. Execution source/input/backend/package guards and automatic
+analysis succeed. Maximum child RSS: 5,953,140 KB. Memory-limit counters cover
+only their last checkpoint and cannot support final search-work comparisons.
+Final exports: `outputs/osfond-matched-pilot/analysis/`; detailed results and
+limitations: `docs/studies/planner/osfond-matched-pilot.md`. Keep the requested
+baseline/instrumentation; this single pilot establishes neither repeatable timing
+superiority nor a clear joint-search coverage advantage. Memory profiling is a
+recommended diagnostic, not an additional launched campaign. Documentation-only
+completion record; no planner changes or new experiment runs.

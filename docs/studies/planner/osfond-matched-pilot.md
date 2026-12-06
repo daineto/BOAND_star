@@ -67,7 +67,7 @@ The authorized long run launched from `bb73fa14e3af6958ab3c0f5afbcad3e64f705162`
 1651304, launch record `outputs/osfond-matched-pilot/launch.json`, controller log
 `outputs/osfond-matched-pilot/pilot.log`. Keep planner/execution/analysis source
 fixed until execution ends. Progress and worker memory/certification records are
-durable in that run. Results will be recorded here after completion.
+durable in that run. The completed results are recorded below.
 
 Automatic postprocessing is also detached (PID 1654124). Its recorded script and
 SHA256 are in `outputs/osfond-matched-pilot/postprocess-launch.json`; its log is
@@ -75,5 +75,54 @@ SHA256 are in `outputs/osfond-matched-pilot/postprocess-launch.json`; its log is
 verifies source hashes and exports paired analysis, per-query CSV and domain
 summaries into `outputs/osfond-matched-pilot/analysis/`, without launching more
 planner jobs. `postprocess-status.json` records completion or an interrupted run.
-The campaign and analysis continue independently of this chat turn. No completed
-long-run outcome is claimed by this launch record.
+The detached campaign and analysis both finished successfully.
+
+
+## Completed pilot
+
+All 112 jobs and automatic analysis finished successfully. Total campaign wall
+time was 4,263.11 seconds (71.05 minutes). Source/input hashes, native backend,
+translator and package versions passed the execution guards; postprocessing also
+verified source hashes. There were no worker/execution errors or numerical
+validation failures. All 112 stopping policies and 103 search policies were
+independently replayed, including saved resource-limited incumbents.
+
+| Outcome | Joint BOAND* | Repeated constrained |
+| --- | ---: | ---: |
+| Complete fronts | 29/56 | 30/56 |
+| Memory limit | 26 | 22 |
+| Cooperative time limit | 1 | 4 |
+| Incomplete queries with saved search policies | 10 | 9 |
+
+Both methods complete on 29 matched queries, repeated alone completes on one,
+and neither completes on 26. All 29 completed pairs have identical utility
+fronts and representative `(Cmin, Cmax, Umin, Umax)` vectors. Nine of those pairs
+have multiple-point fronts. Repeated scalar certification/threshold checks and
+completed-front dominance checks against partial incumbents pass.
+
+The extra repeated completion is Elevators p1 at budget 13: both methods find
+utility `(30, 30)`, but joint exhausts memory after 229.34 seconds while repeated
+certifies the full front after 560.06 seconds. Finding the same incumbent does
+not establish that joint completed its optimality proof.
+
+Memory exhaustion dominates the incomplete outcomes: 48 jobs hit the virtual
+memory allowance versus five cooperative time limits. Maximum observed child
+peak RSS was 5,953,140 KB; RSS is distinct from the enforced virtual-memory
+limit. For those 48 memory-limited jobs, search counters describe only the last
+replayed checkpoint; final search-time fields remain blank in the exported CSV.
+These cases do not establish unsolvability or completed-front equality.
+
+The paired pilot shows similar coverage and validates agreement where both
+methods finish. It does not show a clear coverage advantage for joint search,
+and a single measurement per query does not establish repeatable timing
+superiority for either method. Most completed fronts have a single point;
+retain all selected tasks and report this property when evaluating how much
+opportunity the benchmark offers for a multiobjective search advantage.
+Memory profiling on representative failing jobs is a useful next diagnostic
+before extending to the full 248-task construction or adding configurations.
+No further planner runs were launched for this report.
+
+Raw final report: `runs/osfond_matched_pilot/2026-12-06T15-50-18Z-fe524dd1/report.json`.
+Validated exports: `outputs/osfond-matched-pilot/analysis/summary.json`,
+`pairs.json`, `queries.csv` and `domains.json`; completion record:
+`outputs/osfond-matched-pilot/postprocess-status.json`.
