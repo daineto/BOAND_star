@@ -3711,3 +3711,10 @@ host rerun; it is not a passed result. Final dry run confirms 210 reference jobs
 LM-cut, two workers, 248 reused constructions/38 certified costs and source
 integrity. Keep the requested reference/infrastructure change; no reference-cost,
 utility, budget or OS planner semantics were changed, and no timing win is claimed.
+
+Recovery launched from `38b7c8c` at
+`runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/`, detached PID 1825060,
+two workers and LM-cut. Host inspection confirms both reference workers active;
+first new Blocksworld p12 optimum certified. Raw launch/log:
+`outputs/osfond-full-suite/recovery/launch.json`, `build.log`. Source stays fixed
+until completion; automatic final suite freeze remains pending reference searches.

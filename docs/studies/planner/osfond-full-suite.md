@@ -165,3 +165,13 @@ after OS/FOND baseline smoke passes 32 queries/40 replays in 4.86 seconds at
 Final dry run verifies exactly 210 LM-cut reference jobs, two workers, 248 verified
 recovered constructions, 38 certified costs and unchanged source hashes. No
 constructed tasks or original source files were regenerated or altered.
+
+Definition-2 recovery launched from `38b7c8c9f4ffbb21e853b3c45dbe01180dd871ba`
+at 20:05:10 UTC, 6 December 2026. Detached PID 1825060; run:
+`runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/`.
+Launch/log: `outputs/osfond-full-suite/recovery/launch.json`, `build.log`.
+Host process inspection confirms two active Python `planner.reference_worker`
+processes. The first new job (Blocksworld p12) certified an optimum; remaining
+jobs continue with native LM-cut. All 248 constructions and 38 prior certified
+costs remain reused. Keep source/inputs fixed. Final freeze remains automatic;
+this launch record does not claim the full suite's reference stage has finished.
