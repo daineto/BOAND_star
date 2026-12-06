@@ -3601,3 +3601,11 @@ Final manifest has exactly 330 jobs/110 distinct queries/28 unchanged primary
 assignments and the requested resource envelope. Keep as experiment support;
 no search algorithm or heuristic recurrence was modified. Launch follows the
 implementation commit with source fixed; results remain pending.
+
+
+Long heuristic pilot launched from `873758d` at
+`runs/osfond_heuristic_pilot/2026-12-06T17-45-40Z-48d11392/`, detached controller
+PID 1694711; provenance/log in `outputs/osfond-heuristic-pilot/launch.json` and
+`pilot.log`. First 18 jobs complete without errors. Automatic final export is
+configured; keep source/inputs fixed. This is a running experiment, not final
+results or a decision to adopt either variant as default.

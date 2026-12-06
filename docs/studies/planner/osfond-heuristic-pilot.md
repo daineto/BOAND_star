@@ -75,3 +75,18 @@ Automatic export passes, with 36 CSV rows under
 Final 330-job dry-run manifest, source hashes and documentation links validate.
 These smoke timings are correctness diagnostics, not comparative performance
 baselines. No variant superiority is established before the long pilot results.
+
+
+## Persistent launch
+
+Launched from `873758d9deaee8eb6223fc6072c55e4ae1c3ccd9` at 17:45:40 UTC,
+6 December 2026. Run:
+`runs/osfond_heuristic_pilot/2026-12-06T17-45-40Z-48d11392/`.
+Detached controller PID 1694711; launch metadata and log:
+`outputs/osfond-heuristic-pilot/launch.json`, `pilot.log`.
+The first 18 jobs finish without errors; this is a launch check, not a completed
+comparison. Keep planner/execution/analysis source and frozen inputs fixed until
+the run ends. VPN/SSH/chat disconnection does not stop the detached controller.
+Successful completion automatically exports summary/comparisons/CSV into
+`outputs/osfond-heuristic-pilot/analysis/2026-12-06T17-45-40Z-48d11392/`.
+No conclusions about heuristic performance are claimed while the pilot is running.
