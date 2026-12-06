@@ -90,3 +90,94 @@ the run ends. VPN/SSH/chat disconnection does not stop the detached controller.
 Successful completion automatically exports summary/comparisons/CSV into
 `outputs/osfond-heuristic-pilot/analysis/2026-12-06T17-45-40Z-48d11392/`.
 No conclusions about heuristic performance are claimed while the pilot is running.
+
+## Completed pilot results
+
+All 330 jobs and automatic analysis finished successfully. Total wall time:
+5,813.27 seconds (96.89 minutes). Execution source/input/backend/package guards
+pass, and source hashes were independently checked again after completion.
+No worker/execution errors or numerical validation failures occurred. All 330
+stopping checkpoints and 355 search policies were independently replayed.
+Exports contain 330 per-job CSV records and 110 query comparisons under
+`outputs/osfond-heuristic-pilot/analysis/2026-12-06T17-45-40Z-48d11392/`.
+Raw descriptive calculations/script: `outputs/osfond-heuristic-pilot/final_tables.py`
+and `descriptive-results.json`. No further planner jobs were launched for analysis.
+
+| Outcome | Katz hmax | Utility-sum | AND/OR + utility-sum |
+| --- | ---: | ---: | ---: |
+| Complete fronts | 83/110 | 84/110 | 84/110 |
+| Memory limit | 26 | 25 | 23 |
+| Cooperative time limit | 1 | 1 | 3 |
+| Incomplete queries with replayed search policies | 10 | 10 | 11 |
+
+All three methods complete on 82 queries, with identical fronts and representative
+cost vectors. Pairwise complete results and feasible partial incumbents also
+pass the cross-heuristic checks. The three coverage disagreements are:
+
+- Elevators p7 B=11: sum and AND/OR complete with `(30,30)`; Katz reaches memory
+  without an additional search policy beyond its stopping checkpoint.
+- Elevators p1 B=13: AND/OR alone completes, in 117.94 seconds whole-job time;
+  the others reach memory limits with the same `(30,30)` incumbent but no proof.
+- Zenotravel p8 B=4 (unnormalized control): Katz and sum complete in 63.17/50.73
+  whole-job seconds; AND/OR reaches its cooperative allowance in 590.37 seconds
+  with the same `(9,9)` incumbent, without certifying completeness.
+
+Thus coverage improvements over Katz are small and AND/OR does not dominate sum
+operationally. Every method completes some queries with single-point fronts;
+completeness is distinct from finding an apparently good incumbent.
+
+### Work and descriptive timing
+
+Use exactly the 82 queries completed by all three methods for these aggregates;
+exclude all failed/incomplete jobs rather than treating checkpoint counters or
+time limits as completed measurements.
+
+| Common completed subset | Katz hmax | Utility-sum | AND/OR + utility-sum |
+| --- | ---: | ---: | ---: |
+| Total expansions | 670,931 | 57,758 | 41,268 |
+| Total search seconds excluding checkpoint work | 937.48 | 157.08 | 158.90 |
+
+Utility-sum reduces expansions on 43 queries and ties on 39. AND/OR reduces them
+on 49 and ties on 33. Relative to sum, AND/OR reduces expansions on 24 and ties
+on 58. These aggregate counts are descriptive of this completed subset, not
+estimates of speedup on the full selected collection. Search time still includes
+heuristic work; preprocessing and total job time remain separate in the exports.
+
+AND/OR is slower than sum on 75/82 common queries and faster on seven, but some
+of those seven have large reductions: Blocksworld p7 B=8 uses 61,925/13,689/5,449
+expansions and 203.55/37.93/14.89 search seconds for Katz/sum/AND/OR. Consequently,
+similar total search seconds conceal substantial instance-specific tradeoffs.
+These are single observations per query, not repeated performance baselines or
+a geometric-mean speedup claim. No heuristic default is changed.
+
+Maximum observed child RSS is 5,952,664 KB, distinct from the virtual-memory
+allowance. All 74 memory failures retain last-replayed-checkpoint statistics;
+those counters are partial lower bounds on actual work and final search times
+remain blank in the exported CSV. Five cooperative-limit jobs retain final
+incomplete search statistics. Neither kind establishes unsolvability.
+
+### Implications for the benchmark design
+
+The agreed tighter sweep gives substantially more completed evidence at low
+budgets while retaining harder levels and more multi-point fronts near 1x:
+
+| Normalized budget level | Katz complete /26 | Sum complete /26 | AND/OR complete /26 | Complete multi-point queries (each method) |
+| --- | ---: | ---: | ---: | ---: |
+| 25% | 25 | 25 | 25 | 2 |
+| 50% | 23 | 24 | 24 | 5 |
+| 100% | 16 | 16 | 17 | 8 |
+| 200% | 13 | 13 | 13 | 4 |
+
+These counts exclude both Zenotravel controls. Rounded duplicate budgets can
+represent two multiplier levels and are counted in both corresponding level
+rows, although executed only once. The prevalence of multi-point fronts remains
+conditional on completion and is not an estimate for incomplete tasks.
+
+This supports retaining the range: the tight levels supply high coverage, while
+intermediate levels expose more certified guaranteed/optimistic utility
+tradeoffs. The 200% level retains a difficult tier without the preceding pilot's
+400% range. The data also demonstrate measurable heuristic differences in work
+without a large coverage separation. Do not select or drop tasks according to
+which heuristic wins. This pilot neither establishes full-collection coverage
+nor utility-seed robustness; no new reference, utility or selection protocol was
+introduced during execution.

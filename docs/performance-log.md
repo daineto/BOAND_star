@@ -3609,3 +3609,25 @@ PID 1694711; provenance/log in `outputs/osfond-heuristic-pilot/launch.json` and
 `pilot.log`. First 18 jobs complete without errors. Automatic final export is
 configured; keep source/inputs fixed. This is a running experiment, not final
 results or a decision to adopt either variant as default.
+
+Heuristic pilot completed at `873758d`, same run as above: 330/330 jobs and
+automatic analysis succeed, 5,813.27 seconds wall. Source/input/backend/package
+checks pass; no execution errors or numerical contradictions. Katz completes
+83/110, sum 84/110, AND/OR 84/110. All 82 common completed queries agree on fronts
+and representative costs. AND/OR adds two Elevators completions over Katz but
+loses the Zenotravel p8 B4 control (590.37 seconds incomplete vs 63.17/50.73 seconds
+complete for Katz/sum). All 330 stop checkpoints and 355 search policies replay.
+Memory limits: 26/25/23; cooperative limits: 1/1/3. Last-checkpoint counters from
+74 memory failures are not final search-work measurements. Peak child RSS
+5,952,664 KB. On the common 82 completed queries, total expansions are
+670,931/57,758/41,268 and search seconds excluding checkpoint work are
+937.48/157.08/158.90. Descriptive single-run totals, not repeated speedup evidence;
+AND/OR is slower than sum on 75/82 common queries despite some large wins.
+Normalized 25/50/100/200% levels have Katz coverage 25/23/16/13 of 26, with
+2/5/8/4 certified multi-point queries respectively. This supports the sweep's
+mix of high-coverage tight budgets and harder tradeoff levels; do not filter
+instances by winners or resource outcomes. Keep requested comparison artifacts
+and opt-in variants, no default change or optimization claim. Final report and
+limitations: `docs/studies/planner/osfond-heuristic-pilot.md`; validated exports:
+`outputs/osfond-heuristic-pilot/analysis/2026-12-06T17-45-40Z-48d11392/`.
+Documentation-only final reporting, no additional planner runs.
