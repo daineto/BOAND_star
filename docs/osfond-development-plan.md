@@ -81,3 +81,12 @@ The bounded AND/OR extension was subsequently explored and implemented at the
 user's explicit request. Its cutoff and separate best/worst backups have their
 own specification and validation; they are not the published Katz recurrence.
 No full campaign or performance claim follows from this integration.
+
+## Benchmark reconstruction pilot
+
+The original-task [reference stage](studies/planner/osfond-reference-pilot.md)
+is complete. Following review, the user authorized the Katz-style
+[construction calibration](studies/planner/osfond-construction-pilot.md), retaining
+the 28 fixed tasks, explicit normalization controls and a limited utility
+sensitivity subset. This exploratory stage precedes freezing the main paper
+comparison and does not change planner objectives or historical campaigns.

@@ -1,0 +1,78 @@
+{
+  "domain": "icylake",
+  "instance": "p16",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "upper-median",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 4,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 2,
+      "labels": [
+        "1/2"
+      ]
+    },
+    {
+      "budget": 4,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 6,
+      "labels": [
+        "3/2"
+      ]
+    },
+    {
+      "budget": 8,
+      "labels": [
+        "2"
+      ]
+    },
+    {
+      "budget": 12,
+      "labels": [
+        "3"
+      ]
+    },
+    {
+      "budget": 16,
+      "labels": [
+        "4"
+      ]
+    }
+  ],
+  "utilities": {
+    "(at tile_4_2)": 4,
+    "(at tile_1_5)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "icylake/p16",
+    "eligible_count": 30,
+    "sampled_count": 1,
+    "eligible_sha256": "f912b5fb423136c4f782a3d1a8a1e29791865e6ba274ff215cd4eba6c87c0307",
+    "selected_non_goal_facts": [
+      "(at tile_4_2)"
+    ],
+    "original_goal_literals": [
+      "(at tile_1_5)"
+    ]
+  },
+  "initial_utility": 4,
+  "maximum_utility": 14,
+  "identical_to_primary": false,
+  "original_domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+  "original_problem_sha256": "7e58e3098aa2569462f0b35b6728f25a99561f042e3b3ed7ffa3d6902b1dbde8",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+  "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/icylake/instances/p16-seed0.pddl",
+  "problem_sha256": "1852d1462c9864d98dd9692f82fe5395e977e74e91d492acf8bd68996311b885"
+}

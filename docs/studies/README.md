@@ -15,6 +15,7 @@ conclusions apply to the inputs and revisions each report records.
 | [OS/FOND heuristic integration](planner/osfond-heuristic-integration.md) | Opt-in production variants, separate MaxSum/MinSum suffix inputs, cache/deadline behavior and validation |
 | [OS/FOND repeated constrained baseline](planner/osfond-repeated-baseline.md) | Exact frontier enumeration by strict constrained scalar optimization, matched smoke and independent policy checks |
 | [OS/FOND reference-cost pilot](planner/osfond-reference-pilot.md) | Original-source selection, uniform all-outcome preparation and finite robust versus deterministic references |
+| [OS/FOND construction pilot](planner/osfond-construction-pilot.md) | Versioned Katz-style FOND construction, fixed budget calibration and limited utility sensitivity |
 
 ## Other ICAPS domains
 

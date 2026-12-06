@@ -1,0 +1,58 @@
+{
+  "domain": "elevators",
+  "instance": "p1",
+  "seed": 1,
+  "profile": "sensitivity",
+  "source_selection_role": "smallest",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 13,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 13,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 39,
+      "labels": [
+        "3"
+      ]
+    }
+  ],
+  "utilities": {
+    "(in e2 f3)": 2,
+    "(have c1)": 10,
+    "(have c2)": 10,
+    "(have c3)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 1,
+    "identity": "elevators/p1",
+    "eligible_count": 23,
+    "sampled_count": 1,
+    "eligible_sha256": "331071b5eef424cf7130e19e0172dde2eb01539843c8e149a362d845d779ca62",
+    "selected_non_goal_facts": [
+      "(in e2 f3)"
+    ],
+    "original_goal_literals": [
+      "(have c1)",
+      "(have c2)",
+      "(have c3)"
+    ]
+  },
+  "initial_utility": 0,
+  "maximum_utility": 32,
+  "identical_to_primary": false,
+  "original_domain_sha256": "4aa1b697eada90a26ba42f2348195c763234e72dc9c4145bd6442cf298cfb7ef",
+  "original_problem_sha256": "a38bc944669f07dad8f7e8a10325dcca44b44af76cc5c886dd36fadf8bb780b6",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+  "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p1-seed1.pddl",
+  "problem_sha256": "f3ab7e25971110079fe0a5fe743ae746d083b7400574b95318984b2b4167fb05"
+}

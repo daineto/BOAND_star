@@ -1,0 +1,80 @@
+{
+  "domain": "tireworld",
+  "instance": "p8",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "upper-median",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 2,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 1,
+      "labels": [
+        "1/2"
+      ]
+    },
+    {
+      "budget": 2,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 3,
+      "labels": [
+        "3/2"
+      ]
+    },
+    {
+      "budget": 4,
+      "labels": [
+        "2"
+      ]
+    },
+    {
+      "budget": 6,
+      "labels": [
+        "3"
+      ]
+    },
+    {
+      "budget": 8,
+      "labels": [
+        "4"
+      ]
+    }
+  ],
+  "utilities": {
+    "(spare-in n5)": 5,
+    "(vehicle-at n4)": 4,
+    "(vehicle-at n22)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "tireworld/p8",
+    "eligible_count": 48,
+    "sampled_count": 2,
+    "eligible_sha256": "92ed0533b777d24125acd7b6ec1d14a85e0105f2a8ccab7adafb76b906e1203b",
+    "selected_non_goal_facts": [
+      "(spare-in n5)",
+      "(vehicle-at n4)"
+    ],
+    "original_goal_literals": [
+      "(vehicle-at n22)"
+    ]
+  },
+  "initial_utility": 5,
+  "maximum_utility": 19,
+  "identical_to_primary": false,
+  "original_domain_sha256": "06132df7a7e79ce685a8c0f36c501fb92b6eab9ac8c8e4c2dade917cd0211ddf",
+  "original_problem_sha256": "d3c4f99a8f74210fc2818279b1209973e914b417b565e673e2bb3e3eab8a5a7e",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+  "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld/instances/p8-seed0.pddl",
+  "problem_sha256": "ecbfc0efa6391673e3cdd9d8ada3e826c83c81d55b5130e02cc9257b3adee522"
+}

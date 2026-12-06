@@ -1,0 +1,90 @@
+{
+  "domain": "first-responders",
+  "instance": "p6",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "upper-median",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 8,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 4,
+      "labels": [
+        "1/2"
+      ]
+    },
+    {
+      "budget": 8,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 12,
+      "labels": [
+        "3/2"
+      ]
+    },
+    {
+      "budget": 16,
+      "labels": [
+        "2"
+      ]
+    },
+    {
+      "budget": 24,
+      "labels": [
+        "3"
+      ]
+    },
+    {
+      "budget": 32,
+      "labels": [
+        "4"
+      ]
+    }
+  ],
+  "utilities": {
+    "(victim-status v4 dying)": 4,
+    "(nfire l1)": 10,
+    "(victim-status v1 healthy)": 10,
+    "(victim-status v2 healthy)": 10,
+    "(victim-status v3 healthy)": 10,
+    "(victim-status v4 healthy)": 10,
+    "(victim-status v5 healthy)": 10,
+    "(victim-status v6 healthy)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "first-responders/p6",
+    "eligible_count": 20,
+    "sampled_count": 1,
+    "eligible_sha256": "7cff0ad7823c642907164b1e1c0b3b1795352095c1c3ddc1bfdf948b0a6f6bbd",
+    "selected_non_goal_facts": [
+      "(victim-status v4 dying)"
+    ],
+    "original_goal_literals": [
+      "(nfire l1)",
+      "(victim-status v1 healthy)",
+      "(victim-status v2 healthy)",
+      "(victim-status v3 healthy)",
+      "(victim-status v4 healthy)",
+      "(victim-status v5 healthy)",
+      "(victim-status v6 healthy)"
+    ]
+  },
+  "initial_utility": 4,
+  "maximum_utility": 74,
+  "identical_to_primary": false,
+  "original_domain_sha256": "0a94a36626950e3cb182ec041ea95468484600c0e0bd7dbd555e4dff37d67a3a",
+  "original_problem_sha256": "71e411813c8938b7f74a40648723841d23a618e8822647c4fd691925262e605f",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/first-responders/domain-a110e446554ca47b.pddl",
+  "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/first-responders/instances/p6-seed0.pddl",
+  "problem_sha256": "c5e66ea05f85bbd1a6c719567ab6c9ca7bc9ce7e6051eeb94d3aa5f229990300"
+}

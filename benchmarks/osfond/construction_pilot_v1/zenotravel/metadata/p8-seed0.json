@@ -1,0 +1,108 @@
+{
+  "domain": "zenotravel",
+  "instance": "p8",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "upper-median",
+  "reference": {
+    "kind": "unresolved-control",
+    "cost": null,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 0,
+      "labels": [
+        "absolute:0"
+      ]
+    },
+    {
+      "budget": 1,
+      "labels": [
+        "absolute:1"
+      ]
+    },
+    {
+      "budget": 2,
+      "labels": [
+        "absolute:2"
+      ]
+    },
+    {
+      "budget": 4,
+      "labels": [
+        "absolute:4"
+      ]
+    },
+    {
+      "budget": 8,
+      "labels": [
+        "absolute:8"
+      ]
+    },
+    {
+      "budget": 16,
+      "labels": [
+        "absolute:16"
+      ]
+    }
+  ],
+  "utilities": {
+    "(at-aircraft a0 c1)": 2,
+    "(at-aircraft a1 c4)": 3,
+    "(at-person p1 c6)": 2,
+    "(at-person p4 c10)": 3,
+    "(at-person p4 c7)": 2,
+    "(debarking p1 a2)": 1,
+    "(flying a2 c2)": 1,
+    "(flying a2 c5)": 3,
+    "(flying a2 c6)": 3,
+    "(in p4 a1)": 4,
+    "(zooming a0 c11)": 1,
+    "(zooming a1 c10)": 4,
+    "(at-person p0 c3)": 10,
+    "(at-person p1 c4)": 10,
+    "(at-person p2 c4)": 10,
+    "(at-person p3 c9)": 10,
+    "(at-person p4 c4)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "zenotravel/p8",
+    "eligible_count": 253,
+    "sampled_count": 12,
+    "eligible_sha256": "354149d526de6caf4f9932f57aa5c0d60a2b9f7574e775bef54a6ba8d81d563c",
+    "selected_non_goal_facts": [
+      "(at-aircraft a0 c1)",
+      "(at-aircraft a1 c4)",
+      "(at-person p1 c6)",
+      "(at-person p4 c10)",
+      "(at-person p4 c7)",
+      "(debarking p1 a2)",
+      "(flying a2 c2)",
+      "(flying a2 c5)",
+      "(flying a2 c6)",
+      "(in p4 a1)",
+      "(zooming a0 c11)",
+      "(zooming a1 c10)"
+    ],
+    "original_goal_literals": [
+      "(at-person p0 c3)",
+      "(at-person p1 c4)",
+      "(at-person p2 c4)",
+      "(at-person p3 c9)",
+      "(at-person p4 c4)"
+    ]
+  },
+  "initial_utility": 2,
+  "maximum_utility": 79,
+  "identical_to_primary": false,
+  "original_domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+  "original_problem_sha256": "83d8e551d3b9fb8c16d2e51cb86325c47a5a5fe4c78bf3dd25d2c70b82fc3dfd",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/domain-598e4342741cf0c4.pddl",
+  "domain_sha256": "598e4342741cf0c4cac9601e29d5d355c905859e85b12394bc4540d3fbf230a5",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/instances/p8-seed0.pddl",
+  "problem_sha256": "c85b76d33e1eb5623f95772a1f03974d3cb4a94cad1573f8f7060c63d1081802"
+}

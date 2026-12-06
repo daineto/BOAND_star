@@ -1,0 +1,96 @@
+{
+  "domain": "chain-of-rooms",
+  "instance": "p1",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "smallest",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 18,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 9,
+      "labels": [
+        "1/2"
+      ]
+    },
+    {
+      "budget": 18,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 27,
+      "labels": [
+        "3/2"
+      ]
+    },
+    {
+      "budget": 36,
+      "labels": [
+        "2"
+      ]
+    },
+    {
+      "budget": 54,
+      "labels": [
+        "3"
+      ]
+    },
+    {
+      "budget": 72,
+      "labels": [
+        "4"
+      ]
+    }
+  ],
+  "utilities": {
+    "(agent_position r8)": 4,
+    "(visited r1)": 10,
+    "(visited r10)": 10,
+    "(visited r2)": 10,
+    "(visited r3)": 10,
+    "(visited r4)": 10,
+    "(visited r5)": 10,
+    "(visited r6)": 10,
+    "(visited r7)": 10,
+    "(visited r8)": 10,
+    "(visited r9)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "chain-of-rooms/p1",
+    "eligible_count": 37,
+    "sampled_count": 1,
+    "eligible_sha256": "d5259c8a976677bce654bd52a38388af3639830eb7549450528b823f7979e02c",
+    "selected_non_goal_facts": [
+      "(agent_position r8)"
+    ],
+    "original_goal_literals": [
+      "(visited r1)",
+      "(visited r10)",
+      "(visited r2)",
+      "(visited r3)",
+      "(visited r4)",
+      "(visited r5)",
+      "(visited r6)",
+      "(visited r7)",
+      "(visited r8)",
+      "(visited r9)"
+    ]
+  },
+  "initial_utility": 10,
+  "maximum_utility": 104,
+  "identical_to_primary": false,
+  "original_domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+  "original_problem_sha256": "813d9167574ca1458b7de8424907b203a4ac3b5eea79dd762de8c5d3fd7fd664",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+  "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/instances/p1-seed0.pddl",
+  "problem_sha256": "88437c917eb9e25d5c8bbb4919654b1a5a4ed3472d28ae6c64447160b3ad3daf"
+}

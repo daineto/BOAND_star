@@ -1,0 +1,56 @@
+{
+  "domain": "beam-walk",
+  "instance": "p4",
+  "seed": 1,
+  "profile": "sensitivity",
+  "source_selection_role": "upper-median",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 32,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 32,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 96,
+      "labels": [
+        "3"
+      ]
+    }
+  ],
+  "utilities": {
+    "(position p15)": 1,
+    "(position p31)": 10,
+    "(up)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 1,
+    "identity": "beam-walk/p4",
+    "eligible_count": 31,
+    "sampled_count": 1,
+    "eligible_sha256": "e7bf7c95dd53c220e42a2f6f4685612fcaefe15ce5bc7fbb6205399fbd0ccfac",
+    "selected_non_goal_facts": [
+      "(position p15)"
+    ],
+    "original_goal_literals": [
+      "(position p31)",
+      "(up)"
+    ]
+  },
+  "initial_utility": 0,
+  "maximum_utility": 21,
+  "identical_to_primary": false,
+  "original_domain_sha256": "7822d52ac32c969bbd1e280cfb7490a0e989e7eb0eed4e6532617b1ffef1710b",
+  "original_problem_sha256": "b4301cf48034a19297a52e9e607a21b6092c63aa6ecf699a4abab44729355a38",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+  "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/instances/p4-seed1.pddl",
+  "problem_sha256": "bd63b716ee675301e31b1b431a6b77d22df87b523cad59757375c4ff0ad30df3"
+}

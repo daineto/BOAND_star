@@ -1,5 +1,9 @@
 # OS/FOND benchmark preparation
 
+`construction_pilot_v1/` contains the next authorized stage: Katz-style utilities
+on the fixed 28 tasks, with budget calibration and a limited sensitivity subset.
+See `campaigns/osfond_construction_pilot/README.md` for its explicit adaptations.
+
 `reference_pilot_v1/` freezes the subsequently authorized original-task reference
 pilot: 28 selected tasks from 14 domains, with a source audit and uniform
 all-outcome preparation. See its README and `campaigns/osfond_reference_pilot/`.

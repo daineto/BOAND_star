@@ -1,0 +1,88 @@
+{
+  "domain": "elevators",
+  "instance": "p7",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "upper-median",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 22,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 11,
+      "labels": [
+        "1/2"
+      ]
+    },
+    {
+      "budget": 22,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 33,
+      "labels": [
+        "3/2"
+      ]
+    },
+    {
+      "budget": 44,
+      "labels": [
+        "2"
+      ]
+    },
+    {
+      "budget": 66,
+      "labels": [
+        "3"
+      ]
+    },
+    {
+      "budget": 88,
+      "labels": [
+        "4"
+      ]
+    }
+  ],
+  "utilities": {
+    "(at f3 p3)": 3,
+    "(have c1)": 10,
+    "(have c2)": 10,
+    "(have c3)": 10,
+    "(have c4)": 10,
+    "(have c5)": 10,
+    "(have c6)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "elevators/p7",
+    "eligible_count": 38,
+    "sampled_count": 1,
+    "eligible_sha256": "b34c623994d9d01f873d143a02894fd1448fdaea1366dc34299f360021bc3af8",
+    "selected_non_goal_facts": [
+      "(at f3 p3)"
+    ],
+    "original_goal_literals": [
+      "(have c1)",
+      "(have c2)",
+      "(have c3)",
+      "(have c4)",
+      "(have c5)",
+      "(have c6)"
+    ]
+  },
+  "initial_utility": 0,
+  "maximum_utility": 63,
+  "identical_to_primary": false,
+  "original_domain_sha256": "4aa1b697eada90a26ba42f2348195c763234e72dc9c4145bd6442cf298cfb7ef",
+  "original_problem_sha256": "17f1d56fe9c59945c96241db149a7addaeab2ee83627bffabb4008690345ecc8",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+  "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p7-seed0.pddl",
+  "problem_sha256": "14a1a964b0b2a9dcb7a6a5a3ca57d62b4d2efbef60432d5d0e33cac9bb194a06"
+}

@@ -1,0 +1,3607 @@
+{
+  "schema_version": 1,
+  "campaign": "osfond_construction_pilot",
+  "version": "1",
+  "generation_python": "3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0]",
+  "generation_packages": {
+    "pddl": "0.4.0",
+    "pyperplan": "2.1",
+    "networkx": "3.4.2"
+  },
+  "supplemental_reference_attempt": {
+    "path": "outputs/osfond-construction-pilot/zenotravel-p8-reference",
+    "execution_sha256": "3e8ec6ce66520c2c885d149a1ef96d22cb84a868768374a2538f8013ceaedcbd",
+    "request_sha256": "2a21d1ac43e12f6fd0511a4429c62e972bd15d13041c4c9b2ea1ffc626d93f3a",
+    "worker_sha256": "993079cc59ec52a2790b0bf2fdb13be6d781f3c6b0f36c6edee0474deed5d6e1",
+    "outcome": "timeout-without-reference",
+    "timeout_seconds": 60,
+    "memory_kb": 6000000
+  },
+  "selection_sha256": "059a856e05c472656a2488ef5de2f3bb9a5a9a7ae6d253163e921fa6da5b7b29",
+  "reference_report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297",
+  "source_reference_run": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885",
+  "translator": {
+    "revision": "7ea2755269ff9398279b30f5c848e32ba6047c9c",
+    "files": {
+      "fast_downward/translate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fast_downward/translate/__main__.py": "13a736b8a7acfe9b3375a105eaac50f2c65c4534d5b105df0a36d85df34852e9",
+      "fast_downward/translate/axiom_rules.py": "936207bfbd21672d1b5fa897e8924095c029a871c453b3fdc5c3ae8cdaa16a8b",
+      "fast_downward/translate/build_model.py": "ba775d7e798a2d9fed4678bbd08462dc14b67caf150db1addfa99ffde6182ef5",
+      "fast_downward/translate/constraints.py": "e8c2bc25c354d93812d5e589eb6d576e3060ab8c308c96e116deb495ecec94b4",
+      "fast_downward/translate/fact_groups.py": "1148c227d44f5327dcf0d7156ab3c941f315b28f625f2d2e6f1d38cd93f120c7",
+      "fast_downward/translate/graph.py": "bad344fee7fa4f43dda086d74b41d7962ba13ea1c498a1b837de0f289ff5b936",
+      "fast_downward/translate/greedy_join.py": "c9801d46194f6081042c33c868cbd7c46bc10a1c8f7b16b6dc293d9f1a2f8cee",
+      "fast_downward/translate/instantiate.py": "86d805e067cb36c0000166f28e1ce16cd00ec6013abe6588cd76c18419a8fa91",
+      "fast_downward/translate/invariant_finder.py": "a91ca832800d41fd7381cd96b99c21ee2d3e48a6d277c3481e8cfc2db7818307",
+      "fast_downward/translate/invariants.py": "88b2b662223e619806dcb0629cf902a82582f6f585271be7ae84bad6caa79cad",
+      "fast_downward/translate/main.py": "817cb0f5d65ac123483be37956dcfc2c6ff5e328d9054597724a89f5b24043ac",
+      "fast_downward/translate/normalize.py": "818efcc1d4d3103cf200bee2deb854b2d2287ad88dd33c863ad44cbc951c3e08",
+      "fast_downward/translate/options.py": "dc9ab014a2e3307a8afecbc57908c99af50c4d17c8177d7f69714934a91608b2",
+      "fast_downward/translate/pddl/__init__.py": "facda6a0d97c1dd1494e4efc11d3044d8b7473fcd5e84ca70d824bd87cd63fae",
+      "fast_downward/translate/pddl/actions.py": "810b1c467e871426f4b8783d48acc09cfc0d5212dc53f3dffbe40269e45e4ea7",
+      "fast_downward/translate/pddl/axioms.py": "dd486da036927e006f53e3297467f2356e7088d6452fa89f95179a46e17d9a0c",
+      "fast_downward/translate/pddl/conditions.py": "0cca2070ab8885723a2ff5b272d0e3cb3532bed71f3940421679b0fd859a7342",
+      "fast_downward/translate/pddl/effects.py": "66f7b83953903200e07d4fb44e97123d87a9fdeb20f64458f93b6933e171c50d",
+      "fast_downward/translate/pddl/f_expression.py": "6e9c8f2a80a2c27b350037ffa26ad7de81433bbcf1dcce0fb82d94049d0ed9ca",
+      "fast_downward/translate/pddl/functions.py": "9eddda855ce805fa2f584f26af622147137041f589882a8e6962ae3543f81075",
+      "fast_downward/translate/pddl/pddl_types.py": "2bbff424d9568e7d7507c3bf4eb686f7ff9a7e9c3fda3bac8ab893c9ce7fec6a",
+      "fast_downward/translate/pddl/predicates.py": "41a01f7f11490e3ff86d7f3378252cd93b4c6bdaf69a80ed8655f85ef5c43536",
+      "fast_downward/translate/pddl/tasks.py": "634861acf0e30c00e947cc9b2cdf9c3a38973d27b224888b6fd4f61f086bc641",
+      "fast_downward/translate/pddl_parser/__init__.py": "c95f5e054d8235d930e7170761e17c86fb55dc1777cf8cc0bdc56e89a62fef16",
+      "fast_downward/translate/pddl_parser/lisp_parser.py": "c48c1d530ab927242279ef4f30588515d2206e64061747fde94845af3eb9300a",
+      "fast_downward/translate/pddl_parser/parse_error.py": "f761398b67ebbf9863f70c4e6c966c66a8f94fa6e096f3f3bddbdca3fbd6d599",
+      "fast_downward/translate/pddl_parser/parsing_functions.py": "a3c5fddd8aad15da837a042c1ae9ed6f964d511962f5c9675a635a5779b5bd97",
+      "fast_downward/translate/pddl_parser/pddl_file.py": "261a1f60524e11561af234aaa6956228cf4f3b1d31cc575b61a5573adc00b9df",
+      "fast_downward/translate/pddl_parser/warning.py": "5c676375e77a6d10aa0273e0733f1ea8a8d7ac626b928c99e1d3a951f9f28546",
+      "fast_downward/translate/pddl_to_prolog.py": "923d79a43b998d198fcdcae27bebcc0e7e6f497de1433daaffeeb7eb32f46ad2",
+      "fast_downward/translate/sas_tasks.py": "b773d22cbe66295e044727918c6fc7a24b60a4a2d7dbfd42adc24f7555dcb7b0",
+      "fast_downward/translate/sccs.py": "a8b52e176e0e848691e3beeb6e07b8fe84ee49e5e039071a79a46ad184156964",
+      "fast_downward/translate/simplify.py": "6ed181de48cc37b0a205d235a988c339d2d1bd3116d0b103c344b08c1a28c658",
+      "fast_downward/translate/split_rules.py": "f6ee13777a1e27387df69c0789aff178ae7a8bb73c74c0a741492c12f8be97f0",
+      "fast_downward/translate/timers.py": "54a73e19b79b56fa44aa67c9a80aaf4b5472ad597ef39831480e578f3570faad",
+      "fast_downward/translate/tools.py": "99835d34ab2fb2b79f7e0090143ffd57ce73740b4e48f262725dc04ccc5f537a",
+      "fast_downward/translate/variable_order.py": "003ff6b7d421d4a68884a850e71a06fcd21c9c855b19b3fc95a1e3a895b2ee62"
+    },
+    "keep_no_ops": true,
+    "encoding": "boand-boolean",
+    "classical_sas_simplification": false,
+    "negative_conditions": "unified-planning"
+  },
+  "utility_seed_primary": 0,
+  "utility_seed_sensitivity": 1,
+  "multipliers": [
+    "1/2",
+    "1",
+    "3/2",
+    "2",
+    "3",
+    "4"
+  ],
+  "budget_rounding": "floor-and-deduplicate",
+  "workers": 4,
+  "memory_kb": 6000000,
+  "timeout_seconds": 30,
+  "search_seconds": 25,
+  "algorithm": "joint",
+  "heuristic": "hmax",
+  "utilities": "both",
+  "grounder": "downward-direct",
+  "instances": [
+    {
+      "domain": "acrobatics",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(position p1)": 10,
+        "(up)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "acrobatics/p1",
+        "eligible_count": 1,
+        "sampled_count": 0,
+        "eligible_sha256": "47f1bf82a8c389183d30a217170ddc3350b5986519e6331d9f18639cfc12dad5",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(position p1)",
+          "(up)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "identical_to_primary": false,
+      "original_domain_sha256": "c0fa63e1db7f454a2c867235487349cddb968775bc8dcdd38d39c234bd2fe1d9",
+      "original_problem_sha256": "8de42d3cbf36aab41c4ad60ed6fced9d0b023cc28cf9c85bb79d66e5af2823e4",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/instances/p1-seed0.pddl",
+      "problem_sha256": "8f84fd91d701ad0e3815f307175d795b9481211c332f3cdaaf81a46faed4c75c"
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p1",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(position p1)": 10,
+        "(up)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "acrobatics/p1",
+        "eligible_count": 1,
+        "sampled_count": 0,
+        "eligible_sha256": "47f1bf82a8c389183d30a217170ddc3350b5986519e6331d9f18639cfc12dad5",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(position p1)",
+          "(up)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "identical_to_primary": true,
+      "original_domain_sha256": "c0fa63e1db7f454a2c867235487349cddb968775bc8dcdd38d39c234bd2fe1d9",
+      "original_problem_sha256": "8de42d3cbf36aab41c4ad60ed6fced9d0b023cc28cf9c85bb79d66e5af2823e4",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/instances/p1-seed1.pddl",
+      "problem_sha256": "6954087888523a92d780dc5323803b2e1585ee16117c79195203fc50e8a7511d"
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p5",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 17,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 8,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 17,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 25,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 34,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 51,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 68,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(position p7)": 4,
+        "(position p31)": 10,
+        "(up)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "acrobatics/p5",
+        "eligible_count": 32,
+        "sampled_count": 1,
+        "eligible_sha256": "efb0f43fd7f092178ed2d4195e944f4cdf5e4955184dc7ddb5dac82d72218405",
+        "selected_non_goal_facts": [
+          "(position p7)"
+        ],
+        "original_goal_literals": [
+          "(position p31)",
+          "(up)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 24,
+      "identical_to_primary": false,
+      "original_domain_sha256": "c0fa63e1db7f454a2c867235487349cddb968775bc8dcdd38d39c234bd2fe1d9",
+      "original_problem_sha256": "c233cfbe4719a204def9f63bdf82a693a76a7297283a12c44fbf7ce6ee0d35d8",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/instances/p5-seed0.pddl",
+      "problem_sha256": "4f0c513343cf2689169f0ff4d191a2f83981197fa30a2bc6da6cc55a6d42e5d8"
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(position p3)": 10,
+        "(up)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "beam-walk/p1",
+        "eligible_count": 3,
+        "sampled_count": 0,
+        "eligible_sha256": "c8e7a3c1dcb5261a4ea3aedbf6658aaf8c9c4a28cca0456f72a90b5f751591c2",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(position p3)",
+          "(up)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "identical_to_primary": false,
+      "original_domain_sha256": "7822d52ac32c969bbd1e280cfb7490a0e989e7eb0eed4e6532617b1ffef1710b",
+      "original_problem_sha256": "71eb7c43cfa100a4ff19aa30ce5eb053d3e737ebb858b1e8a78ee231bf0e365a",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/instances/p1-seed0.pddl",
+      "problem_sha256": "385ac7695717611e2936758f05376f7e8d32482e8f5c3defb3583593a974ba7e"
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p4",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 32,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 16,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 32,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 48,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 64,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 96,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 128,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(position p7)": 2,
+        "(position p31)": 10,
+        "(up)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "beam-walk/p4",
+        "eligible_count": 31,
+        "sampled_count": 1,
+        "eligible_sha256": "e7bf7c95dd53c220e42a2f6f4685612fcaefe15ce5bc7fbb6205399fbd0ccfac",
+        "selected_non_goal_facts": [
+          "(position p7)"
+        ],
+        "original_goal_literals": [
+          "(position p31)",
+          "(up)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 22,
+      "identical_to_primary": false,
+      "original_domain_sha256": "7822d52ac32c969bbd1e280cfb7490a0e989e7eb0eed4e6532617b1ffef1710b",
+      "original_problem_sha256": "b4301cf48034a19297a52e9e607a21b6092c63aa6ecf699a4abab44729355a38",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/instances/p4-seed0.pddl",
+      "problem_sha256": "19491d8da5ae1b58560a8c642b2a651a2114ea31dc1e6c3dffe9aaec04b53787"
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p4",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 32,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 32,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 96,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(position p15)": 1,
+        "(position p31)": 10,
+        "(up)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "beam-walk/p4",
+        "eligible_count": 31,
+        "sampled_count": 1,
+        "eligible_sha256": "e7bf7c95dd53c220e42a2f6f4685612fcaefe15ce5bc7fbb6205399fbd0ccfac",
+        "selected_non_goal_facts": [
+          "(position p15)"
+        ],
+        "original_goal_literals": [
+          "(position p31)",
+          "(up)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 21,
+      "identical_to_primary": false,
+      "original_domain_sha256": "7822d52ac32c969bbd1e280cfb7490a0e989e7eb0eed4e6532617b1ffef1710b",
+      "original_problem_sha256": "b4301cf48034a19297a52e9e607a21b6092c63aa6ecf699a4abab44729355a38",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/instances/p4-seed1.pddl",
+      "problem_sha256": "bd63b716ee675301e31b1b431a6b77d22df87b523cad59757375c4ff0ad30df3"
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 5,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 7,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 10,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 15,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 20,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(on b5 b1)": 1,
+        "(clear b1)": 10,
+        "(clear b3)": 10,
+        "(clear b4)": 10,
+        "(emptyhand)": 10,
+        "(on b1 b2)": 10,
+        "(on b2 b5)": 10,
+        "(on-table b3)": 10,
+        "(on-table b4)": 10,
+        "(on-table b5)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "blocksworld/p1",
+        "eligible_count": 32,
+        "sampled_count": 1,
+        "eligible_sha256": "d4b6848dd0543b474aa40288fe60b24c19a1ef138f1d95943e0f3ab4a9f887bf",
+        "selected_non_goal_facts": [
+          "(on b5 b1)"
+        ],
+        "original_goal_literals": [
+          "(clear b1)",
+          "(clear b3)",
+          "(clear b4)",
+          "(emptyhand)",
+          "(on b1 b2)",
+          "(on b2 b5)",
+          "(on-table b3)",
+          "(on-table b4)",
+          "(on-table b5)"
+        ]
+      },
+      "initial_utility": 30,
+      "maximum_utility": 91,
+      "identical_to_primary": false,
+      "original_domain_sha256": "7e449016387b4f1ffbc93673f0f834c0282927ad39d5120d4843d060bf281a39",
+      "original_problem_sha256": "0ec707461b339bcba6855ccf5a766d55cb71aff5a03fab3b96c6268847908658",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/instances/p1-seed0.pddl",
+      "problem_sha256": "1de1466433d5d6bee8e979034bb390ede91a01be9afc7f134112815d2f569d98"
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p1",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 5,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 15,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(on b1 b4)": 4,
+        "(clear b1)": 10,
+        "(clear b3)": 10,
+        "(clear b4)": 10,
+        "(emptyhand)": 10,
+        "(on b1 b2)": 10,
+        "(on b2 b5)": 10,
+        "(on-table b3)": 10,
+        "(on-table b4)": 10,
+        "(on-table b5)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "blocksworld/p1",
+        "eligible_count": 32,
+        "sampled_count": 1,
+        "eligible_sha256": "d4b6848dd0543b474aa40288fe60b24c19a1ef138f1d95943e0f3ab4a9f887bf",
+        "selected_non_goal_facts": [
+          "(on b1 b4)"
+        ],
+        "original_goal_literals": [
+          "(clear b1)",
+          "(clear b3)",
+          "(clear b4)",
+          "(emptyhand)",
+          "(on b1 b2)",
+          "(on b2 b5)",
+          "(on-table b3)",
+          "(on-table b4)",
+          "(on-table b5)"
+        ]
+      },
+      "initial_utility": 30,
+      "maximum_utility": 94,
+      "identical_to_primary": false,
+      "original_domain_sha256": "7e449016387b4f1ffbc93673f0f834c0282927ad39d5120d4843d060bf281a39",
+      "original_problem_sha256": "0ec707461b339bcba6855ccf5a766d55cb71aff5a03fab3b96c6268847908658",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/instances/p1-seed1.pddl",
+      "problem_sha256": "e6d88f2cfe8b4d9b28b5ae8f367f21d0e9791519e06f278ddc170cfcb29e6c9b"
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p7",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 4,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 24,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 32,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(on b1 b5)": 4,
+        "(clear b1)": 10,
+        "(clear b2)": 10,
+        "(emptyhand)": 10,
+        "(on b2 b5)": 10,
+        "(on b3 b4)": 10,
+        "(on b5 b3)": 10,
+        "(on-table b1)": 10,
+        "(on-table b4)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "blocksworld/p7",
+        "eligible_count": 33,
+        "sampled_count": 1,
+        "eligible_sha256": "3342b513303f9604a6a5ee89c11a9f65b5976a98201f8d1c7b88f960d92fcf18",
+        "selected_non_goal_facts": [
+          "(on b1 b5)"
+        ],
+        "original_goal_literals": [
+          "(clear b1)",
+          "(clear b2)",
+          "(emptyhand)",
+          "(on b2 b5)",
+          "(on b3 b4)",
+          "(on b5 b3)",
+          "(on-table b1)",
+          "(on-table b4)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 84,
+      "identical_to_primary": false,
+      "original_domain_sha256": "7e449016387b4f1ffbc93673f0f834c0282927ad39d5120d4843d060bf281a39",
+      "original_problem_sha256": "52e6e6ae85829f02088d7c57fd3af1706a1d94ff0a900d21c2cda00a4888e6bf",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/instances/p7-seed0.pddl",
+      "problem_sha256": "7c5d3699a944596be3c628c1e5403fd0f244c4b7886f1567d10e827ad386b6e2"
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 9,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 18,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 27,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 36,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 54,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 72,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(agent_position r8)": 4,
+        "(visited r1)": 10,
+        "(visited r10)": 10,
+        "(visited r2)": 10,
+        "(visited r3)": 10,
+        "(visited r4)": 10,
+        "(visited r5)": 10,
+        "(visited r6)": 10,
+        "(visited r7)": 10,
+        "(visited r8)": 10,
+        "(visited r9)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "chain-of-rooms/p1",
+        "eligible_count": 37,
+        "sampled_count": 1,
+        "eligible_sha256": "d5259c8a976677bce654bd52a38388af3639830eb7549450528b823f7979e02c",
+        "selected_non_goal_facts": [
+          "(agent_position r8)"
+        ],
+        "original_goal_literals": [
+          "(visited r1)",
+          "(visited r10)",
+          "(visited r2)",
+          "(visited r3)",
+          "(visited r4)",
+          "(visited r5)",
+          "(visited r6)",
+          "(visited r7)",
+          "(visited r8)",
+          "(visited r9)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 104,
+      "identical_to_primary": false,
+      "original_domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+      "original_problem_sha256": "813d9167574ca1458b7de8424907b203a4ac3b5eea79dd762de8c5d3fd7fd664",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/instances/p1-seed0.pddl",
+      "problem_sha256": "88437c917eb9e25d5c8bbb4919654b1a5a4ed3472d28ae6c64447160b3ad3daf"
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p6",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 118,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 59,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 118,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 177,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 236,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 354,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 472,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(agent_position r47)": 5,
+        "(door_unlocked r18)": 5,
+        "(door_unlocked r35)": 3,
+        "(door_unlocked r5)": 3,
+        "(door_unlocked r8)": 1,
+        "(light_off r39)": 2,
+        "(light_off r41)": 2,
+        "(light_on r16)": 5,
+        "(light_on r31)": 1,
+        "(light_on r34)": 1,
+        "(light_on r8)": 2,
+        "(visited r1)": 10,
+        "(visited r10)": 10,
+        "(visited r11)": 10,
+        "(visited r12)": 10,
+        "(visited r13)": 10,
+        "(visited r14)": 10,
+        "(visited r15)": 10,
+        "(visited r16)": 10,
+        "(visited r17)": 10,
+        "(visited r18)": 10,
+        "(visited r19)": 10,
+        "(visited r2)": 10,
+        "(visited r20)": 10,
+        "(visited r21)": 10,
+        "(visited r22)": 10,
+        "(visited r23)": 10,
+        "(visited r24)": 10,
+        "(visited r25)": 10,
+        "(visited r26)": 10,
+        "(visited r27)": 10,
+        "(visited r28)": 10,
+        "(visited r29)": 10,
+        "(visited r3)": 10,
+        "(visited r30)": 10,
+        "(visited r31)": 10,
+        "(visited r32)": 10,
+        "(visited r33)": 10,
+        "(visited r34)": 10,
+        "(visited r35)": 10,
+        "(visited r36)": 10,
+        "(visited r37)": 10,
+        "(visited r38)": 10,
+        "(visited r39)": 10,
+        "(visited r4)": 10,
+        "(visited r40)": 10,
+        "(visited r41)": 10,
+        "(visited r42)": 10,
+        "(visited r43)": 10,
+        "(visited r44)": 10,
+        "(visited r45)": 10,
+        "(visited r46)": 10,
+        "(visited r47)": 10,
+        "(visited r48)": 10,
+        "(visited r49)": 10,
+        "(visited r5)": 10,
+        "(visited r50)": 10,
+        "(visited r51)": 10,
+        "(visited r52)": 10,
+        "(visited r53)": 10,
+        "(visited r54)": 10,
+        "(visited r55)": 10,
+        "(visited r56)": 10,
+        "(visited r57)": 10,
+        "(visited r58)": 10,
+        "(visited r59)": 10,
+        "(visited r6)": 10,
+        "(visited r60)": 10,
+        "(visited r7)": 10,
+        "(visited r8)": 10,
+        "(visited r9)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "chain-of-rooms/p6",
+        "eligible_count": 237,
+        "sampled_count": 11,
+        "eligible_sha256": "e5911298b1823507df2279582dd4eccc3015bfb5b2a1c4dc36c4308f14d5a72a",
+        "selected_non_goal_facts": [
+          "(agent_position r47)",
+          "(door_unlocked r18)",
+          "(door_unlocked r35)",
+          "(door_unlocked r5)",
+          "(door_unlocked r8)",
+          "(light_off r39)",
+          "(light_off r41)",
+          "(light_on r16)",
+          "(light_on r31)",
+          "(light_on r34)",
+          "(light_on r8)"
+        ],
+        "original_goal_literals": [
+          "(visited r1)",
+          "(visited r10)",
+          "(visited r11)",
+          "(visited r12)",
+          "(visited r13)",
+          "(visited r14)",
+          "(visited r15)",
+          "(visited r16)",
+          "(visited r17)",
+          "(visited r18)",
+          "(visited r19)",
+          "(visited r2)",
+          "(visited r20)",
+          "(visited r21)",
+          "(visited r22)",
+          "(visited r23)",
+          "(visited r24)",
+          "(visited r25)",
+          "(visited r26)",
+          "(visited r27)",
+          "(visited r28)",
+          "(visited r29)",
+          "(visited r3)",
+          "(visited r30)",
+          "(visited r31)",
+          "(visited r32)",
+          "(visited r33)",
+          "(visited r34)",
+          "(visited r35)",
+          "(visited r36)",
+          "(visited r37)",
+          "(visited r38)",
+          "(visited r39)",
+          "(visited r4)",
+          "(visited r40)",
+          "(visited r41)",
+          "(visited r42)",
+          "(visited r43)",
+          "(visited r44)",
+          "(visited r45)",
+          "(visited r46)",
+          "(visited r47)",
+          "(visited r48)",
+          "(visited r49)",
+          "(visited r5)",
+          "(visited r50)",
+          "(visited r51)",
+          "(visited r52)",
+          "(visited r53)",
+          "(visited r54)",
+          "(visited r55)",
+          "(visited r56)",
+          "(visited r57)",
+          "(visited r58)",
+          "(visited r59)",
+          "(visited r6)",
+          "(visited r60)",
+          "(visited r7)",
+          "(visited r8)",
+          "(visited r9)"
+        ]
+      },
+      "initial_utility": 14,
+      "maximum_utility": 630,
+      "identical_to_primary": false,
+      "original_domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+      "original_problem_sha256": "31741a4f031d58c2516ed2f97d9d3d43f6eb30e303c71ebcc4034e244ea1c12d",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/instances/p6-seed0.pddl",
+      "problem_sha256": "8ea1fa69ab5993cdcc2bea35e90713f82d5b9396bd6c191e27bd34a4341099f6"
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p6",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 118,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 118,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 354,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(agent_position r35)": 1,
+        "(agent_position r5)": 5,
+        "(door_unlocked r2)": 4,
+        "(door_unlocked r45)": 5,
+        "(light_off r14)": 5,
+        "(light_off r2)": 2,
+        "(light_off r3)": 3,
+        "(light_off r42)": 3,
+        "(light_off r50)": 2,
+        "(light_off r7)": 5,
+        "(light_on r44)": 3,
+        "(visited r1)": 10,
+        "(visited r10)": 10,
+        "(visited r11)": 10,
+        "(visited r12)": 10,
+        "(visited r13)": 10,
+        "(visited r14)": 10,
+        "(visited r15)": 10,
+        "(visited r16)": 10,
+        "(visited r17)": 10,
+        "(visited r18)": 10,
+        "(visited r19)": 10,
+        "(visited r2)": 10,
+        "(visited r20)": 10,
+        "(visited r21)": 10,
+        "(visited r22)": 10,
+        "(visited r23)": 10,
+        "(visited r24)": 10,
+        "(visited r25)": 10,
+        "(visited r26)": 10,
+        "(visited r27)": 10,
+        "(visited r28)": 10,
+        "(visited r29)": 10,
+        "(visited r3)": 10,
+        "(visited r30)": 10,
+        "(visited r31)": 10,
+        "(visited r32)": 10,
+        "(visited r33)": 10,
+        "(visited r34)": 10,
+        "(visited r35)": 10,
+        "(visited r36)": 10,
+        "(visited r37)": 10,
+        "(visited r38)": 10,
+        "(visited r39)": 10,
+        "(visited r4)": 10,
+        "(visited r40)": 10,
+        "(visited r41)": 10,
+        "(visited r42)": 10,
+        "(visited r43)": 10,
+        "(visited r44)": 10,
+        "(visited r45)": 10,
+        "(visited r46)": 10,
+        "(visited r47)": 10,
+        "(visited r48)": 10,
+        "(visited r49)": 10,
+        "(visited r5)": 10,
+        "(visited r50)": 10,
+        "(visited r51)": 10,
+        "(visited r52)": 10,
+        "(visited r53)": 10,
+        "(visited r54)": 10,
+        "(visited r55)": 10,
+        "(visited r56)": 10,
+        "(visited r57)": 10,
+        "(visited r58)": 10,
+        "(visited r59)": 10,
+        "(visited r6)": 10,
+        "(visited r60)": 10,
+        "(visited r7)": 10,
+        "(visited r8)": 10,
+        "(visited r9)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "chain-of-rooms/p6",
+        "eligible_count": 237,
+        "sampled_count": 11,
+        "eligible_sha256": "e5911298b1823507df2279582dd4eccc3015bfb5b2a1c4dc36c4308f14d5a72a",
+        "selected_non_goal_facts": [
+          "(agent_position r35)",
+          "(agent_position r5)",
+          "(door_unlocked r2)",
+          "(door_unlocked r45)",
+          "(light_off r14)",
+          "(light_off r2)",
+          "(light_off r3)",
+          "(light_off r42)",
+          "(light_off r50)",
+          "(light_off r7)",
+          "(light_on r44)"
+        ],
+        "original_goal_literals": [
+          "(visited r1)",
+          "(visited r10)",
+          "(visited r11)",
+          "(visited r12)",
+          "(visited r13)",
+          "(visited r14)",
+          "(visited r15)",
+          "(visited r16)",
+          "(visited r17)",
+          "(visited r18)",
+          "(visited r19)",
+          "(visited r2)",
+          "(visited r20)",
+          "(visited r21)",
+          "(visited r22)",
+          "(visited r23)",
+          "(visited r24)",
+          "(visited r25)",
+          "(visited r26)",
+          "(visited r27)",
+          "(visited r28)",
+          "(visited r29)",
+          "(visited r3)",
+          "(visited r30)",
+          "(visited r31)",
+          "(visited r32)",
+          "(visited r33)",
+          "(visited r34)",
+          "(visited r35)",
+          "(visited r36)",
+          "(visited r37)",
+          "(visited r38)",
+          "(visited r39)",
+          "(visited r4)",
+          "(visited r40)",
+          "(visited r41)",
+          "(visited r42)",
+          "(visited r43)",
+          "(visited r44)",
+          "(visited r45)",
+          "(visited r46)",
+          "(visited r47)",
+          "(visited r48)",
+          "(visited r49)",
+          "(visited r5)",
+          "(visited r50)",
+          "(visited r51)",
+          "(visited r52)",
+          "(visited r53)",
+          "(visited r54)",
+          "(visited r55)",
+          "(visited r56)",
+          "(visited r57)",
+          "(visited r58)",
+          "(visited r59)",
+          "(visited r6)",
+          "(visited r60)",
+          "(visited r7)",
+          "(visited r8)",
+          "(visited r9)"
+        ]
+      },
+      "initial_utility": 30,
+      "maximum_utility": 638,
+      "identical_to_primary": false,
+      "original_domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+      "original_problem_sha256": "31741a4f031d58c2516ed2f97d9d3d43f6eb30e303c71ebcc4034e244ea1c12d",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/instances/p6-seed1.pddl",
+      "problem_sha256": "c46d1119350bd4d8bf13fc17745d18d33f7671ed186ec7e4f99217774d0fec30"
+    },
+    {
+      "domain": "doors",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(player-at l3)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "doors/p1",
+        "eligible_count": 7,
+        "sampled_count": 0,
+        "eligible_sha256": "c6b7324bf7ecb05773c109a7548baba7e492aa4167f5c8e95aebbc8a60f6a35a",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(player-at l3)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 10,
+      "identical_to_primary": false,
+      "original_domain_sha256": "c9e29bcf2ba18155973aac415df6d00c4d911b0ddbb053465f9743270f8281e3",
+      "original_problem_sha256": "8da6fe7a0da13d9821f0325ed53148fa45f91080c3565d97548115225a9dfb82",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/doors/instances/p1-seed0.pddl",
+      "problem_sha256": "9805f6fc97e9c1f7f6fdcb3a1682d6d23c6c232fa700cb612487f44a375b18f6"
+    },
+    {
+      "domain": "doors",
+      "instance": "p1",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(player-at l3)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "doors/p1",
+        "eligible_count": 7,
+        "sampled_count": 0,
+        "eligible_sha256": "c6b7324bf7ecb05773c109a7548baba7e492aa4167f5c8e95aebbc8a60f6a35a",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(player-at l3)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 10,
+      "identical_to_primary": true,
+      "original_domain_sha256": "c9e29bcf2ba18155973aac415df6d00c4d911b0ddbb053465f9743270f8281e3",
+      "original_problem_sha256": "8da6fe7a0da13d9821f0325ed53148fa45f91080c3565d97548115225a9dfb82",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/doors/instances/p1-seed1.pddl",
+      "problem_sha256": "ee65711b04c27615a5164a317efa6f1d837fdb22270201f5d0cd675a6361f622"
+    },
+    {
+      "domain": "doors",
+      "instance": "p8",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 4,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 9,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 13,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 18,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 27,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 36,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(open d5)": 2,
+        "(player-at l10)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "doors/p8",
+        "eligible_count": 28,
+        "sampled_count": 1,
+        "eligible_sha256": "24ba7ef444d1917bb591f8407ca43bf05e0b03db37d14063de25c7926fbc0adb",
+        "selected_non_goal_facts": [
+          "(open d5)"
+        ],
+        "original_goal_literals": [
+          "(player-at l10)"
+        ]
+      },
+      "initial_utility": 2,
+      "maximum_utility": 12,
+      "identical_to_primary": false,
+      "original_domain_sha256": "c9e29bcf2ba18155973aac415df6d00c4d911b0ddbb053465f9743270f8281e3",
+      "original_problem_sha256": "21999bc2b8a21b195c1b49348fa67488712039dbc601df3bcc04874baa218408",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/doors/instances/p8-seed0.pddl",
+      "problem_sha256": "18ead428fcff7569f3509f04d5c0d13c6f8a84e816d6359acc2d81c3e49a4f6e"
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 4,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 9,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 13,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 18,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 27,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 36,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(not (is-target p11))": 10,
+        "(not (is-target p13))": 10,
+        "(not (is-target p21))": 10,
+        "(not (is-target p23))": 10,
+        "(not (is-target p31))": 10,
+        "(not (is-target p33))": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "earth-observation/p1",
+        "eligible_count": 9,
+        "sampled_count": 0,
+        "eligible_sha256": "313f9d66a58510eb86259f5a032ee6042579433b183d1037665110a20b960e79",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(not (is-target p11))",
+          "(not (is-target p13))",
+          "(not (is-target p21))",
+          "(not (is-target p23))",
+          "(not (is-target p31))",
+          "(not (is-target p33))"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 60,
+      "identical_to_primary": false,
+      "original_domain_sha256": "aa54f33233637111bcf74ed86ba1caf1faec8a5f0b1b0abc01db9a7a40719dc4",
+      "original_problem_sha256": "f377974f8948b014e54e1c234d7e8f57c9816fd635321ca45514f2cbac8df67b",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/instances/p1-seed0.pddl",
+      "problem_sha256": "7454bc0b0da998cc4df728cd5ce3972c72cfb3ca2ad1a5b5958bdfec4e11bd34"
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p9",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 9,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 18,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 27,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 36,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 54,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 72,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(is-focal-point p34)": 5,
+        "(not (is-target p13))": 10,
+        "(not (is-target p14))": 10,
+        "(not (is-target p22))": 10,
+        "(not (is-target p24))": 10,
+        "(not (is-target p25))": 10,
+        "(not (is-target p32))": 10,
+        "(not (is-target p34))": 10,
+        "(not (is-target p35))": 10,
+        "(not (is-target p41))": 10,
+        "(not (is-target p44))": 10,
+        "(not (is-target p45))": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "earth-observation/p9",
+        "eligible_count": 20,
+        "sampled_count": 1,
+        "eligible_sha256": "bbfba213b517cd30edcc30e32849fb6f612c3780cfef4ddf22dcaaa8a2be9e69",
+        "selected_non_goal_facts": [
+          "(is-focal-point p34)"
+        ],
+        "original_goal_literals": [
+          "(not (is-target p13))",
+          "(not (is-target p14))",
+          "(not (is-target p22))",
+          "(not (is-target p24))",
+          "(not (is-target p25))",
+          "(not (is-target p32))",
+          "(not (is-target p34))",
+          "(not (is-target p35))",
+          "(not (is-target p41))",
+          "(not (is-target p44))",
+          "(not (is-target p45))"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 115,
+      "identical_to_primary": false,
+      "original_domain_sha256": "aa54f33233637111bcf74ed86ba1caf1faec8a5f0b1b0abc01db9a7a40719dc4",
+      "original_problem_sha256": "c36544274235c74d47cd2c4dc01d631bf5a0f3abec1dc88c87c1c4d7da615519",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/instances/p9-seed0.pddl",
+      "problem_sha256": "65b8ed72e9f98cfb382f70687d7700e86e451d2f39df446a460915e2b26fff4d"
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p9",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 18,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 54,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(is-focal-point p42)": 4,
+        "(not (is-target p13))": 10,
+        "(not (is-target p14))": 10,
+        "(not (is-target p22))": 10,
+        "(not (is-target p24))": 10,
+        "(not (is-target p25))": 10,
+        "(not (is-target p32))": 10,
+        "(not (is-target p34))": 10,
+        "(not (is-target p35))": 10,
+        "(not (is-target p41))": 10,
+        "(not (is-target p44))": 10,
+        "(not (is-target p45))": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "earth-observation/p9",
+        "eligible_count": 20,
+        "sampled_count": 1,
+        "eligible_sha256": "bbfba213b517cd30edcc30e32849fb6f612c3780cfef4ddf22dcaaa8a2be9e69",
+        "selected_non_goal_facts": [
+          "(is-focal-point p42)"
+        ],
+        "original_goal_literals": [
+          "(not (is-target p13))",
+          "(not (is-target p14))",
+          "(not (is-target p22))",
+          "(not (is-target p24))",
+          "(not (is-target p25))",
+          "(not (is-target p32))",
+          "(not (is-target p34))",
+          "(not (is-target p35))",
+          "(not (is-target p41))",
+          "(not (is-target p44))",
+          "(not (is-target p45))"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 114,
+      "identical_to_primary": false,
+      "original_domain_sha256": "aa54f33233637111bcf74ed86ba1caf1faec8a5f0b1b0abc01db9a7a40719dc4",
+      "original_problem_sha256": "c36544274235c74d47cd2c4dc01d631bf5a0f3abec1dc88c87c1c4d7da615519",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/instances/p9-seed1.pddl",
+      "problem_sha256": "9f82167502bbc874799092fa02793f9de097870222ca7686c17c4573675b2943"
+    },
+    {
+      "domain": "elevators",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 13,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 6,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 13,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 19,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 26,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 39,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 52,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at f3 p4)": 3,
+        "(have c1)": 10,
+        "(have c2)": 10,
+        "(have c3)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "elevators/p1",
+        "eligible_count": 23,
+        "sampled_count": 1,
+        "eligible_sha256": "331071b5eef424cf7130e19e0172dde2eb01539843c8e149a362d845d779ca62",
+        "selected_non_goal_facts": [
+          "(at f3 p4)"
+        ],
+        "original_goal_literals": [
+          "(have c1)",
+          "(have c2)",
+          "(have c3)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 33,
+      "identical_to_primary": false,
+      "original_domain_sha256": "4aa1b697eada90a26ba42f2348195c763234e72dc9c4145bd6442cf298cfb7ef",
+      "original_problem_sha256": "a38bc944669f07dad8f7e8a10325dcca44b44af76cc5c886dd36fadf8bb780b6",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p1-seed0.pddl",
+      "problem_sha256": "7886977bfc48df3c374aad2a1ef51517504830b0d75d3879faec40e1e4f73d2d"
+    },
+    {
+      "domain": "elevators",
+      "instance": "p1",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 13,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 13,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 39,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(in e2 f3)": 2,
+        "(have c1)": 10,
+        "(have c2)": 10,
+        "(have c3)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "elevators/p1",
+        "eligible_count": 23,
+        "sampled_count": 1,
+        "eligible_sha256": "331071b5eef424cf7130e19e0172dde2eb01539843c8e149a362d845d779ca62",
+        "selected_non_goal_facts": [
+          "(in e2 f3)"
+        ],
+        "original_goal_literals": [
+          "(have c1)",
+          "(have c2)",
+          "(have c3)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 32,
+      "identical_to_primary": false,
+      "original_domain_sha256": "4aa1b697eada90a26ba42f2348195c763234e72dc9c4145bd6442cf298cfb7ef",
+      "original_problem_sha256": "a38bc944669f07dad8f7e8a10325dcca44b44af76cc5c886dd36fadf8bb780b6",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p1-seed1.pddl",
+      "problem_sha256": "f3ab7e25971110079fe0a5fe743ae746d083b7400574b95318984b2b4167fb05"
+    },
+    {
+      "domain": "elevators",
+      "instance": "p7",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 22,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 11,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 22,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 33,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 44,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 66,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 88,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at f3 p3)": 3,
+        "(have c1)": 10,
+        "(have c2)": 10,
+        "(have c3)": 10,
+        "(have c4)": 10,
+        "(have c5)": 10,
+        "(have c6)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "elevators/p7",
+        "eligible_count": 38,
+        "sampled_count": 1,
+        "eligible_sha256": "b34c623994d9d01f873d143a02894fd1448fdaea1366dc34299f360021bc3af8",
+        "selected_non_goal_facts": [
+          "(at f3 p3)"
+        ],
+        "original_goal_literals": [
+          "(have c1)",
+          "(have c2)",
+          "(have c3)",
+          "(have c4)",
+          "(have c5)",
+          "(have c6)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 63,
+      "identical_to_primary": false,
+      "original_domain_sha256": "4aa1b697eada90a26ba42f2348195c763234e72dc9c4145bd6442cf298cfb7ef",
+      "original_problem_sha256": "17f1d56fe9c59945c96241db149a7addaeab2ee83627bffabb4008690345ecc8",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p7-seed0.pddl",
+      "problem_sha256": "14a1a964b0b2a9dcb7a6a5a3ca57d62b4d2efbef60432d5d0e33cac9bb194a06"
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 9,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(nfire l1)": 10,
+        "(victim-status v1 healthy)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "first-responders/p1",
+        "eligible_count": 5,
+        "sampled_count": 0,
+        "eligible_sha256": "bb5a187353e8990a221643834c00cdcc61dbc6a6d4dd0e4113470f3c2b6c91d2",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(nfire l1)",
+          "(victim-status v1 healthy)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "identical_to_primary": false,
+      "original_domain_sha256": "0a94a36626950e3cb182ec041ea95468484600c0e0bd7dbd555e4dff37d67a3a",
+      "original_problem_sha256": "531e5aa15e5d5d4c45e2a2863b8d5d2bdc1eb6d4f8da20e1b88488a559bebe2d",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/first-responders/instances/p1-seed0.pddl",
+      "problem_sha256": "790de655a56396b40bb2843bb976b515dd73bca1819cb53015f75bf3951cafca"
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p6",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 4,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 24,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 32,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(victim-status v4 dying)": 4,
+        "(nfire l1)": 10,
+        "(victim-status v1 healthy)": 10,
+        "(victim-status v2 healthy)": 10,
+        "(victim-status v3 healthy)": 10,
+        "(victim-status v4 healthy)": 10,
+        "(victim-status v5 healthy)": 10,
+        "(victim-status v6 healthy)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "first-responders/p6",
+        "eligible_count": 20,
+        "sampled_count": 1,
+        "eligible_sha256": "7cff0ad7823c642907164b1e1c0b3b1795352095c1c3ddc1bfdf948b0a6f6bbd",
+        "selected_non_goal_facts": [
+          "(victim-status v4 dying)"
+        ],
+        "original_goal_literals": [
+          "(nfire l1)",
+          "(victim-status v1 healthy)",
+          "(victim-status v2 healthy)",
+          "(victim-status v3 healthy)",
+          "(victim-status v4 healthy)",
+          "(victim-status v5 healthy)",
+          "(victim-status v6 healthy)"
+        ]
+      },
+      "initial_utility": 4,
+      "maximum_utility": 74,
+      "identical_to_primary": false,
+      "original_domain_sha256": "0a94a36626950e3cb182ec041ea95468484600c0e0bd7dbd555e4dff37d67a3a",
+      "original_problem_sha256": "71e411813c8938b7f74a40648723841d23a618e8822647c4fd691925262e605f",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/first-responders/instances/p6-seed0.pddl",
+      "problem_sha256": "c5e66ea05f85bbd1a6c719567ab6c9ca7bc9ce7e6051eeb94d3aa5f229990300"
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p6",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 8,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 24,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(victim-status v1 hurt)": 4,
+        "(nfire l1)": 10,
+        "(victim-status v1 healthy)": 10,
+        "(victim-status v2 healthy)": 10,
+        "(victim-status v3 healthy)": 10,
+        "(victim-status v4 healthy)": 10,
+        "(victim-status v5 healthy)": 10,
+        "(victim-status v6 healthy)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "first-responders/p6",
+        "eligible_count": 20,
+        "sampled_count": 1,
+        "eligible_sha256": "7cff0ad7823c642907164b1e1c0b3b1795352095c1c3ddc1bfdf948b0a6f6bbd",
+        "selected_non_goal_facts": [
+          "(victim-status v1 hurt)"
+        ],
+        "original_goal_literals": [
+          "(nfire l1)",
+          "(victim-status v1 healthy)",
+          "(victim-status v2 healthy)",
+          "(victim-status v3 healthy)",
+          "(victim-status v4 healthy)",
+          "(victim-status v5 healthy)",
+          "(victim-status v6 healthy)"
+        ]
+      },
+      "initial_utility": 4,
+      "maximum_utility": 74,
+      "identical_to_primary": false,
+      "original_domain_sha256": "0a94a36626950e3cb182ec041ea95468484600c0e0bd7dbd555e4dff37d67a3a",
+      "original_problem_sha256": "71e411813c8938b7f74a40648723841d23a618e8822647c4fd691925262e605f",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/first-responders/instances/p6-seed1.pddl",
+      "problem_sha256": "a7aeeb2edd018440dc663143f7425e751e8692b706fd3a9f3685ddc26728f878"
+    },
+    {
+      "domain": "icylake",
+      "instance": "p01",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at tile_3_1)": 1,
+        "(at tile_1_1)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "icylake/p01",
+        "eligible_count": 33,
+        "sampled_count": 1,
+        "eligible_sha256": "df27b282ef262b26afce365a83ef75b0478776b30f992f39bef1727734f851dd",
+        "selected_non_goal_facts": [
+          "(at tile_3_1)"
+        ],
+        "original_goal_literals": [
+          "(at tile_1_1)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 11,
+      "identical_to_primary": false,
+      "original_domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "original_problem_sha256": "d6d69ac4a773a4625582434d60c331be6dad0816a081e5ab5509547a53a27ee0",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/icylake/instances/p01-seed0.pddl",
+      "problem_sha256": "ab5306b4b4101d1401b3af89339f0d35e949805156bc0cdbe6f1e7f68feab930"
+    },
+    {
+      "domain": "icylake",
+      "instance": "p01",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 4,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at tile_2_3)": 2,
+        "(at tile_1_1)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "icylake/p01",
+        "eligible_count": 33,
+        "sampled_count": 1,
+        "eligible_sha256": "df27b282ef262b26afce365a83ef75b0478776b30f992f39bef1727734f851dd",
+        "selected_non_goal_facts": [
+          "(at tile_2_3)"
+        ],
+        "original_goal_literals": [
+          "(at tile_1_1)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 12,
+      "identical_to_primary": false,
+      "original_domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "original_problem_sha256": "d6d69ac4a773a4625582434d60c331be6dad0816a081e5ab5509547a53a27ee0",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/icylake/instances/p01-seed1.pddl",
+      "problem_sha256": "ea57038cb8b71e348a62ffeb73ec69807e47ab8c7af4fcfd5f058b8fe8b25e75"
+    },
+    {
+      "domain": "icylake",
+      "instance": "p16",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at tile_4_2)": 4,
+        "(at tile_1_5)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "icylake/p16",
+        "eligible_count": 30,
+        "sampled_count": 1,
+        "eligible_sha256": "f912b5fb423136c4f782a3d1a8a1e29791865e6ba274ff215cd4eba6c87c0307",
+        "selected_non_goal_facts": [
+          "(at tile_4_2)"
+        ],
+        "original_goal_literals": [
+          "(at tile_1_5)"
+        ]
+      },
+      "initial_utility": 4,
+      "maximum_utility": 14,
+      "identical_to_primary": false,
+      "original_domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+      "original_problem_sha256": "7e58e3098aa2569462f0b35b6728f25a99561f042e3b3ed7ffa3d6902b1dbde8",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/icylake/instances/p16-seed0.pddl",
+      "problem_sha256": "1852d1462c9864d98dd9692f82fe5395e977e74e91d492acf8bd68996311b885"
+    },
+    {
+      "domain": "islands",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 1,
+          "labels": [
+            "1",
+            "3/2"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(person-alive)": 10,
+        "(person-at l21-2)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "islands/p1",
+        "eligible_count": 7,
+        "sampled_count": 0,
+        "eligible_sha256": "e6115f9fcbb395854013ae08aa141f6be68943fb93bb17ae48fc41fcaa8add97",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(person-alive)",
+          "(person-at l21-2)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 20,
+      "identical_to_primary": false,
+      "original_domain_sha256": "07fd0f9b315da0ffd1f0b48dece6182a3cb3853baa2ccbe5122c318481fde8a3",
+      "original_problem_sha256": "f8c390de77216e4e72160e15300245645484dbae4d41165ae77d46384bb811f1",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/islands/instances/p1-seed0.pddl",
+      "problem_sha256": "709057c015c1259d6854bdde0fdfa9990287e7d030cc2fb10ce4345f72f65002"
+    },
+    {
+      "domain": "islands",
+      "instance": "p6",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 1,
+          "labels": [
+            "1",
+            "3/2"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(monkey-at m2 l22-1)": 1,
+        "(person-at l12-1)": 3,
+        "(person-alive)": 10,
+        "(person-at l21-2)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "islands/p6",
+        "eligible_count": 54,
+        "sampled_count": 2,
+        "eligible_sha256": "edee3808f7f6425708d109a0d9f45a2634178cc039bbb054329a50b57594f15c",
+        "selected_non_goal_facts": [
+          "(monkey-at m2 l22-1)",
+          "(person-at l12-1)"
+        ],
+        "original_goal_literals": [
+          "(person-alive)",
+          "(person-at l21-2)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 24,
+      "identical_to_primary": false,
+      "original_domain_sha256": "07fd0f9b315da0ffd1f0b48dece6182a3cb3853baa2ccbe5122c318481fde8a3",
+      "original_problem_sha256": "f30ca6b45158aa7af010bbe6138e5faee6965b43d9321cd50f3b09c60ae64481",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/islands/instances/p6-seed0.pddl",
+      "problem_sha256": "dff55edc864633b40c7517da103ccc2070edcd020f6767ff0a07b9035457a25f"
+    },
+    {
+      "domain": "islands",
+      "instance": "p6",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(monkey-at m2 l22-1)": 1,
+        "(monkey-at m3 l22-1)": 2,
+        "(person-alive)": 10,
+        "(person-at l21-2)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "islands/p6",
+        "eligible_count": 54,
+        "sampled_count": 2,
+        "eligible_sha256": "edee3808f7f6425708d109a0d9f45a2634178cc039bbb054329a50b57594f15c",
+        "selected_non_goal_facts": [
+          "(monkey-at m2 l22-1)",
+          "(monkey-at m3 l22-1)"
+        ],
+        "original_goal_literals": [
+          "(person-alive)",
+          "(person-at l21-2)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 23,
+      "identical_to_primary": false,
+      "original_domain_sha256": "07fd0f9b315da0ffd1f0b48dece6182a3cb3853baa2ccbe5122c318481fde8a3",
+      "original_problem_sha256": "f30ca6b45158aa7af010bbe6138e5faee6965b43d9321cd50f3b09c60ae64481",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/islands/instances/p6-seed1.pddl",
+      "problem_sha256": "b51ae02cda8e2e8e48c56948189e941af8b240f008d10ca1dc14857ba71cc72f"
+    },
+    {
+      "domain": "miner",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 5,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 7,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 10,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 15,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 20,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(person-at l13)": 4,
+        "(person-at l81)": 1,
+        "(rock-at r1 l12)": 4,
+        "(rock-at r2 l23)": 4,
+        "(rock-at r2 l43)": 1,
+        "(rock-at r2 l91)": 5,
+        "(goldcount-3)": 10,
+        "(person-alive)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "miner/p1",
+        "eligible_count": 121,
+        "sampled_count": 6,
+        "eligible_sha256": "83ecab8555ff1ff9b5f5592ccfac8dd881fbb03ad7e4f85cc48f352c64f35f6e",
+        "selected_non_goal_facts": [
+          "(person-at l13)",
+          "(person-at l81)",
+          "(rock-at r1 l12)",
+          "(rock-at r2 l23)",
+          "(rock-at r2 l43)",
+          "(rock-at r2 l91)"
+        ],
+        "original_goal_literals": [
+          "(goldcount-3)",
+          "(person-alive)"
+        ]
+      },
+      "initial_utility": 14,
+      "maximum_utility": 39,
+      "identical_to_primary": false,
+      "original_domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+      "original_problem_sha256": "b5090ae057074ef3327bb6a65abe3ee4d1f8e5f6a86f005a02e45e0d1ad5e9e2",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/miner/instances/p1-seed0.pddl",
+      "problem_sha256": "758c7cc9ad8bb480e597cfff81d6f35376cc89f0e2001c6aade6045da2603de0"
+    },
+    {
+      "domain": "miner",
+      "instance": "p1",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 5,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 15,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(person-at l32)": 3,
+        "(rock-at r1 l41)": 3,
+        "(rock-at r1 l91)": 5,
+        "(rock-at r3 l11)": 3,
+        "(rock-at r3 l43)": 3,
+        "(rock-at r3 l92)": 1,
+        "(goldcount-3)": 10,
+        "(person-alive)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "miner/p1",
+        "eligible_count": 121,
+        "sampled_count": 6,
+        "eligible_sha256": "83ecab8555ff1ff9b5f5592ccfac8dd881fbb03ad7e4f85cc48f352c64f35f6e",
+        "selected_non_goal_facts": [
+          "(person-at l32)",
+          "(rock-at r1 l41)",
+          "(rock-at r1 l91)",
+          "(rock-at r3 l11)",
+          "(rock-at r3 l43)",
+          "(rock-at r3 l92)"
+        ],
+        "original_goal_literals": [
+          "(goldcount-3)",
+          "(person-alive)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 38,
+      "identical_to_primary": false,
+      "original_domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+      "original_problem_sha256": "b5090ae057074ef3327bb6a65abe3ee4d1f8e5f6a86f005a02e45e0d1ad5e9e2",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/miner/instances/p1-seed1.pddl",
+      "problem_sha256": "618a0fb781c9855b4cb653d6cb332955203b5c2d8448fc0220f9c142b20a79f4"
+    },
+    {
+      "domain": "miner",
+      "instance": "p10",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 3,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 7,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 10,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 14,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 21,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 28,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(person-at l24)": 2,
+        "(person-at l43)": 1,
+        "(person-at l81)": 2,
+        "(rock-at r1 l24)": 1,
+        "(rock-at r1 l71)": 5,
+        "(rock-at r1 l81)": 4,
+        "(rock-at r10 l83)": 2,
+        "(rock-at r11 l22)": 3,
+        "(rock-at r11 l32)": 2,
+        "(rock-at r12 l74)": 1,
+        "(rock-at r13 l64)": 4,
+        "(rock-at r14 l15)": 5,
+        "(rock-at r14 l63)": 2,
+        "(rock-at r14 l73)": 1,
+        "(rock-at r3 l22)": 1,
+        "(rock-at r3 l41)": 4,
+        "(rock-at r3 l42)": 3,
+        "(rock-at r4 l13)": 3,
+        "(rock-at r4 l32)": 2,
+        "(rock-at r4 l55)": 2,
+        "(rock-at r4 l65)": 1,
+        "(rock-at r5 l13)": 1,
+        "(rock-at r5 l41)": 2,
+        "(rock-at r5 l73)": 4,
+        "(rock-at r6 l11)": 5,
+        "(rock-at r6 l32)": 3,
+        "(rock-at r7 l43)": 4,
+        "(rock-at r7 l61)": 3,
+        "(rock-at r7 l73)": 4,
+        "(rock-at r8 l33)": 4,
+        "(rock-at r8 l62)": 4,
+        "(goldcount-3)": 10,
+        "(person-alive)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "miner/p10",
+        "eligible_count": 626,
+        "sampled_count": 31,
+        "eligible_sha256": "a87ef60655731e18080e59a42f0ab816c563e254c9e52d1047b21e1005076729",
+        "selected_non_goal_facts": [
+          "(person-at l24)",
+          "(person-at l43)",
+          "(person-at l81)",
+          "(rock-at r1 l24)",
+          "(rock-at r1 l71)",
+          "(rock-at r1 l81)",
+          "(rock-at r10 l83)",
+          "(rock-at r11 l22)",
+          "(rock-at r11 l32)",
+          "(rock-at r12 l74)",
+          "(rock-at r13 l64)",
+          "(rock-at r14 l15)",
+          "(rock-at r14 l63)",
+          "(rock-at r14 l73)",
+          "(rock-at r3 l22)",
+          "(rock-at r3 l41)",
+          "(rock-at r3 l42)",
+          "(rock-at r4 l13)",
+          "(rock-at r4 l32)",
+          "(rock-at r4 l55)",
+          "(rock-at r4 l65)",
+          "(rock-at r5 l13)",
+          "(rock-at r5 l41)",
+          "(rock-at r5 l73)",
+          "(rock-at r6 l11)",
+          "(rock-at r6 l32)",
+          "(rock-at r7 l43)",
+          "(rock-at r7 l61)",
+          "(rock-at r7 l73)",
+          "(rock-at r8 l33)",
+          "(rock-at r8 l62)"
+        ],
+        "original_goal_literals": [
+          "(goldcount-3)",
+          "(person-alive)"
+        ]
+      },
+      "initial_utility": 10,
+      "maximum_utility": 105,
+      "identical_to_primary": false,
+      "original_domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+      "original_problem_sha256": "81cc51258cef25fe0b6d7d5697b91319c66db1cc6daa772c237581d53abf6f0b",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/miner/instances/p10-seed0.pddl",
+      "problem_sha256": "e7c83c80335fce92db84b08af17657102454e5713b54617612b3084b895fa169"
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 5,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 7,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 10,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 15,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 20,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(spare-in n12)": 5,
+        "(vehicle-at n0)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "tireworld/p1",
+        "eligible_count": 25,
+        "sampled_count": 1,
+        "eligible_sha256": "be1ce3f56ac0c44c2a29e986052a57d325e3a15d51fa42d51df5c304b81c1c1d",
+        "selected_non_goal_facts": [
+          "(spare-in n12)"
+        ],
+        "original_goal_literals": [
+          "(vehicle-at n0)"
+        ]
+      },
+      "initial_utility": 5,
+      "maximum_utility": 15,
+      "identical_to_primary": false,
+      "original_domain_sha256": "06132df7a7e79ce685a8c0f36c501fb92b6eab9ac8c8e4c2dade917cd0211ddf",
+      "original_problem_sha256": "525396060dd1fa366158626de7ebdb5594e3174b1997439dece6e2b239067ad4",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld/instances/p1-seed0.pddl",
+      "problem_sha256": "7a64633f30f15945ca91693127f535b9633563132651bf11cee48478f4fde102"
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p8",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(spare-in n5)": 5,
+        "(vehicle-at n4)": 4,
+        "(vehicle-at n22)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "tireworld/p8",
+        "eligible_count": 48,
+        "sampled_count": 2,
+        "eligible_sha256": "92ed0533b777d24125acd7b6ec1d14a85e0105f2a8ccab7adafb76b906e1203b",
+        "selected_non_goal_facts": [
+          "(spare-in n5)",
+          "(vehicle-at n4)"
+        ],
+        "original_goal_literals": [
+          "(vehicle-at n22)"
+        ]
+      },
+      "initial_utility": 5,
+      "maximum_utility": 19,
+      "identical_to_primary": false,
+      "original_domain_sha256": "06132df7a7e79ce685a8c0f36c501fb92b6eab9ac8c8e4c2dade917cd0211ddf",
+      "original_problem_sha256": "d3c4f99a8f74210fc2818279b1209973e914b417b565e673e2bb3e3eab8a5a7e",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld/instances/p8-seed0.pddl",
+      "problem_sha256": "ecbfc0efa6391673e3cdd9d8ada3e826c83c81d55b5130e02cc9257b3adee522"
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p8",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(spare-in n2)": 2,
+        "(spare-in n24)": 3,
+        "(vehicle-at n22)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "tireworld/p8",
+        "eligible_count": 48,
+        "sampled_count": 2,
+        "eligible_sha256": "92ed0533b777d24125acd7b6ec1d14a85e0105f2a8ccab7adafb76b906e1203b",
+        "selected_non_goal_facts": [
+          "(spare-in n2)",
+          "(spare-in n24)"
+        ],
+        "original_goal_literals": [
+          "(vehicle-at n22)"
+        ]
+      },
+      "initial_utility": 5,
+      "maximum_utility": 15,
+      "identical_to_primary": false,
+      "original_domain_sha256": "06132df7a7e79ce685a8c0f36c501fb92b6eab9ac8c8e4c2dade917cd0211ddf",
+      "original_problem_sha256": "d3c4f99a8f74210fc2818279b1209973e914b417b565e673e2bb3e3eab8a5a7e",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld/instances/p8-seed1.pddl",
+      "problem_sha256": "1c10bbf7f68b4f24206ac306c4cda0bef018b3039152e2ffba0b2048c066ba34"
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 3,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 6,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 9,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 12,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(car-at ng)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "tireworld-truck/p1",
+        "eligible_count": 17,
+        "sampled_count": 0,
+        "eligible_sha256": "ac74b27490028ff06a5e1f2206dcd6b0e7d83b0123fadcbede9266573d5a24c1",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(car-at ng)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 10,
+      "identical_to_primary": false,
+      "original_domain_sha256": "d218d0d9b0ead29cc671da859b2a99e36dcd280940f798d22c8414de99d70c80",
+      "original_problem_sha256": "dc10e9b31d32ba0edb8f1e3dfc20f020a1755d963dc635973321bbccf7e6b8e9",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/instances/p1-seed0.pddl",
+      "problem_sha256": "069a5376e8afc5460b248c588f6f1e4e31c4fc3bffd992904c768a29002d0a3a"
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p1",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 3,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 9,
+          "labels": [
+            "3"
+          ]
+        }
+      ],
+      "utilities": {
+        "(car-at ng)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "tireworld-truck/p1",
+        "eligible_count": 17,
+        "sampled_count": 0,
+        "eligible_sha256": "ac74b27490028ff06a5e1f2206dcd6b0e7d83b0123fadcbede9266573d5a24c1",
+        "selected_non_goal_facts": [],
+        "original_goal_literals": [
+          "(car-at ng)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 10,
+      "identical_to_primary": true,
+      "original_domain_sha256": "d218d0d9b0ead29cc671da859b2a99e36dcd280940f798d22c8414de99d70c80",
+      "original_problem_sha256": "dc10e9b31d32ba0edb8f1e3dfc20f020a1755d963dc635973321bbccf7e6b8e9",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/instances/p1-seed1.pddl",
+      "problem_sha256": "38471520a47ae19c2928efcdedce837e5030102edea0eef8928b1eb9f703c6ca"
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p38",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 2,
+          "labels": [
+            "1/2"
+          ]
+        },
+        {
+          "budget": 5,
+          "labels": [
+            "1"
+          ]
+        },
+        {
+          "budget": 7,
+          "labels": [
+            "3/2"
+          ]
+        },
+        {
+          "budget": 10,
+          "labels": [
+            "2"
+          ]
+        },
+        {
+          "budget": 15,
+          "labels": [
+            "3"
+          ]
+        },
+        {
+          "budget": 20,
+          "labels": [
+            "4"
+          ]
+        }
+      ],
+      "utilities": {
+        "(tire-at t1 ng)": 3,
+        "(tire-at t2 n2)": 2,
+        "(tire-at t7 n4)": 4,
+        "(car-at ng)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "tireworld-truck/p38",
+        "eligible_count": 74,
+        "sampled_count": 3,
+        "eligible_sha256": "d978a0607a4a1230c037e91c8dfa53634eab4c2da8fcada2195cdd3e90bc882f",
+        "selected_non_goal_facts": [
+          "(tire-at t1 ng)",
+          "(tire-at t2 n2)",
+          "(tire-at t7 n4)"
+        ],
+        "original_goal_literals": [
+          "(car-at ng)"
+        ]
+      },
+      "initial_utility": 0,
+      "maximum_utility": 19,
+      "identical_to_primary": false,
+      "original_domain_sha256": "d218d0d9b0ead29cc671da859b2a99e36dcd280940f798d22c8414de99d70c80",
+      "original_problem_sha256": "615c56188661f6f1ced7e245bdc5b3f46ac550479cc474c0893388bfe38864ab",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/instances/p38-seed0.pddl",
+      "problem_sha256": "a16c59b6bf70a960978b2e33c1ef802633a93ec4880de5a3a42cf5c1158c580f"
+    },
+    {
+      "domain": "zenotravel",
+      "instance": "p1",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "zero-control",
+        "cost": 0,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "labels": [
+            "absolute:0"
+          ]
+        },
+        {
+          "budget": 1,
+          "labels": [
+            "absolute:1"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "absolute:2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "absolute:4"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "absolute:8"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "absolute:16"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at-aircraft a1 c3)": 5,
+        "(at-person p1 c2)": 2,
+        "(zooming a1 c0)": 4,
+        "(at-person p0 c3)": 10,
+        "(at-person p1 c4)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "zenotravel/p1",
+        "eligible_count": 76,
+        "sampled_count": 3,
+        "eligible_sha256": "39deabcc30359d10f8ce20957dd78e66e3dc775cc4053a96aba41c31f33c7b19",
+        "selected_non_goal_facts": [
+          "(at-aircraft a1 c3)",
+          "(at-person p1 c2)",
+          "(zooming a1 c0)"
+        ],
+        "original_goal_literals": [
+          "(at-person p0 c3)",
+          "(at-person p1 c4)"
+        ]
+      },
+      "initial_utility": 20,
+      "maximum_utility": 31,
+      "identical_to_primary": false,
+      "original_domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+      "original_problem_sha256": "bcd29274b31fc4ca7b24789b45ccbe34973cea9645cfae7a8936d0fdc6e481aa",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/domain-3e0a595c88de9b35.pddl",
+      "domain_sha256": "3e0a595c88de9b35d31601dab0c0651633370cbce6d6d892f112d98bc9ad5ba0",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/instances/p1-seed0.pddl",
+      "problem_sha256": "b4e69b909eaaac3c3840b1009aec78963e34a55cd94cfbd6104685f670255a0b"
+    },
+    {
+      "domain": "zenotravel",
+      "instance": "p8",
+      "seed": 0,
+      "profile": "primary",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "unresolved-control",
+        "cost": null,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 0,
+          "labels": [
+            "absolute:0"
+          ]
+        },
+        {
+          "budget": 1,
+          "labels": [
+            "absolute:1"
+          ]
+        },
+        {
+          "budget": 2,
+          "labels": [
+            "absolute:2"
+          ]
+        },
+        {
+          "budget": 4,
+          "labels": [
+            "absolute:4"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "absolute:8"
+          ]
+        },
+        {
+          "budget": 16,
+          "labels": [
+            "absolute:16"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at-aircraft a0 c1)": 2,
+        "(at-aircraft a1 c4)": 3,
+        "(at-person p1 c6)": 2,
+        "(at-person p4 c10)": 3,
+        "(at-person p4 c7)": 2,
+        "(debarking p1 a2)": 1,
+        "(flying a2 c2)": 1,
+        "(flying a2 c5)": 3,
+        "(flying a2 c6)": 3,
+        "(in p4 a1)": 4,
+        "(zooming a0 c11)": 1,
+        "(zooming a1 c10)": 4,
+        "(at-person p0 c3)": 10,
+        "(at-person p1 c4)": 10,
+        "(at-person p2 c4)": 10,
+        "(at-person p3 c9)": 10,
+        "(at-person p4 c4)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 0,
+        "identity": "zenotravel/p8",
+        "eligible_count": 253,
+        "sampled_count": 12,
+        "eligible_sha256": "354149d526de6caf4f9932f57aa5c0d60a2b9f7574e775bef54a6ba8d81d563c",
+        "selected_non_goal_facts": [
+          "(at-aircraft a0 c1)",
+          "(at-aircraft a1 c4)",
+          "(at-person p1 c6)",
+          "(at-person p4 c10)",
+          "(at-person p4 c7)",
+          "(debarking p1 a2)",
+          "(flying a2 c2)",
+          "(flying a2 c5)",
+          "(flying a2 c6)",
+          "(in p4 a1)",
+          "(zooming a0 c11)",
+          "(zooming a1 c10)"
+        ],
+        "original_goal_literals": [
+          "(at-person p0 c3)",
+          "(at-person p1 c4)",
+          "(at-person p2 c4)",
+          "(at-person p3 c9)",
+          "(at-person p4 c4)"
+        ]
+      },
+      "initial_utility": 2,
+      "maximum_utility": 79,
+      "identical_to_primary": false,
+      "original_domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+      "original_problem_sha256": "83d8e551d3b9fb8c16d2e51cb86325c47a5a5fe4c78bf3dd25d2c70b82fc3dfd",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/domain-598e4342741cf0c4.pddl",
+      "domain_sha256": "598e4342741cf0c4cac9601e29d5d355c905859e85b12394bc4540d3fbf230a5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/instances/p8-seed0.pddl",
+      "problem_sha256": "c85b76d33e1eb5623f95772a1f03974d3cb4a94cad1573f8f7060c63d1081802"
+    },
+    {
+      "domain": "zenotravel",
+      "instance": "p8",
+      "seed": 1,
+      "profile": "sensitivity",
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "unresolved-control",
+        "cost": null,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "budget": 1,
+          "labels": [
+            "absolute:1"
+          ]
+        },
+        {
+          "budget": 8,
+          "labels": [
+            "absolute:8"
+          ]
+        }
+      ],
+      "utilities": {
+        "(at-aircraft a2 c8)": 5,
+        "(at-person p1 c2)": 5,
+        "(at-person p1 c3)": 4,
+        "(at-person p2 c10)": 3,
+        "(at-person p3 c1)": 2,
+        "(debarking p1 a0)": 3,
+        "(flying a0 c1)": 3,
+        "(flying a1 c3)": 1,
+        "(flying a2 c4)": 4,
+        "(fuel-level a2 f1)": 2,
+        "(not-boarding p3)": 5,
+        "(zooming a1 c11)": 2,
+        "(at-person p0 c3)": 10,
+        "(at-person p1 c4)": 10,
+        "(at-person p2 c4)": 10,
+        "(at-person p3 c9)": 10,
+        "(at-person p4 c4)": 10
+      },
+      "assignment": {
+        "version": "fond-katz-construction-v1",
+        "seed": 1,
+        "identity": "zenotravel/p8",
+        "eligible_count": 253,
+        "sampled_count": 12,
+        "eligible_sha256": "354149d526de6caf4f9932f57aa5c0d60a2b9f7574e775bef54a6ba8d81d563c",
+        "selected_non_goal_facts": [
+          "(at-aircraft a2 c8)",
+          "(at-person p1 c2)",
+          "(at-person p1 c3)",
+          "(at-person p2 c10)",
+          "(at-person p3 c1)",
+          "(debarking p1 a0)",
+          "(flying a0 c1)",
+          "(flying a1 c3)",
+          "(flying a2 c4)",
+          "(fuel-level a2 f1)",
+          "(not-boarding p3)",
+          "(zooming a1 c11)"
+        ],
+        "original_goal_literals": [
+          "(at-person p0 c3)",
+          "(at-person p1 c4)",
+          "(at-person p2 c4)",
+          "(at-person p3 c9)",
+          "(at-person p4 c4)"
+        ]
+      },
+      "initial_utility": 5,
+      "maximum_utility": 89,
+      "identical_to_primary": false,
+      "original_domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+      "original_problem_sha256": "83d8e551d3b9fb8c16d2e51cb86325c47a5a5fe4c78bf3dd25d2c70b82fc3dfd",
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/domain-598e4342741cf0c4.pddl",
+      "domain_sha256": "598e4342741cf0c4cac9601e29d5d355c905859e85b12394bc4540d3fbf230a5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/instances/p8-seed1.pddl",
+      "problem_sha256": "5b31ed3b37a7e438d375c9bfb7c02de550376d36d980207a372dcdf1f0a2fcde"
+    }
+  ]
+}

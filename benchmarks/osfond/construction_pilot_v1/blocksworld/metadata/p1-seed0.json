@@ -1,0 +1,94 @@
+{
+  "domain": "blocksworld",
+  "instance": "p1",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "smallest",
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 5,
+    "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+    "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+  },
+  "budgets": [
+    {
+      "budget": 2,
+      "labels": [
+        "1/2"
+      ]
+    },
+    {
+      "budget": 5,
+      "labels": [
+        "1"
+      ]
+    },
+    {
+      "budget": 7,
+      "labels": [
+        "3/2"
+      ]
+    },
+    {
+      "budget": 10,
+      "labels": [
+        "2"
+      ]
+    },
+    {
+      "budget": 15,
+      "labels": [
+        "3"
+      ]
+    },
+    {
+      "budget": 20,
+      "labels": [
+        "4"
+      ]
+    }
+  ],
+  "utilities": {
+    "(on b5 b1)": 1,
+    "(clear b1)": 10,
+    "(clear b3)": 10,
+    "(clear b4)": 10,
+    "(emptyhand)": 10,
+    "(on b1 b2)": 10,
+    "(on b2 b5)": 10,
+    "(on-table b3)": 10,
+    "(on-table b4)": 10,
+    "(on-table b5)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "blocksworld/p1",
+    "eligible_count": 32,
+    "sampled_count": 1,
+    "eligible_sha256": "d4b6848dd0543b474aa40288fe60b24c19a1ef138f1d95943e0f3ab4a9f887bf",
+    "selected_non_goal_facts": [
+      "(on b5 b1)"
+    ],
+    "original_goal_literals": [
+      "(clear b1)",
+      "(clear b3)",
+      "(clear b4)",
+      "(emptyhand)",
+      "(on b1 b2)",
+      "(on b2 b5)",
+      "(on-table b3)",
+      "(on-table b4)",
+      "(on-table b5)"
+    ]
+  },
+  "initial_utility": 30,
+  "maximum_utility": 91,
+  "identical_to_primary": false,
+  "original_domain_sha256": "7e449016387b4f1ffbc93673f0f834c0282927ad39d5120d4843d060bf281a39",
+  "original_problem_sha256": "0ec707461b339bcba6855ccf5a766d55cb71aff5a03fab3b96c6268847908658",
+  "domain_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/domain-809199b8f5563047.pddl",
+  "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+  "problem_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/instances/p1-seed0.pddl",
+  "problem_sha256": "1de1466433d5d6bee8e979034bb390ede91a01be9afc7f134112815d2f569d98"
+}

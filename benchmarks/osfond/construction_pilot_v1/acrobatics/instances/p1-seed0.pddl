@@ -1,0 +1,1 @@
+(define (problem acrobatics-p1-seed0) (:domain acrobatics) (:objects p0 p1 - location) (:init (next-fwd p0 p1) (next-bwd p1 p0) (ladder-at p0) (position p0)) (:goal (and)) (:utility (= (position p1) 10) (= (up) 10)))

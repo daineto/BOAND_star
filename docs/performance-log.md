@@ -3426,3 +3426,34 @@ references replayed. No infeasibility is inferred from limits; initially satisfi
 Zenotravel p1 has cost zero and no defined ratio. One bounded run took 178.72 s,
 maximum child-process peak RSS 2,870,096 KB; neither number supports a comparative
 performance claim. No utility/budget stage was launched; it waits for review.
+
+### 2026-12-06 — Requested Katz-style construction calibration (no speedup claim)
+
+Parent/control `287f7e4`; candidate is the implementation commit containing this
+entry. Implements the authorized next benchmark-construction stage, not an
+optimization attempt. Frozen 28-task/14-domain selection, goal utility 10,
+5% sampled non-goal dynamic facts at utility 1–5, exact integer budget rounding,
+explicit zero/missing-reference controls and limited seed sensitivity. Existing
+planner defaults, source tasks and historical campaign definitions remain intact.
+
+315 tests pass, no skips; eight construction tests and final smoke/analysis
+also pass after reporting refinements. All 42 constructed assignments pass
+independent grounded action/outcome/cost comparison. Journal before/after smoke
+passes 14/14 complete, 12/12 solvable solved and 14 replays (11.86/12.42 s).
+Existing OS/FOND smoke passes 32 queries/40 replays (4.79/4.34 s). The first before
+OS/FOND attempt was rejected by its source guard after an unused reference worker
+was added; the fixed-source repeat passed. Final new smoke passes five exact
+utility checks and replay, and its CSV/JSON export validates. Suites ran
+sequentially with four workers, hashseed 0 and 6,000,000 KB/job.
+
+An independent 60-second greedy hFF attempt produced no Zenotravel p8 reference;
+retain it as an unnormalized control, not an unsolvability result. Preliminary
+PDDL/root-type/section-order failures and their corrected audits remain preserved.
+The frozen dry run has 188 jobs (166 primary, 22 additional sensitivity), six
+identical-assignment reuses, 30 seconds/job and a 25-second cooperative allowance
+including preprocessing. Raw evidence: `outputs/osfond-construction-pilot/`.
+Detailed paths/protocol: `docs/studies/planner/osfond-construction-pilot.md`.
+
+Keep as requested construction functionality. No speedup, repeated performance
+baseline or planner superiority is claimed. The authorized calibration follows
+this commit; the paper comparison remains separate and pending protocol review.
