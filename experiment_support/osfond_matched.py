@@ -55,12 +55,12 @@ def manifest(selection,directory,smoke=False):
         order='Pairs interleaved; first algorithm alternates by task and budget index.')
 
 
-def collect(item):
+def collect(item, *, heuristic='katz-keyder-hmax-v1'):
     folder = Path(item['folder'])
     execution = json.loads((folder/'execution.json').read_text())
     result = json.loads((folder/'result.json').read_text()) if (folder/'result.json').exists() else {}
     state = json.loads((folder/'worker-status.json').read_text()) if (folder/'worker-status.json').exists() else {}
-    validate_record(result,item['algorithm'],item['budget'])
+    validate_record(result,item['algorithm'],item['budget'],heuristic)
     if result.get('stop_policy_replayed'):
         if (result['initial_utility'],result['maximum_utility']) != (item['initial_utility'],item['maximum_utility']):
             raise ValueError('Input utility metadata disagrees with independent replay')
@@ -85,16 +85,18 @@ def collect(item):
         first_search_policy_wall_seconds=result.get('first_search_policy_wall_seconds'))
 
 
-def run(selection,selection_path,smoke=False):
+def run(selection,selection_path,smoke=False, *, build_manifest=manifest,
+        source_hashes=sources, collect_result=collect, summarize_results=summarize,
+        smoke_check=None):
     if os.environ.get('PYTHONHASHSEED') != '0':
         raise ValueError('Set PYTHONHASHSEED=0')
     from planner.backends.downward import native_provenance
     from planner.backends.grounding import translator_provenance
-    directory = ROOT/'runs'/CAMPAIGN/(
+    directory = ROOT/'runs'/selection['campaign']/(
         datetime.now(timezone.utc).strftime('%Y-%m-%dT%H-%M-%SZ')+'-'+uuid.uuid4().hex[:8])
     directory.mkdir(parents=True)
     started = time.monotonic()
-    data = manifest(selection,directory,smoke)
+    data = build_manifest(selection,directory,smoke)
     data.update(source_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                 python=sys.version,packages={p:importlib.metadata.version(p) for p in ('pddl','pyperplan','networkx')},
                 native=native_provenance(),translator=translator_provenance())
@@ -117,7 +119,7 @@ def run(selection,selection_path,smoke=False):
     lock,active,cancelled = threading.Lock(),set(),threading.Event()
     def job(item):
         folder = Path(item['folder']);folder.mkdir(parents=True)
-        request = dict(folder=str(folder),command=item['command'],timeout_seconds=data['timeout_seconds'],memory_kb=MEMORY_KB)
+        request = dict(folder=str(folder),command=item['command'],timeout_seconds=data['timeout_seconds'],memory_kb=data['memory_kb'])
         atomic_json(folder/'request.json',request)
         with (folder/'worker.log').open('w') as stream:
             with lock:
@@ -135,8 +137,8 @@ def run(selection,selection_path,smoke=False):
                     active.discard(p.pid)
         if p.returncode != 0 or not (folder/'execution.json').exists():
             raise RuntimeError('Matched execution infrastructure failed')
-        return collect(item)
-    pool = ThreadPoolExecutor(max_workers=WORKERS)
+        return collect_result(item)
+    pool = ThreadPoolExecutor(max_workers=data['workers'])
     records,futures = [],[]
     try:
         futures = [pool.submit(job,item) for item in data['jobs']]
@@ -144,11 +146,11 @@ def run(selection,selection_path,smoke=False):
             row = future.result();records.append(row)
             atomic_json(directory/'progress.json',dict(finished=len(records),total=len(futures),records=records))
             print(f'{len(records)}/{len(futures)} {row["domain"]}/{row["instance"]} B={row["budget"]} '
-                  f'{row["algorithm"]}: {row["status"]}, {len(row["points"])} policies',flush=True)
+                  f'{row.get("heuristic",row["algorithm"])}: {row["status"]}, {len(row["points"])} policies',flush=True)
             key = row['domain'],row['instance'],row['budget']
             pair = [r for r in records if (r['domain'],r['instance'],r['budget']) == key]
-            if len(pair) == 2:
-                summarize(pair)  # Fail early on a numerical contradiction.
+            if len(pair) == len(data.get('heuristics',data['algorithms'])):
+                summarize_results(pair)  # Fail early on a numerical contradiction.
             if row['status'] in ('worker-error','execution-error'):
                 raise ValueError(f'Matched worker failed: {key}, {row["error"]}')
             if smoke and time.monotonic()-started > 60:
@@ -164,15 +166,19 @@ def run(selection,selection_path,smoke=False):
         raise
     finally:
         pool.shutdown(wait=True,cancel_futures=True)
-    if sources() != data['source_sha256'] or any(sha(ROOT/p) != h for p,h in files.items()):
+    if source_hashes() != data['source_sha256'] or any(sha(ROOT/p) != h for p,h in files.items()):
         raise ValueError('Source/input changed during matched execution')
     translator_provenance.cache_clear()
     if native_provenance() != data['native'] or translator_provenance() != data['translator']:
         raise ValueError('Backend changed during matched execution')
     if {p:importlib.metadata.version(p) for p in data['packages']} != data['packages']:
         raise ValueError('Python package versions changed during matched execution')
-    summary,pairs = summarize(records)
-    if smoke:
+    summary,pairs = summarize_results(records)
+    if smoke and smoke_check is not None:
+        smoke_check(records)
+        if time.monotonic()-started > 60:
+            raise TimeoutError('Smoke exceeded its 60-second suite deadline')
+    if smoke and smoke_check is None:
         expected = {('acrobatics',2):[['10','20']],('acrobatics',8):[['10','20']],
                     ('doors',2):[['0','10']],('doors',8):[['10','10']],
                     ('zenotravel',1):[['24','24']],('zenotravel',16):[['24','24']]}
@@ -180,7 +186,7 @@ def run(selection,selection_path,smoke=False):
             raise ValueError('Matched smoke incomplete or exact utility mismatch')
         if time.monotonic()-started > 60:
             raise TimeoutError('Matched smoke exceeded its 60-second deadline')
-    report = dict(campaign=CAMPAIGN,version=VERSION,summary=summary,pairs=pairs,records=records,
+    report = dict(campaign=data['campaign'],version=data['version'],summary=summary,pairs=pairs,records=records,
                   wall_seconds=time.monotonic()-started)
     atomic_json(directory/'report.json',report)
     atomic_json(directory/'status.json',dict(state='finished'))

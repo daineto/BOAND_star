@@ -3567,3 +3567,37 @@ and after. No production code, campaign definitions or benchmark inputs changed;
 smoke/performance suites were not rerun for this diagnostic/docs-only work.
 Keep the measurements and defer a focused compact queued-evaluation candidate;
 no optimization or repeatable speedup is claimed. Roadmap/index links updated.
+
+
+### 2026-12-06 — Requested hmax variant pilot with the agreed budget sweep
+
+Parent `edba1e4`; requested experiment/instrumentation, not an optimization
+candidate or change of default heuristic. Keep the 28 primary seed-0 assignments;
+joint BOAND* compares Katz hmax, utility-sum and depth-two AND/OR (sum cutoff).
+Normalized budgets 1/4,1/2,1,2 times optimal classical reference, floor/deduplicate
+and retain zero. Zenotravel zero/unavailable-reference cases are explicit absolute
+0/1/2/4 controls. 110 queries/330 jobs, 600 whole/590 cooperative seconds,
+6,000,000 KB/job, four workers and hashseed 0. No repeated-algorithm factor,
+extra seeds or full 248-instance campaign is included.
+
+Shared executor hooks and optional worker heuristic flags reuse the independently
+replayed durable-checkpoint path. Defaults/historical campaign definitions and
+inputs are unchanged. New analysis rejects complete-front/cost disagreements and
+inconsistent partial incumbents; records effective depth, caches and checkpoint
+statistics scope. Automatic export follows successful execution. Keep requested
+campaign functionality after validation; single-run timings cannot establish
+repeatable superiority. Validation artifacts: `outputs/osfond-heuristic-pilot/`;
+method and final validation/launch details:
+`docs/studies/planner/osfond-heuristic-pilot.md`.
+
+
+Validation for this pilot: 325 tests pass without skips (59.822 s), ten targeted
+tests pass; journal before/after 14 cases/14 replays (13.69/13.53 s), existing
+OS/FOND baseline before/after 32 queries/40 replays (2.97/2.99 s). Original
+matched smoke after executor generalization: 12 complete jobs/six matching pairs,
+12 replays (2.03 s). New final smoke: 36 complete jobs/12 matching heuristic
+triples, 36 search-policy replays (8.21 s), automatic CSV/JSON export validated.
+Final manifest has exactly 330 jobs/110 distinct queries/28 unchanged primary
+assignments and the requested resource envelope. Keep as experiment support;
+no search algorithm or heuristic recurrence was modified. Launch follows the
+implementation commit with source fixed; results remain pending.

@@ -1,0 +1,1354 @@
+{
+  "schema_version": 1,
+  "campaign": "osfond_heuristic_pilot",
+  "version": "1",
+  "construction_path": "benchmarks/osfond/construction_pilot_v1/selection.json",
+  "construction_sha256": "3206035665e2af0168d5ad6e94b3d88c074ba020cd1112339d4f6ec37e8b520d",
+  "multipliers": [
+    "1/4",
+    "1/2",
+    "1",
+    "2"
+  ],
+  "rounding": "floor; retain zero; deduplicate exact budgets",
+  "control_budgets": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "instances": [
+    {
+      "domain": "acrobatics",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/instances/p1-seed0.pddl",
+      "problem_sha256": "8f84fd91d701ad0e3815f307175d795b9481211c332f3cdaaf81a46faed4c75c",
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 4
+        }
+      ]
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p5",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/acrobatics/instances/p5-seed0.pddl",
+      "problem_sha256": "4f0c513343cf2689169f0ff4d191a2f83981197fa30a2bc6da6cc55a6d42e5d8",
+      "initial_utility": 0,
+      "maximum_utility": 24,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 17,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 8
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 17
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 34
+        }
+      ]
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/instances/p1-seed0.pddl",
+      "problem_sha256": "385ac7695717611e2936758f05376f7e8d32482e8f5c3defb3583593a974ba7e",
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 8
+        }
+      ]
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p4",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/beam-walk/instances/p4-seed0.pddl",
+      "problem_sha256": "19491d8da5ae1b58560a8c642b2a651a2114ea31dc1e6c3dffe9aaec04b53787",
+      "initial_utility": 0,
+      "maximum_utility": 22,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 32,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 8
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 16
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 32
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 64
+        }
+      ]
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/instances/p1-seed0.pddl",
+      "problem_sha256": "1de1466433d5d6bee8e979034bb390ede91a01be9afc7f134112815d2f569d98",
+      "initial_utility": 30,
+      "maximum_utility": 91,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 5
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 10
+        }
+      ]
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p7",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/blocksworld/instances/p7-seed0.pddl",
+      "problem_sha256": "7c5d3699a944596be3c628c1e5403fd0f244c4b7886f1567d10e827ad386b6e2",
+      "initial_utility": 10,
+      "maximum_utility": 84,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 8
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 16
+        }
+      ]
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/instances/p1-seed0.pddl",
+      "problem_sha256": "88437c917eb9e25d5c8bbb4919654b1a5a4ed3472d28ae6c64447160b3ad3daf",
+      "initial_utility": 10,
+      "maximum_utility": 104,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 9
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 18
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 36
+        }
+      ]
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p6",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/chain-of-rooms/instances/p6-seed0.pddl",
+      "problem_sha256": "8ea1fa69ab5993cdcc2bea35e90713f82d5b9396bd6c191e27bd34a4341099f6",
+      "initial_utility": 14,
+      "maximum_utility": 630,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 118,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 29
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 59
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 118
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 236
+        }
+      ]
+    },
+    {
+      "domain": "doors",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/doors/instances/p1-seed0.pddl",
+      "problem_sha256": "9805f6fc97e9c1f7f6fdcb3a1682d6d23c6c232fa700cb612487f44a375b18f6",
+      "initial_utility": 0,
+      "maximum_utility": 10,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 4
+        }
+      ]
+    },
+    {
+      "domain": "doors",
+      "instance": "p8",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/doors/instances/p8-seed0.pddl",
+      "problem_sha256": "18ead428fcff7569f3509f04d5c0d13c6f8a84e816d6359acc2d81c3e49a4f6e",
+      "initial_utility": 2,
+      "maximum_utility": 12,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 9
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 18
+        }
+      ]
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/instances/p1-seed0.pddl",
+      "problem_sha256": "7454bc0b0da998cc4df728cd5ce3972c72cfb3ca2ad1a5b5958bdfec4e11bd34",
+      "initial_utility": 0,
+      "maximum_utility": 60,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 9
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 18
+        }
+      ]
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p9",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/earth-observation/instances/p9-seed0.pddl",
+      "problem_sha256": "65b8ed72e9f98cfb382f70687d7700e86e451d2f39df446a460915e2b26fff4d",
+      "initial_utility": 0,
+      "maximum_utility": 115,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 9
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 18
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 36
+        }
+      ]
+    },
+    {
+      "domain": "elevators",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p1-seed0.pddl",
+      "problem_sha256": "7886977bfc48df3c374aad2a1ef51517504830b0d75d3879faec40e1e4f73d2d",
+      "initial_utility": 0,
+      "maximum_utility": 33,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 13,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 3
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 6
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 13
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 26
+        }
+      ]
+    },
+    {
+      "domain": "elevators",
+      "instance": "p7",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/elevators/instances/p7-seed0.pddl",
+      "problem_sha256": "14a1a964b0b2a9dcb7a6a5a3ca57d62b4d2efbef60432d5d0e33cac9bb194a06",
+      "initial_utility": 0,
+      "maximum_utility": 63,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 22,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 5
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 11
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 22
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 44
+        }
+      ]
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/first-responders/instances/p1-seed0.pddl",
+      "problem_sha256": "790de655a56396b40bb2843bb976b515dd73bca1819cb53015f75bf3951cafca",
+      "initial_utility": 0,
+      "maximum_utility": 20,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 3
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 6
+        }
+      ]
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p6",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/first-responders/instances/p6-seed0.pddl",
+      "problem_sha256": "c5e66ea05f85bbd1a6c719567ab6c9ca7bc9ce7e6051eeb94d3aa5f229990300",
+      "initial_utility": 4,
+      "maximum_utility": 74,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 8
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 16
+        }
+      ]
+    },
+    {
+      "domain": "icylake",
+      "instance": "p01",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/icylake/instances/p01-seed0.pddl",
+      "problem_sha256": "ab5306b4b4101d1401b3af89339f0d35e949805156bc0cdbe6f1e7f68feab930",
+      "initial_utility": 0,
+      "maximum_utility": 11,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 8
+        }
+      ]
+    },
+    {
+      "domain": "icylake",
+      "instance": "p16",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/icylake/instances/p16-seed0.pddl",
+      "problem_sha256": "1852d1462c9864d98dd9692f82fe5395e977e74e91d492acf8bd68996311b885",
+      "initial_utility": 4,
+      "maximum_utility": 14,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 4
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 8
+        }
+      ]
+    },
+    {
+      "domain": "islands",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/islands/instances/p1-seed0.pddl",
+      "problem_sha256": "709057c015c1259d6854bdde0fdfa9990287e7d030cc2fb10ce4345f72f65002",
+      "initial_utility": 10,
+      "maximum_utility": 20,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x / 1/2x",
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 2
+        }
+      ]
+    },
+    {
+      "domain": "islands",
+      "instance": "p6",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/islands/instances/p6-seed0.pddl",
+      "problem_sha256": "dff55edc864633b40c7517da103ccc2070edcd020f6767ff0a07b9035457a25f",
+      "initial_utility": 10,
+      "maximum_utility": 24,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x / 1/2x",
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 2
+        }
+      ]
+    },
+    {
+      "domain": "miner",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/miner/instances/p1-seed0.pddl",
+      "problem_sha256": "758c7cc9ad8bb480e597cfff81d6f35376cc89f0e2001c6aade6045da2603de0",
+      "initial_utility": 14,
+      "maximum_utility": 39,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 5
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 10
+        }
+      ]
+    },
+    {
+      "domain": "miner",
+      "instance": "p10",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/miner/instances/p10-seed0.pddl",
+      "problem_sha256": "e7c83c80335fce92db84b08af17657102454e5713b54617612b3084b895fa169",
+      "initial_utility": 10,
+      "maximum_utility": 105,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 3
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 7
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 14
+        }
+      ]
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld/instances/p1-seed0.pddl",
+      "problem_sha256": "7a64633f30f15945ca91693127f535b9633563132651bf11cee48478f4fde102",
+      "initial_utility": 5,
+      "maximum_utility": 15,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 5
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 10
+        }
+      ]
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p8",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld/instances/p8-seed0.pddl",
+      "problem_sha256": "ecbfc0efa6391673e3cdd9d8ada3e826c83c81d55b5130e02cc9257b3adee522",
+      "initial_utility": 5,
+      "maximum_utility": 19,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 4
+        }
+      ]
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/instances/p1-seed0.pddl",
+      "problem_sha256": "069a5376e8afc5460b248c588f6f1e4e31c4fc3bffd992904c768a29002d0a3a",
+      "initial_utility": 0,
+      "maximum_utility": 10,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 3
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 6
+        }
+      ]
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p38",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/tireworld-truck/instances/p38-seed0.pddl",
+      "problem_sha256": "a16c59b6bf70a960978b2e33c1ef802633a93ec4880de5a3a42cf5c1158c580f",
+      "initial_utility": 0,
+      "maximum_utility": 19,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "1/4x",
+          "levels": [
+            "1/4x"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "1/2x",
+          "levels": [
+            "1/2x"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "1x",
+          "levels": [
+            "1x"
+          ],
+          "budget": 5
+        },
+        {
+          "level": "2x",
+          "levels": [
+            "2x"
+          ],
+          "budget": 10
+        }
+      ]
+    },
+    {
+      "domain": "zenotravel",
+      "instance": "p1",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/domain-3e0a595c88de9b35.pddl",
+      "domain_sha256": "3e0a595c88de9b35d31601dab0c0651633370cbce6d6d892f112d98bc9ad5ba0",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/instances/p1-seed0.pddl",
+      "problem_sha256": "b4e69b909eaaac3c3840b1009aec78963e34a55cd94cfbd6104685f670255a0b",
+      "initial_utility": 20,
+      "maximum_utility": 31,
+      "source_selection_role": "smallest",
+      "reference": {
+        "kind": "zero-control",
+        "cost": 0,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "absolute-0",
+          "levels": [
+            "absolute-0"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "absolute-1",
+          "levels": [
+            "absolute-1"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "absolute-2",
+          "levels": [
+            "absolute-2"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "absolute-4",
+          "levels": [
+            "absolute-4"
+          ],
+          "budget": 4
+        }
+      ]
+    },
+    {
+      "domain": "zenotravel",
+      "instance": "p8",
+      "seed": 0,
+      "domain_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/domain-598e4342741cf0c4.pddl",
+      "domain_sha256": "598e4342741cf0c4cac9601e29d5d355c905859e85b12394bc4540d3fbf230a5",
+      "problem_path": "benchmarks/osfond/construction_pilot_v1/zenotravel/instances/p8-seed0.pddl",
+      "problem_sha256": "c85b76d33e1eb5623f95772a1f03974d3cb4a94cad1573f8f7060c63d1081802",
+      "initial_utility": 2,
+      "maximum_utility": 79,
+      "source_selection_role": "upper-median",
+      "reference": {
+        "kind": "unresolved-control",
+        "cost": null,
+        "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+        "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297"
+      },
+      "budgets": [
+        {
+          "level": "absolute-0",
+          "levels": [
+            "absolute-0"
+          ],
+          "budget": 0
+        },
+        {
+          "level": "absolute-1",
+          "levels": [
+            "absolute-1"
+          ],
+          "budget": 1
+        },
+        {
+          "level": "absolute-2",
+          "levels": [
+            "absolute-2"
+          ],
+          "budget": 2
+        },
+        {
+          "level": "absolute-4",
+          "levels": [
+            "absolute-4"
+          ],
+          "budget": 4
+        }
+      ]
+    }
+  ]
+}

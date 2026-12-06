@@ -21,6 +21,7 @@ def main(argv=None):
     parser.add_argument('problem', type=Path)
     parser.add_argument('--budget', type=Fraction, required=True)
     parser.add_argument('--algorithm', choices=('joint','repeated'), required=True)
+    parser.add_argument('--heuristic', choices=('hmax','utility-sum','andor'), default='hmax')
     parser.add_argument('--cooperative-seconds', type=float, default=590)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
@@ -79,7 +80,7 @@ def main(argv=None):
             if not final:
                 checkpoint_seconds += time.monotonic()-tick
         solve = search if args.algorithm == 'joint' else repeated_constrained_search
-        result = solve(task,RobustQuery(args.budget),heuristic='hmax',
+        result = solve(task,RobustQuery(args.budget),heuristic=args.heuristic,
                        timeout=max(0,args.cooperative_seconds-(time.monotonic()-started)),
                        checkpoint=save)
         save(result,True)

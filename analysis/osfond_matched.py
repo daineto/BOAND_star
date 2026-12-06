@@ -52,15 +52,15 @@ def summarize(records):
     return summary,pairs
 
 
-def validate_record(result,algorithm,budget):
+def validate_record(result,algorithm,budget,heuristic='katz-keyder-hmax-v1'):
     if not result.get('answers'):
         if result.get('complete'):
             raise ValueError('A complete OS query must contain its feasible stop policy')
         return
     if result.get('algorithm') != ALGORITHM_VERSIONS[algorithm] or result.get('budget') != str(budget):
         raise ValueError('Algorithm/budget provenance mismatch')
-    if result.get('heuristic') != 'katz-keyder-hmax-v1':
-        raise ValueError('Matched pilot requires published Katz hmax')
+    if result.get('heuristic') != heuristic:
+        raise ValueError('Heuristic provenance mismatch')
     for answer in result['answers']:
         if not answer.get('replayed') or Fraction(answer['c_max']) > budget:
             raise ValueError('Invalid or over-budget policy checkpoint')
