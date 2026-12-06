@@ -3674,3 +3674,40 @@ output directory. Reference stage remains running; no final normalized coverage
 or completed full-suite freeze is asserted yet. Source/inputs stay fixed; final
 freeze is automatic after reference statuses and integrity checks. No OS planner
 comparison is running.
+
+### 2026-12-06 — Full-suite recovery and requested LM-cut references
+
+The full build at `618767c` interrupted after a reference worker received SIGKILL
+(-9), not a proven planning infeasibility or identified numerical error. Cause
+unconfirmed; substantial concurrent Java memory use was observed. Preserve all
+248 construction audits and 38 certified costs (27 pilot +11 new). User requested
+LM-cut instead of hmax for remaining classical references. Version full build
+as definition 2, source/utility construction unchanged: native LM-cut, same A*
+with reopening, same optimal-cost objective and independent replay. Preserve
+legacy hmax proof/source provenance and pinned backend checks.
+
+Add verified stopped-run artifact recovery, two-worker execution override within
+the existing cap, and explicit unresolved external-kill status. No unproved cost
+becomes a normalized reference. Only 210 missing references need execute; prior
+runs remain intact. This is reference-generation/infrastructure functionality,
+not an OS heuristic optimization or timing comparison. An initial journal before
+smoke missed its 60-second suite deadline under server load; its fixed-source
+repeat passes 14 cases/14 replays in 49.84 seconds. OS/FOND before smoke passes
+32 queries/40 replays in 7.30 seconds. No selections/expectations/limits were
+changed to hide that failed attempt. Raw recovery validation:
+`outputs/osfond-full-suite/recovery/`; details:
+`docs/studies/planner/osfond-full-suite.md`.
+
+Recovery validation: 334 tests pass, no skips (58.552 s), and 37 affected tests
+pass (0.962 s), including native LM-cut versus independent BFS/replay on 25 small
+tasks, A* reopening with an admissible inconsistent heuristic, SIGKILL remaining
+unresolved and 248/38 artifact recovery. Fresh LM-cut smoke passes six jobs with
+exact costs 2/5/0 (1.58 s). Zero-new-job recovered smoke freezes three templates
+and certificates successfully (0.66 s); a duplicate-identity staging failure in
+its first attempt was fixed and preserved as evidence. After journal smoke:
+14 cases/14 replays, 13.99 s; after OS/FOND baseline: 32 queries/40 replays, 4.86 s.
+An optional slow sandbox full-test attempt was interrupted for the successful
+host rerun; it is not a passed result. Final dry run confirms 210 reference jobs,
+LM-cut, two workers, 248 reused constructions/38 certified costs and source
+integrity. Keep the requested reference/infrastructure change; no reference-cost,
+utility, budget or OS planner semantics were changed, and no timing win is claimed.

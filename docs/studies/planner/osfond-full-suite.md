@@ -107,3 +107,61 @@ selection manifest and file inventory. The controller's final report and
 `python -m campaigns.osfond_full_suite.run --validate` distinguish a completed
 freeze from this running build. Raw constructed payloads are already durable in
 each task's `construction/payload/` directory within the run.
+
+## Interrupted reference stage and LM-cut recovery (definition 2)
+
+The first controller stopped after Blocksworld p14's reference process received
+SIGKILL, exit -9 after 121.10 seconds, with recorded peak child RSS 4,141,604 KB.
+No planner remained running when the user checked. The signal does not establish
+an out-of-memory cause; concurrent server Java processes occupied about 10 GB
+when inspected, so memory pressure is plausible. All 248 construction audits and
+11 newly certified references survived, giving 38 certified costs with the pilot
+reuses. The old interrupted run is preserved without rewriting its status.
+
+The user asked why reference generation was using hmax instead of LM-cut.
+Definition 2 selects the existing pinned native LM-cut for unfinished classical
+references, with identical all-outcome problems, unit costs, A*, hard goals and
+plan replay. A* explicitly reopens improved g-values; an inconsistent admissible
+heuristic is supported. Existing certified hmax optima remain mathematically
+valid. The known legacy reference worker hash is retained as explicit proof
+provenance; search/compiler/replay implementation and backend checks remain.
+No OS/FOND bound or heuristic comparison default is changed.
+
+Definition 2 additionally imports verified artifacts from stopped runs and
+records an externally killed reference as unresolved, never unsolvable. It
+retains errors for actual worker/numerical failures. The recovery uses two
+workers to leave room for other server processes; job memory and time limits
+remain unchanged. Source collection and utility/budget construction are still
+version 1. Recovery reuses all 248 constructions and 38 certified costs and
+schedules only 210 remaining references. Cached and recovered files are checked
+again at completion. Frozen reference records preserve per-certificate heuristic
+provenance, so hmax reuses and new LM-cut proofs remain distinguishable.
+
+A first recovery smoke exposed duplicate identity fields when serializing reused
+reference entries; no collection was published. That staging-only issue was fixed
+by preserving identity once. The failed smoke and raw traceback remain under
+`outputs/osfond-full-suite/recovery/smoke-recovered.log` and its run directory.
+Further validation and the restarted execution are recorded below.
+
+Recovery validation: all 334 tests pass without skips (58.552 seconds) in
+`outputs/osfond-full-suite/recovery/tests-host.log`; 37 affected compiler/native/
+reference/construction tests also pass (0.962 seconds). A slower optional sandbox
+regression rerun was interrupted during filesystem provenance checks, before the
+successful host rerun; it is not counted as a passed suite. Native LM-cut matches
+independent shortest-path costs on 25 tiny generated tasks and plans replay.
+A separate inconsistent-admissible heuristic test verifies an actual state
+reopening and optimal cost. External SIGKILL classification is tested without
+claiming memory exhaustion or unsolvability.
+
+Fresh two-worker LM-cut smoke: six jobs, exact costs 2/5/0, 1.58 seconds, at
+`runs/osfond_full_suite/2026-12-06T19-56-40Z-smoke-eb0e3782/`.
+Recovered smoke: zero new jobs, three reused constructions and three certified
+costs, with a new validated freeze in 0.66 seconds, at
+`runs/osfond_full_suite/2026-12-06T19-59-34Z-smoke-a7f62b11/`.
+After journal smoke passes 14 cases/14 replays in 13.99 seconds at
+`runs/journal_development/2026-12-06T20-02-48Z-smoke-ca9fb023/`;
+after OS/FOND baseline smoke passes 32 queries/40 replays in 4.86 seconds at
+`runs/osfond_icaps2027/2026-12-06T20-03-00Z-smoke-06055955/`.
+Final dry run verifies exactly 210 LM-cut reference jobs, two workers, 248 verified
+recovered constructions, 38 certified costs and unchanged source hashes. No
+constructed tasks or original source files were regenerated or altered.

@@ -7,7 +7,7 @@ import re
 import zipfile
 from campaigns.osfond_reference_pilot.freeze import audit
 from planner.reference_pddl import prepare
-from .campaign import ARCHIVE_SHA256,SOURCE_DATASET,CAMPAIGN,VERSION
+from .campaign import ARCHIVE_SHA256,SOURCE_DATASET,CAMPAIGN,SOURCE_VERSION as VERSION
 ROOT = Path(__file__).resolve().parents[2]
 
 

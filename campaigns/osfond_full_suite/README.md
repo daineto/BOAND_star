@@ -1,4 +1,4 @@
-# Full OS/FOND suite construction, definition 1
+# Full OS/FOND suite construction
 
 This user-authorized build constructs all **248 numbered original FOND tasks**:
 218 from `fond-domains-orig.zip` and 30 Icylake files from the preserved BOAND*
@@ -33,8 +33,8 @@ costs. Reuse 27 pilot optima only after checking prepared input hashes, replay/
 optimality flags, cached artifact/report hashes, search/compiler/replay code and
 pinned native/translator identity. Cache provenance is part of each anchor.
 There are initially 248 construction jobs plus 221 new reference jobs, **469
-bounded jobs**, not an OS planner comparison. Every new reference uses native
-hmax A* with independent original-goal plan replay. No robust-policy searches,
+bounded jobs**, not an OS planner comparison. Definition 1 used native hmax A*; current definition 2 uses native LM-cut A*,
+both with independent original-goal plan replay. No robust-policy searches,
 heuristic factorial, utility sensitivity or OS search campaign is included.
 
 ## Resources, guards and freeze
@@ -77,3 +77,36 @@ an ignored three-task collection inside its run. Six jobs, 30 seconds whole/25
 cooperative, four workers, same memory and 60-second suite deadline. It does not
 publish to the full-suite target. The long controller may run detached; its PID,
 source revision and log must be recorded so it survives VPN/SSH disconnects.
+
+## Definition 2: LM-cut reference searches and verified recovery
+
+Definition 2 keeps source collection version 1 and the construction/budget rules
+unchanged. Following the user's request, unfinished classical references now use
+native LM-cut with the same A* engine, unit costs, goal test and independent plan
+replay. A* reopens on cheaper g-values, so consistency is not assumed. Legacy
+worker calls still default to hmax; this option is restricted to deterministic
+references. Certified hmax optima remain valid anchors and retain their original
+heuristic/worker provenance. The source/compiler/search/replay and pinned backend
+checks still apply; the known legacy hmax worker hash is explicitly compatible.
+
+The first full build stopped after a worker received SIGKILL (-9). Its cause is
+not certified as out-of-memory. Definition 2 records such a worker as
+`unresolved-external-kill` instead of inferring unsolvability or stopping the entire
+build. Other execution or numerical errors still interrupt it. Use fewer workers
+when other server processes consume memory; the recovery uses two rather than
+four, retaining 6,000,000 KB/job and the same whole/cooperative deadlines.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.run \
+  --workers 2 --recover-from runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1
+```
+
+Recovery requires a stopped run, matching frozen inputs, unchanged planning/
+construction/replay code (with the explicit legacy-worker compatibility above),
+matching backend/packages and valid artifact hashes. It imports the 248 audited
+constructions and 11 new certified optima from the interrupted run, plus the 27
+pilot optima. Only the remaining 210 references run afresh. Recovery artifacts
+are included in the new run's input-integrity guards. Prior raw run/status records
+remain intact. Progress counts new jobs and reports recovered constructions
+separately. Smoke recovery can freeze a new ignored smoke collection entirely
+from a completed three-task smoke, verifying that no searches are repeated.
