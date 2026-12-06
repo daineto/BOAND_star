@@ -1,0 +1,270 @@
+{
+  "domain": "elevators",
+  "instance": "p10",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "elevators/domain.pddl",
+    "problem_member": "elevators/p10.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 17,
+  "structural_sha256": "5f0b3e2041063a6778246a7806d73333b421e0213f4281e9d855f70979f3c4c7",
+  "features": {
+    "oneof": 2,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "go-up_detdup_0",
+        "original_action": "go-up",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "in",
+            "?e",
+            "?nf"
+          ],
+          [
+            "not",
+            [
+              "in",
+              "?e",
+              "?f"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "go-down_detdup_0",
+        "original_action": "go-down",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "in",
+            "?e",
+            "?nf"
+          ],
+          [
+            "not",
+            [
+              "in",
+              "?e",
+              "?f"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "step-in_detdup_0",
+        "original_action": "step-in",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "inside",
+            "?e"
+          ],
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "step-out_detdup_0",
+        "original_action": "step-out",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "at",
+            "?f",
+            "?p"
+          ],
+          [
+            "not",
+            [
+              "inside",
+              "?e"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-left-gate_detdup_0",
+        "original_action": "move-left-gate",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ],
+          [
+            "at",
+            "?f",
+            "?np"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-left-gate_detdup_1",
+        "original_action": "move-left-gate",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ],
+          [
+            "at",
+            "f1",
+            "p1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-left-nogate_detdup_0",
+        "original_action": "move-left-nogate",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ],
+          [
+            "at",
+            "?f",
+            "?np"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-right-gate_detdup_0",
+        "original_action": "move-right-gate",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ],
+          [
+            "at",
+            "?f",
+            "?np"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-right-gate_detdup_1",
+        "original_action": "move-right-gate",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ],
+          [
+            "at",
+            "f1",
+            "p1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-right-nogate_detdup_0",
+        "original_action": "move-right-nogate",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?f",
+              "?p"
+            ]
+          ],
+          [
+            "at",
+            "?f",
+            "?np"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "collect_detdup_0",
+        "original_action": "collect",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "have",
+            "?c"
+          ],
+          [
+            "not",
+            [
+              "coin-at",
+              "?c",
+              "?f",
+              "?p"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/elevators/domain.pddl",
+  "domain_sha256": "4aa1b697eada90a26ba42f2348195c763234e72dc9c4145bd6442cf298cfb7ef",
+  "problem_path": "benchmarks/osfond/reference_full_v1/elevators/instances/p10.pddl",
+  "problem_sha256": "3c6cc9d0f0033684f65346e019641b9b91e4cd58081ed7c18cfe601cf499701d",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/elevators/reference/domain-6cbb2569c53801f4.pddl",
+  "reference_domain_sha256": "6cbb2569c53801f4e16a9efd3b8a077749dd6743297eb85c94e40e0a9770300a",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/elevators/reference/instances/p10.pddl",
+  "reference_problem_sha256": "0b9232e57a89dd95779151ce052d0815aa3c12e74e99168f4962f8f4d8796665"
+}

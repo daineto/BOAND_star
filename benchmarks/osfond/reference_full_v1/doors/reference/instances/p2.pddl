@@ -1,0 +1,1 @@
+(define (problem doors-0) (:domain doors) (:objects l1 - location l2 - location l3 - location l4 - location d2 - door d3 - door d4 - door) (:init (player-at l1) (initial-location l1) (open d2) (open d3) (open d4) (door-in d2 l2) (door-in d3 l3) (door-in d4 l4) (door-out d2 l1) (door-out d3 l2) (door-out d4 l3) (final-location l4)) (:goal (player-at l4)))

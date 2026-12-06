@@ -1,0 +1,333 @@
+{
+  "domain": "blocksworld",
+  "instance": "p7",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "blocksworld/domain.pddl",
+    "problem_member": "blocksworld/p7.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 5,
+  "structural_sha256": "4d4dc8733a2e07ebb6a8b95c251ff20c954a36249d706ec638f8831187d56606",
+  "features": {
+    "oneof": 5,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "pick-up_detdup_0",
+        "original_action": "pick-up",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "holding",
+            "?b1"
+          ],
+          [
+            "clear",
+            "?b2"
+          ],
+          [
+            "not",
+            [
+              "emptyhand"
+            ]
+          ],
+          [
+            "not",
+            [
+              "clear",
+              "?b1"
+            ]
+          ],
+          [
+            "not",
+            [
+              "on",
+              "?b1",
+              "?b2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-up_detdup_1",
+        "original_action": "pick-up",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "clear",
+            "?b2"
+          ],
+          [
+            "on-table",
+            "?b1"
+          ],
+          [
+            "not",
+            [
+              "on",
+              "?b1",
+              "?b2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-up-from-table_detdup_0",
+        "original_action": "pick-up-from-table",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "pick-up-from-table_detdup_1",
+        "original_action": "pick-up-from-table",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "holding",
+            "?b"
+          ],
+          [
+            "not",
+            [
+              "emptyhand"
+            ]
+          ],
+          [
+            "not",
+            [
+              "on-table",
+              "?b"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "put-on-block_detdup_0",
+        "original_action": "put-on-block",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "on",
+            "?b1",
+            "?b2"
+          ],
+          [
+            "emptyhand"
+          ],
+          [
+            "clear",
+            "?b1"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?b1"
+            ]
+          ],
+          [
+            "not",
+            [
+              "clear",
+              "?b2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "put-on-block_detdup_1",
+        "original_action": "put-on-block",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "on-table",
+            "?b1"
+          ],
+          [
+            "emptyhand"
+          ],
+          [
+            "clear",
+            "?b1"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?b1"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "put-down_detdup_0",
+        "original_action": "put-down",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "on-table",
+            "?b"
+          ],
+          [
+            "emptyhand"
+          ],
+          [
+            "clear",
+            "?b"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?b"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-tower_detdup_0",
+        "original_action": "pick-tower",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "pick-tower_detdup_1",
+        "original_action": "pick-tower",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "holding",
+            "?b2"
+          ],
+          [
+            "clear",
+            "?b3"
+          ],
+          [
+            "not",
+            [
+              "emptyhand"
+            ]
+          ],
+          [
+            "not",
+            [
+              "on",
+              "?b2",
+              "?b3"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "put-tower-on-block_detdup_0",
+        "original_action": "put-tower-on-block",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "on",
+            "?b2",
+            "?b3"
+          ],
+          [
+            "emptyhand"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?b2"
+            ]
+          ],
+          [
+            "not",
+            [
+              "clear",
+              "?b3"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "put-tower-on-block_detdup_1",
+        "original_action": "put-tower-on-block",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "on-table",
+            "?b2"
+          ],
+          [
+            "emptyhand"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?b2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "put-tower-down_detdup_0",
+        "original_action": "put-tower-down",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "on-table",
+            "?b2"
+          ],
+          [
+            "emptyhand"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?b2"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 1,
+    "inequality_predicate": "reference_distinct"
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/blocksworld/domain.pddl",
+  "domain_sha256": "7e449016387b4f1ffbc93673f0f834c0282927ad39d5120d4843d060bf281a39",
+  "problem_path": "benchmarks/osfond/reference_full_v1/blocksworld/instances/p7.pddl",
+  "problem_sha256": "52e6e6ae85829f02088d7c57fd3af1706a1d94ff0a900d21c2cda00a4888e6bf",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/blocksworld/reference/domain-e59cd5ed21773d3c.pddl",
+  "reference_domain_sha256": "e59cd5ed21773d3c71a29606b3607939b5bc46a1bec62e40e0e1dc4a28940c72",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/blocksworld/reference/instances/p7.pddl",
+  "reference_problem_sha256": "dc3511cb6e17c3d4c8b113f298a7bc67dc81f779bbc9dadf0df36e59cda6eb3d"
+}

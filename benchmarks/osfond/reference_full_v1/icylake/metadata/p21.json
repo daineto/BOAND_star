@@ -1,0 +1,420 @@
+{
+  "domain": "icylake",
+  "instance": "p21",
+  "origin": {
+    "domain_path": "benchmarks/icaps2025/frozenlake/domain.pddl",
+    "problem_path": "benchmarks/icaps2025/frozenlake/p21.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 60,
+  "structural_sha256": "3203ddf6c15fe425c6163f6349a9709b4f83afda6f28c12550ce78c7043d8309",
+  "features": {
+    "oneof": 8,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "left_detdup_0",
+        "original_action": "left",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "left_detdup_1",
+        "original_action": "left",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "left-to-wall_detdup_0",
+        "original_action": "left-to-wall",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "left-to-pit_detdup_0",
+        "original_action": "left-to-pit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "left-to-pit_detdup_1",
+        "original_action": "left-to-pit",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?p"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "right_detdup_0",
+        "original_action": "right",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "right_detdup_1",
+        "original_action": "right",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "right-to-wall_detdup_0",
+        "original_action": "right-to-wall",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "right-to-pit_detdup_0",
+        "original_action": "right-to-pit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "right-to-pit_detdup_1",
+        "original_action": "right-to-pit",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?p"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "down_detdup_0",
+        "original_action": "down",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "down_detdup_1",
+        "original_action": "down",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "down-to-wall_detdup_0",
+        "original_action": "down-to-wall",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "down-to-pit_detdup_0",
+        "original_action": "down-to-pit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "down-to-pit_detdup_1",
+        "original_action": "down-to-pit",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?p"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "up_detdup_0",
+        "original_action": "up",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "up_detdup_1",
+        "original_action": "up",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "up-to-wall_detdup_0",
+        "original_action": "up-to-wall",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "up-to-pit_detdup_0",
+        "original_action": "up-to-pit",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?dst1"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "up-to-pit_detdup_1",
+        "original_action": "up-to-pit",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at",
+              "?src"
+            ]
+          ],
+          [
+            "at",
+            "?p"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/icylake/domain.pddl",
+  "domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+  "problem_path": "benchmarks/osfond/reference_full_v1/icylake/instances/p21.pddl",
+  "problem_sha256": "c04a3f2ecaa3e82d1b63b23af1a759d76116c444f1e3332886c03920801dcdd7",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/icylake/reference/domain-78c78d445722d0c6.pddl",
+  "reference_domain_sha256": "78c78d445722d0c6042a9edb9b4b47d30134e1bf9672558987c5b4108893a4ed",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/icylake/reference/instances/p21.pddl",
+  "reference_problem_sha256": "b0a8563eca801632740e8711d2ede19bb43831aca0f45c536c3348a55bc6e395"
+}

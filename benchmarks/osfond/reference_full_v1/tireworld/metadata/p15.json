@@ -1,0 +1,147 @@
+{
+  "domain": "tireworld",
+  "instance": "p15",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "tireworld/domain.pddl",
+    "problem_member": "tireworld/p15.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 45,
+  "structural_sha256": "55fd6340db15de49cc310e683ec3edb9a7d4a52e4f138d0ce7343119140f3b42",
+  "features": {
+    "oneof": 2,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "move-car_detdup_0",
+        "original_action": "move-car",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "vehicle-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "vehicle-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car_detdup_1",
+        "original_action": "move-car",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "vehicle-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "vehicle-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car_detdup_2",
+        "original_action": "move-car",
+        "outcome_index": 2,
+        "effect": [
+          "and",
+          [
+            "vehicle-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "vehicle-at",
+              "?from"
+            ]
+          ],
+          [
+            "not",
+            [
+              "not-flattire"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "loadtire_detdup_0",
+        "original_action": "loadtire",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "hasspare"
+          ],
+          [
+            "not",
+            [
+              "spare-in",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "changetire_detdup_0",
+        "original_action": "changetire",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "changetire_detdup_1",
+        "original_action": "changetire",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "hasspare"
+            ]
+          ],
+          [
+            "not-flattire"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/tireworld/domain.pddl",
+  "domain_sha256": "06132df7a7e79ce685a8c0f36c501fb92b6eab9ac8c8e4c2dade917cd0211ddf",
+  "problem_path": "benchmarks/osfond/reference_full_v1/tireworld/instances/p15.pddl",
+  "problem_sha256": "989afb1e2a0df11760868367685468221452e0e1c7b235c2571d926c4aef9224",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/tireworld/reference/domain-93297da350220450.pddl",
+  "reference_domain_sha256": "93297da350220450f285b159abefb436918a6a1e4d537abd305873fe9eaadbd1",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/tireworld/reference/instances/p15.pddl",
+  "reference_problem_sha256": "dec1b3cd854078b2b8fd828487b3e40b2a4e1667d687fdde7c971d2aa395f360"
+}

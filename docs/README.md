@@ -30,6 +30,7 @@ that justify particular claims.
 - [OS/FOND reference-cost pilot](studies/planner/osfond-reference-pilot.md): original-task audit and reference-cost calibration before rebuilding the scientific collection.
 - [OS/FOND construction pilot](studies/planner/osfond-construction-pilot.md): Katz-style utility assignments, fixed budget calibration and limited utility sensitivity.
 - [OS/FOND matched pilot](studies/planner/osfond-matched-pilot.md): fixed joint/repeated comparison on the 28-task construction pilot with longer limits and durable policy checkpoints.
+- [Full OS/FOND suite construction](studies/planner/osfond-full-suite.md): all 248 original tasks, uniform utilities, certified reference costs and agreed budget sweep.
 - [OS/FOND hmax variant pilot](studies/planner/osfond-heuristic-pilot.md): Katz, utility-sum and combined AND/OR comparison using the agreed tighter budget sweep.
 - [Historical OS/FOND bounds](studies/planner/osfond-bound-comparison.md): direct comparison of archived bounds with current pilot budgets on structurally matched tasks.
 - [OS/FOND memory diagnostics](studies/planner/osfond-memory-diagnostics.md): sampled frontier storage and a compact queued-evaluation candidate.

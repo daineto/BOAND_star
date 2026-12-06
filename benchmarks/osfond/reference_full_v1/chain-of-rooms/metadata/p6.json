@@ -1,0 +1,141 @@
+{
+  "domain": "chain-of-rooms",
+  "instance": "p6",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "chain-of-rooms/domain.pddl",
+    "problem_member": "chain-of-rooms/p6.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 60,
+  "structural_sha256": "6087865167aad2024679d0b5bbf632c92343ae02ac363f6c48018c4056b1fb06",
+  "features": {
+    "oneof": 1,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "move_left_right_detdup_0",
+        "original_action": "move_left_right",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "agent_position",
+              "?rl"
+            ]
+          ],
+          [
+            "agent_position",
+            "?rr"
+          ],
+          [
+            "visited",
+            "?rr"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move_right_left_detdup_0",
+        "original_action": "move_right_left",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "agent_position",
+              "?rr"
+            ]
+          ],
+          [
+            "agent_position",
+            "?rl"
+          ],
+          [
+            "visited",
+            "?rl"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "turn_light_on_detdup_0",
+        "original_action": "turn_light_on",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "light_on",
+            "?r"
+          ],
+          [
+            "not",
+            [
+              "light_off",
+              "?r"
+            ]
+          ],
+          [
+            "door_unlocked",
+            "?r"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "turn_light_on_detdup_1",
+        "original_action": "turn_light_on",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "light_on",
+            "?r"
+          ],
+          [
+            "not",
+            [
+              "light_off",
+              "?r"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "unlock_door_detdup_0",
+        "original_action": "unlock_door",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "door_unlocked",
+            "?r"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/chain-of-rooms/domain.pddl",
+  "domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+  "problem_path": "benchmarks/osfond/reference_full_v1/chain-of-rooms/instances/p6.pddl",
+  "problem_sha256": "31741a4f031d58c2516ed2f97d9d3d43f6eb30e303c71ebcc4034e244ea1c12d",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/chain-of-rooms/reference/domain-abac02bf58ee1166.pddl",
+  "reference_domain_sha256": "abac02bf58ee1166fbfcdd654093b834a983137c7a7806ca353ae37031f4ad4e",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/chain-of-rooms/reference/instances/p6.pddl",
+  "reference_problem_sha256": "25452f78464c097af3a90f709725cb6f0df5f14680f4c94b17bfa0fb6268092a"
+}

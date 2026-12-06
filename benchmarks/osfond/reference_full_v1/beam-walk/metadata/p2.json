@@ -1,0 +1,115 @@
+{
+  "domain": "beam-walk",
+  "instance": "p2",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "beam-walk/domain.pddl",
+    "problem_member": "beam-walk/p2.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 8,
+  "structural_sha256": "8d23cf7e75d3e9fb9ae159904353f6e89ce71816a7a57d199d83fd930c291abf",
+  "features": {
+    "oneof": 1,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "walk-on-beam_detdup_0",
+        "original_action": "walk-on-beam",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "walk-on-beam_detdup_1",
+        "original_action": "walk-on-beam",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "up"
+            ]
+          ],
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "walk_detdup_0",
+        "original_action": "walk",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "position",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "position",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "climb_detdup_0",
+        "original_action": "climb",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "up"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/beam-walk/domain.pddl",
+  "domain_sha256": "7822d52ac32c969bbd1e280cfb7490a0e989e7eb0eed4e6532617b1ffef1710b",
+  "problem_path": "benchmarks/osfond/reference_full_v1/beam-walk/instances/p2.pddl",
+  "problem_sha256": "4752c6389643947ae25e2f3d753bcecdaba08ad8dd45c1a75c35b9964e3f4d55",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/beam-walk/reference/domain-9bcc59451f8e22c0.pddl",
+  "reference_domain_sha256": "9bcc59451f8e22c0b53a8985765d86617f0e407fa466ce9c66e5bd3b6f3621fc",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/beam-walk/reference/instances/p2.pddl",
+  "reference_problem_sha256": "8cec829f0040af73cfa88b79a53400485064287c1c21dd73fdb8a8b6dc5d6c7b"
+}

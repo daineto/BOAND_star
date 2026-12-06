@@ -1,0 +1,348 @@
+{
+  "domain": "zenotravel",
+  "instance": "p11",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "zenotravel/domain.pddl",
+    "problem_member": "zenotravel/p11.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 37,
+  "structural_sha256": "b3d324acd23721df194a66894779099510f5ec557d6fe072862c04d4b2be7be6",
+  "features": {
+    "oneof": 5,
+    "forall": 2,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "start-boarding_detdup_0",
+        "original_action": "start-boarding",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at-person",
+              "?p",
+              "?c"
+            ]
+          ],
+          [
+            "not",
+            [
+              "not-boarding",
+              "?p"
+            ]
+          ],
+          [
+            "boarding",
+            "?p",
+            "?a"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "complete-boarding_detdup_0",
+        "original_action": "complete-boarding",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "complete-boarding_detdup_1",
+        "original_action": "complete-boarding",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "boarding",
+              "?p",
+              "?a"
+            ]
+          ],
+          [
+            "in",
+            "?p",
+            "?a"
+          ],
+          [
+            "not-boarding",
+            "?p"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "start-debarking_detdup_0",
+        "original_action": "start-debarking",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "in",
+              "?p",
+              "?a"
+            ]
+          ],
+          [
+            "not",
+            [
+              "not-debarking",
+              "?p"
+            ]
+          ],
+          [
+            "debarking",
+            "?p",
+            "?a"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "complete-debarking_detdup_0",
+        "original_action": "complete-debarking",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "complete-debarking_detdup_1",
+        "original_action": "complete-debarking",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "debarking",
+              "?p",
+              "?a"
+            ]
+          ],
+          [
+            "at-person",
+            "?p",
+            "?c"
+          ],
+          [
+            "not-debarking",
+            "?p"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "start-flying_detdup_0",
+        "original_action": "start-flying",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at-aircraft",
+              "?a",
+              "?c1"
+            ]
+          ],
+          [
+            "flying",
+            "?a",
+            "?c2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "complete-flying_detdup_0",
+        "original_action": "complete-flying",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "complete-flying_detdup_1",
+        "original_action": "complete-flying",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "flying",
+              "?a",
+              "?c2"
+            ]
+          ],
+          [
+            "at-aircraft",
+            "?a",
+            "?c2"
+          ],
+          [
+            "not",
+            [
+              "fuel-level",
+              "?a",
+              "?l1"
+            ]
+          ],
+          [
+            "fuel-level",
+            "?a",
+            "?l2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "start-zooming_detdup_0",
+        "original_action": "start-zooming",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "at-aircraft",
+              "?a",
+              "?c1"
+            ]
+          ],
+          [
+            "zooming",
+            "?a",
+            "?c2"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "complete-zooming_detdup_0",
+        "original_action": "complete-zooming",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "complete-zooming_detdup_1",
+        "original_action": "complete-zooming",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "zooming",
+              "?a",
+              "?c2"
+            ]
+          ],
+          [
+            "at-aircraft",
+            "?a",
+            "?c2"
+          ],
+          [
+            "not",
+            [
+              "fuel-level",
+              "?a",
+              "?l1"
+            ]
+          ],
+          [
+            "fuel-level",
+            "?a",
+            "?l3"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "start-refueling_detdup_0",
+        "original_action": "start-refueling",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "refueling",
+            "?a"
+          ],
+          [
+            "not",
+            [
+              "not-refueling",
+              "?a"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "complete-refuling_detdup_0",
+        "original_action": "complete-refuling",
+        "outcome_index": 0,
+        "effect": [
+          "and"
+        ]
+      },
+      {
+        "deterministic_action": "complete-refuling_detdup_1",
+        "original_action": "complete-refuling",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "refueling",
+              "?a"
+            ]
+          ],
+          [
+            "not-refueling",
+            "?a"
+          ],
+          [
+            "fuel-level",
+            "?a",
+            "?l1"
+          ],
+          [
+            "not",
+            [
+              "fuel-level",
+              "?a",
+              "?l"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 2,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/zenotravel/domain.pddl",
+  "domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+  "problem_path": "benchmarks/osfond/reference_full_v1/zenotravel/instances/p11.pddl",
+  "problem_sha256": "e76b9ea93beb69bbcdf3a2d64658d6e46934e6ac4edece8dcca62c46619d382a",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/zenotravel/reference/domain-1e2307db8b7a191b.pddl",
+  "reference_domain_sha256": "1e2307db8b7a191b2b3efd699755f9050c5440803c4a9ff8ea4e278cc01de097",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/zenotravel/reference/instances/p11.pddl",
+  "reference_problem_sha256": "091206be290a0b4c30f0c84279a61c0638b8dbf64223355cbba25fd9540e9da6"
+}

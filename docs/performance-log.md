@@ -3631,3 +3631,34 @@ and opt-in variants, no default change or optimization claim. Final report and
 limitations: `docs/studies/planner/osfond-heuristic-pilot.md`; validated exports:
 `outputs/osfond-heuristic-pilot/analysis/2026-12-06T17-45-40Z-48d11392/`.
 Documentation-only final reporting, no additional planner runs.
+
+
+### 2026-12-06 — Requested full OS/FOND benchmark construction
+
+Parent `4ffee78`; requested dataset/reference functionality, not an algorithm
+optimization attempt. Full 248 numbered sources/14 domains, one duplicate kept
+and marked; original and prepared tasks frozen separately. Utility construction
+unchanged from pilot, one seed-0 assignment per task. Proven optimal classical
+references anchor 25/50/100/200%, floor/deduplicate/retain zero; zero, unresolved
+and proven-unsolvable references are explicit absolute 0/1/2/4 controls. Reuse
+27 certified pilot optima after input/code/backend/provenance checks; run 221
+missing references. 248 independently audited constructions plus 221 references,
+469 jobs, four workers, 6,000,000 KB/job, 600 seconds whole/job and 590-second
+reference cooperative allowance. No OS planner comparison, seeds or heuristic
+factorial. Atomic final freeze and content inventory guards prevent partial
+collections or overwrites. Initial metadata-directory staging failure and its
+corrected successful smoke remain preserved. Raw validation/progress artifacts:
+`outputs/osfond-full-suite/`; details and final checks:
+`docs/studies/planner/osfond-full-suite.md`. No speedup claim or default change.
+
+Full-build validation: 330 tests pass, no skips (64.598 s); 13 targeted tests pass
+after final reference-record preservation (0.663 s). Journal before/after smoke
+14 cases/14 replays (31.48/15.41 s); OS/FOND baseline before/after 32 queries/40
+replays (4.29/2.98 s), correctness diagnostics only. Final new six-job smoke
+constructs/audits three tasks and independently replays reference optima 2/5/0,
+then freezes and validates their PDDL, metadata, actual reference plans and file
+inventory (0.81 s). Manifest fixes 248 construction/221 new-reference jobs and
+27 certified reuses; all 248 sources pass preparation. Keep requested build
+functionality. Source and final collection remain separate from all historical
+benchmarks. Long construction/reference execution follows the implementation
+commit, with source fixed; no complete full-suite result is claimed yet.

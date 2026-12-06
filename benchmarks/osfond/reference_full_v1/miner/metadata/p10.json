@@ -1,0 +1,309 @@
+{
+  "domain": "miner",
+  "instance": "p10",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "miner/domain.pddl",
+    "problem_member": "miner/p10.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 54,
+  "structural_sha256": "f0ba06ddd3e8ce81f32e807ed2dde191be38fe646457b5dc95ca603d0c38e058",
+  "features": {
+    "oneof": 3,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "move-person_detdup_0",
+        "original_action": "move-person",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "person-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "person-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-rock_detdup_0",
+        "original_action": "pick-rock",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "rock-at",
+              "?r",
+              "?loc"
+            ]
+          ],
+          [
+            "holding",
+            "?r"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "drop-rock_detdup_0",
+        "original_action": "drop-rock",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "rock-at",
+            "?r",
+            "?loc"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?r"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "drop-rock-press_detdup_0",
+        "original_action": "drop-rock-press",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "rock-at",
+            "?r",
+            "?loc"
+          ],
+          [
+            "botton-pressed"
+          ],
+          [
+            "not",
+            [
+              "holding",
+              "?r"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-bad-gold-1_detdup_0",
+        "original_action": "pick-bad-gold-1",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "goldcount-0"
+            ]
+          ],
+          [
+            "goldcount-1"
+          ],
+          [
+            "not",
+            [
+              "gold-bad-at",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-bad-gold-1_detdup_1",
+        "original_action": "pick-bad-gold-1",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "person-alive"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-bad-gold-2_detdup_0",
+        "original_action": "pick-bad-gold-2",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "goldcount-1"
+            ]
+          ],
+          [
+            "goldcount-2"
+          ],
+          [
+            "not",
+            [
+              "gold-bad-at",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-bad-gold-2_detdup_1",
+        "original_action": "pick-bad-gold-2",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "person-alive"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-bad-gold-3_detdup_0",
+        "original_action": "pick-bad-gold-3",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "goldcount-2"
+            ]
+          ],
+          [
+            "goldcount-3"
+          ],
+          [
+            "not",
+            [
+              "gold-bad-at",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-bad-gold-3_detdup_1",
+        "original_action": "pick-bad-gold-3",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "person-alive"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-good-gold-1_detdup_0",
+        "original_action": "pick-good-gold-1",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "goldcount-0"
+            ]
+          ],
+          [
+            "goldcount-1"
+          ],
+          [
+            "not",
+            [
+              "gold-good-at",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-good-gold-2_detdup_0",
+        "original_action": "pick-good-gold-2",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "goldcount-1"
+            ]
+          ],
+          [
+            "goldcount-2"
+          ],
+          [
+            "not",
+            [
+              "gold-good-at",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "pick-good-gold-3_detdup_0",
+        "original_action": "pick-good-gold-3",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "goldcount-2"
+            ]
+          ],
+          [
+            "goldcount-3"
+          ],
+          [
+            "not",
+            [
+              "gold-good-at",
+              "?loc"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/miner/domain.pddl",
+  "domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+  "problem_path": "benchmarks/osfond/reference_full_v1/miner/instances/p10.pddl",
+  "problem_sha256": "81cc51258cef25fe0b6d7d5697b91319c66db1cc6daa772c237581d53abf6f0b",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/miner/reference/domain-06b565ea4af1e953.pddl",
+  "reference_domain_sha256": "06b565ea4af1e953d786d46dd385d39dabb21cf4d547147f3dd80521069f44c5",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/miner/reference/instances/p10.pddl",
+  "reference_problem_sha256": "3bf3a16cf720de6ebafbbf8ada1bedfab8853de45149f70830132951652a1b5d"
+}

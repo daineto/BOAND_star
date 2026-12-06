@@ -1,0 +1,79 @@
+# Full OS/FOND suite construction, definition 1
+
+This user-authorized build constructs all **248 numbered original FOND tasks**:
+218 from `fond-domains-orig.zip` and 30 Icylake files from the preserved BOAND*
+collection. Keep the one structurally duplicate source, marking its identity.
+The motivating example is recorded as excluded, not counted as a numbered task.
+Original/ICAPS inputs and historical OS/FOND archives are never overwritten.
+
+## Fixed construction protocol
+
+- Source freeze: `benchmarks/osfond/reference_full_v1/`. Original byte-identical
+  PDDL, prepared all-outcome hard-goal tasks, hashes, source lineage and metadata.
+- Final suite: `benchmarks/osfond/full_suite_v1/`. Share identical domain content
+  by hash, with `instances/`, `metadata/`, `selection.json`, and `files.json`.
+- Unit original-action cost; preserve every nondeterministic outcome, including
+  no-ops. Reference preparation expands finite forall and static negative equality
+  using the same tested compiler as the pilot.
+- One primary utility seed (0), same construction version as the pilot. Original
+  goal literals have utility 10. Assign random integer 1–5 utility to exactly
+  floor(5% of eligible positive non-goal dynamic facts); no forced minimum. The
+  pool uses original predicates appearing in grounded effects after all-outcome
+  relaxed reachability; exclude static/compiler facts and underlying goal atoms.
+- Positive **certified optimal all-outcome classical hard-goal cost** anchors
+  budgets at 25/50/100/200%, floor to integers, retain zero and deduplicate, recording
+  all represented multipliers. Query budgets are metadata; templates have no
+  `:bound`, so the same utility task is shared across budget queries.
+- Zero, unresolved and proven classically-unsolvable references are separate
+  labeled controls with absolute budgets 0/1/2/4. An unproved feasible reference
+  plan remains a diagnostic incumbent and never supplies a normalized budget.
+
+The build first constructs/audits all 248 tasks, then searches missing reference
+costs. Reuse 27 pilot optima only after checking prepared input hashes, replay/
+optimality flags, cached artifact/report hashes, search/compiler/replay code and
+pinned native/translator identity. Cache provenance is part of each anchor.
+There are initially 248 construction jobs plus 221 new reference jobs, **469
+bounded jobs**, not an OS planner comparison. Every new reference uses native
+hmax A* with independent original-goal plan replay. No robust-policy searches,
+heuristic factorial, utility sensitivity or OS search campaign is included.
+
+## Resources, guards and freeze
+
+At most four jobs, 6,000,000 KB virtual memory each, 600 seconds whole/job;
+reference cooperative deadline 590 seconds includes grounding/setup/replay.
+Construction is bounded externally at 600 seconds and includes all grounding,
+utility assignment, independent action/outcome/unit-cost comparison and initial
+stopping-policy replay. A construction/audit failure interrupts the build instead
+of dropping a task or publishing a partially constructed suite. Reference limits
+are recorded and do not establish unsolvability. Construction memory failures
+write explicit status after releasing an 8 MiB emergency reserve.
+
+Run alone with fixed source and input hashes. Verify source/input/backend/package
+identities after all jobs. Preserve raw requests, execution/resource states,
+reference proofs/incumbents and construction audits in `runs/osfond_full_suite/`.
+Write references.json before collection metadata so its hash is stable. Copy
+actual replayed reference plans/certificates into each domain's references/ folder
+so the frozen collection retains them independently of ignored raw runs. Stage and
+hash every final file, then rename into a fresh target and validate its inventory.
+Never overwrite an existing frozen source collection or final suite.
+
+A successful build does not mean every task has a positive optimal reference.
+The final summary separates normalized tasks, zero controls, unresolved controls,
+proven-unsolvable controls, query counts and tasks without incidental rewards.
+Do not exclude tasks based on resource outcomes or which planner benefits.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.freeze \
+  --archive /media/datos/aineto/fond_multiobjective/fond-domains-orig.zip
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.run --dry-run
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.run --smoke
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.run
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.run --validate
+```
+
+Smoke constructs Acrobatics p1, Miner p1 and Zenotravel p1, searches all three
+references afresh (2/5/0 expected), validates transitions/stop policies and freezes
+an ignored three-task collection inside its run. Six jobs, 30 seconds whole/25
+cooperative, four workers, same memory and 60-second suite deadline. It does not
+publish to the full-suite target. The long controller may run detached; its PID,
+source revision and log must be recorded so it survives VPN/SSH disconnects.

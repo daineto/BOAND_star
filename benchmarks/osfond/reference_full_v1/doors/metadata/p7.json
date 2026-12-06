@@ -1,0 +1,500 @@
+{
+  "domain": "doors",
+  "instance": "p7",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "doors/domain.pddl",
+    "problem_member": "doors/p7.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 17,
+  "structural_sha256": "813b1f27ad915a259fad61ff080e05cf05309e44ee82070676e720ad9fb08472",
+  "features": {
+    "oneof": 6,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "pick-key_detdup_0",
+        "original_action": "pick-key",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "hold-key"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-open_detdup_0",
+        "original_action": "move-forward-door-open",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "open",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d1"
+            ]
+          ],
+          [
+            "open",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-open_detdup_1",
+        "original_action": "move-forward-door-open",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "open",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d1"
+            ]
+          ],
+          [
+            "closed",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-open_detdup_2",
+        "original_action": "move-forward-door-open",
+        "outcome_index": 2,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "closed",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d1"
+            ]
+          ],
+          [
+            "open",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-open_detdup_3",
+        "original_action": "move-forward-door-open",
+        "outcome_index": 3,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "closed",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d1"
+            ]
+          ],
+          [
+            "closed",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-closed_detdup_0",
+        "original_action": "move-forward-door-closed",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "open",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d1"
+            ]
+          ],
+          [
+            "open",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-closed_detdup_1",
+        "original_action": "move-forward-door-closed",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "open",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d1"
+            ]
+          ],
+          [
+            "closed",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-closed_detdup_2",
+        "original_action": "move-forward-door-closed",
+        "outcome_index": 2,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "closed",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d1"
+            ]
+          ],
+          [
+            "open",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-door-closed_detdup_3",
+        "original_action": "move-forward-door-closed",
+        "outcome_index": 3,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "closed",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d1"
+            ]
+          ],
+          [
+            "closed",
+            "?d2"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d2"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-last-door-open_detdup_0",
+        "original_action": "move-forward-last-door-open",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "open",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d1"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-last-door-open_detdup_1",
+        "original_action": "move-forward-last-door-open",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "closed",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d1"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-last-door-closed_detdup_0",
+        "original_action": "move-forward-last-door-closed",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "open",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "closed",
+              "?d1"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-forward-last-door-closed_detdup_1",
+        "original_action": "move-forward-last-door-closed",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "player-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "player-at",
+              "?from"
+            ]
+          ],
+          [
+            "closed",
+            "?d1"
+          ],
+          [
+            "not",
+            [
+              "open",
+              "?d1"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/doors/domain.pddl",
+  "domain_sha256": "c9e29bcf2ba18155973aac415df6d00c4d911b0ddbb053465f9743270f8281e3",
+  "problem_path": "benchmarks/osfond/reference_full_v1/doors/instances/p7.pddl",
+  "problem_sha256": "0028fce2681544670d4a8756ffaa47e528f8182891d806850c4a71e2a65d3fce",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/doors/reference/domain-88c9b93c9c44798d.pddl",
+  "reference_domain_sha256": "88c9b93c9c44798db41a9b64b7d687d181e0cde116d306145a883e8092eaf88d",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/doors/reference/instances/p7.pddl",
+  "reference_problem_sha256": "6b5784765d5697b223111e6cc1b5be388e88114ae9343c2ce72870b038e68d98"
+}

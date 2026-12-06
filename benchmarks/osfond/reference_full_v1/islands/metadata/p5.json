@@ -1,0 +1,198 @@
+{
+  "domain": "islands",
+  "instance": "p5",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "islands/domain.pddl",
+    "problem_member": "islands/p5.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 12,
+  "structural_sha256": "43aea5c77b3dba934ade8111c731d2294b785bb349b800f1672d96d675bf0d4d",
+  "features": {
+    "oneof": 1,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "move-person_detdup_0",
+        "original_action": "move-person",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "person-at",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "person-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "walk-on-bridge_detdup_0",
+        "original_action": "walk-on-bridge",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "person-at",
+              "?from"
+            ]
+          ],
+          [
+            "person-at",
+            "?to"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "swim_detdup_0",
+        "original_action": "swim",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "person-at",
+              "?from"
+            ]
+          ],
+          [
+            "person-at",
+            "?to"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "swim_detdup_1",
+        "original_action": "swim",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "person-at",
+              "?from"
+            ]
+          ],
+          [
+            "not",
+            [
+              "person-alive"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-monkey_detdup_0",
+        "original_action": "move-monkey",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "monkey-at",
+              "?m",
+              "?from"
+            ]
+          ],
+          [
+            "monkey-at",
+            "?m",
+            "?to"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "climb-bridge_detdup_0",
+        "original_action": "climb-bridge",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "monkey-at",
+              "?m",
+              "?loc"
+            ]
+          ],
+          [
+            "monkey-on-bridge",
+            "?m"
+          ],
+          [
+            "not",
+            [
+              "bridge-clear"
+            ]
+          ],
+          [
+            "bridge-occupied"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "leave-bridge_detdup_0",
+        "original_action": "leave-bridge",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "monkey-at",
+            "?m",
+            "?loc"
+          ],
+          [
+            "not",
+            [
+              "monkey-on-bridge",
+              "?m"
+            ]
+          ],
+          [
+            "not",
+            [
+              "bridge-occupied"
+            ]
+          ],
+          [
+            "bridge-clear"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/islands/domain.pddl",
+  "domain_sha256": "07fd0f9b315da0ffd1f0b48dece6182a3cb3853baa2ccbe5122c318481fde8a3",
+  "problem_path": "benchmarks/osfond/reference_full_v1/islands/instances/p5.pddl",
+  "problem_sha256": "c6c62f990ee1dadd5e151bbfa85e5ec24bfb36cba3080764f3618d1083bc493d",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/islands/reference/domain-016f8b3cf6e218e8.pddl",
+  "reference_domain_sha256": "016f8b3cf6e218e803a457bb5ca366b3a5897f678725a07ddc4d33476c2127b6",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/islands/reference/instances/p5.pddl",
+  "reference_problem_sha256": "2318b793147f303d92558a46685576618e2db2c2cf37564ceb9c9a2b09394eea"
+}

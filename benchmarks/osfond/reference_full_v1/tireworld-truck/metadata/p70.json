@@ -1,0 +1,340 @@
+{
+  "domain": "tireworld-truck",
+  "instance": "p70",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "tireworld-truck/domain.pddl",
+    "problem_member": "tireworld-truck/p70.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 19,
+  "structural_sha256": "19a2839cbfd93d12ac414a25e07a3928582c81a61d1f84578dd953474bb7245a",
+  "features": {
+    "oneof": 2,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "move-car-spiky_detdup_0",
+        "original_action": "move-car-spiky",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "car-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "not",
+            [
+              "free",
+              "?to"
+            ]
+          ],
+          [
+            "not",
+            [
+              "car-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car-spiky_detdup_1",
+        "original_action": "move-car-spiky",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "car-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "not",
+            [
+              "free",
+              "?to"
+            ]
+          ],
+          [
+            "not",
+            [
+              "car-at",
+              "?from"
+            ]
+          ],
+          [
+            "not",
+            [
+              "not-flattire"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car-spiky-to-initial_detdup_0",
+        "original_action": "move-car-spiky-to-initial",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "car-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "free",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "car-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car-spiky-to-initial_detdup_1",
+        "original_action": "move-car-spiky-to-initial",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "car-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "free",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "car-at",
+              "?from"
+            ]
+          ],
+          [
+            "not",
+            [
+              "not-flattire"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car-normal_detdup_0",
+        "original_action": "move-car-normal",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "car-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "not",
+            [
+              "free",
+              "?to"
+            ]
+          ],
+          [
+            "not",
+            [
+              "car-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-car-normal-to-initial_detdup_0",
+        "original_action": "move-car-normal-to-initial",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "car-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "free",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "car-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-truck_detdup_0",
+        "original_action": "move-truck",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "truck-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "not",
+            [
+              "free",
+              "?to"
+            ]
+          ],
+          [
+            "not",
+            [
+              "truck-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "move-truck-to-initial_detdup_0",
+        "original_action": "move-truck-to-initial",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "truck-at",
+            "?to"
+          ],
+          [
+            "free",
+            "?from"
+          ],
+          [
+            "free",
+            "?to"
+          ],
+          [
+            "not",
+            [
+              "truck-at",
+              "?from"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "loadtire_detdup_0",
+        "original_action": "loadtire",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "loaded",
+            "?t"
+          ],
+          [
+            "not",
+            [
+              "tire-at",
+              "?t",
+              "?loc"
+            ]
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "droptire_detdup_0",
+        "original_action": "droptire",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "loaded",
+              "?t"
+            ]
+          ],
+          [
+            "tire-at",
+            "?t",
+            "?loc"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "fix_detdup_0",
+        "original_action": "fix",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not-flattire"
+          ],
+          [
+            "not",
+            [
+              "tire-at",
+              "?t",
+              "?loc"
+            ]
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/tireworld-truck/domain.pddl",
+  "domain_sha256": "d218d0d9b0ead29cc671da859b2a99e36dcd280940f798d22c8414de99d70c80",
+  "problem_path": "benchmarks/osfond/reference_full_v1/tireworld-truck/instances/p70.pddl",
+  "problem_sha256": "41ab6a1caa88d3915f7d0e06183f80df9a52af08262072f1163e90eecbe0d9f2",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/tireworld-truck/reference/domain-5cc531604d1ddb13.pddl",
+  "reference_domain_sha256": "5cc531604d1ddb13d249cf67fe3719c87fb46d1fcd65cc34016949f22962088a",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/tireworld-truck/reference/instances/p70.pddl",
+  "reference_problem_sha256": "eb4a95bcf107175286acaa780be65b47069b5b2bf7f58767dfc8a2627d2cdf84"
+}

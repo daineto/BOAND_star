@@ -1,0 +1,124 @@
+{
+  "domain": "earth-observation",
+  "instance": "p14",
+  "origin": {
+    "archive_sha256": "696ee0ff7b3f2caa504b5876fedd194ac59b4b0e46e5c40593502e03396ff1f4",
+    "domain_member": "earth-observation/domain.pddl",
+    "problem_member": "earth-observation/p14.pddl"
+  },
+  "selection_role": "full-collection",
+  "objects": 35,
+  "structural_sha256": "65fa4bb11802f9036a525c3662fccdbae4725d53e8755e355755e106f0d16352",
+  "features": {
+    "oneof": 1,
+    "forall": 0,
+    "exists": 0,
+    "or": 0,
+    "when": 0,
+    ":functions": 0,
+    ":utility": 0,
+    ":bound": 0
+  },
+  "initially_satisfied_goal": false,
+  "structural_duplicate_of": null,
+  "preparation": {
+    "version": "reference-all-outcomes-v1",
+    "unit_cost": 1,
+    "outcomes": [
+      {
+        "deterministic_action": "slew_1_detdup_0",
+        "original_action": "slew_1",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "slew_2_detdup_0",
+        "original_action": "slew_2",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "take-image_detdup_0",
+        "original_action": "take-image",
+        "outcome_index": 0,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "not",
+            [
+              "is-target",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      },
+      {
+        "deterministic_action": "take-image_detdup_1",
+        "original_action": "take-image",
+        "outcome_index": 1,
+        "effect": [
+          "and",
+          [
+            "not",
+            [
+              "is-focal-point",
+              "?p"
+            ]
+          ],
+          [
+            "is-focal-point",
+            "?n"
+          ]
+        ]
+      }
+    ],
+    "forall_expansions": 0,
+    "negative_equality_occurrences": 0,
+    "inequality_predicate": null
+  },
+  "domain_path": "benchmarks/osfond/reference_full_v1/earth-observation/domain.pddl",
+  "domain_sha256": "aa54f33233637111bcf74ed86ba1caf1faec8a5f0b1b0abc01db9a7a40719dc4",
+  "problem_path": "benchmarks/osfond/reference_full_v1/earth-observation/instances/p14.pddl",
+  "problem_sha256": "194614055bb195f2a4792b51a5b1bc67cf0d149f52806778be53aacb70e07f11",
+  "reference_domain_path": "benchmarks/osfond/reference_full_v1/earth-observation/reference/domain-2e65f7d8cba9bb87.pddl",
+  "reference_domain_sha256": "2e65f7d8cba9bb87e42aead97f712e65c759badda4fd3d8be9fe35cddf7d5032",
+  "reference_problem_path": "benchmarks/osfond/reference_full_v1/earth-observation/reference/instances/p14.pddl",
+  "reference_problem_sha256": "94c3a95c47fff1326f4addd949589f30f141824b27a3cd7544ab57903c0bb649"
+}
