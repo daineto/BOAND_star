@@ -3662,3 +3662,15 @@ inventory (0.81 s). Manifest fixes 248 construction/221 new-reference jobs and
 functionality. Source and final collection remain separate from all historical
 benchmarks. Long construction/reference execution follows the implementation
 commit, with source fixed; no complete full-suite result is claimed yet.
+
+Full build launched from `618767c` at
+`runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/`, detached PID 1804145;
+launch metadata/log in `outputs/osfond-full-suite/launch.json`, `build.log`.
+All 248 construction jobs already pass independent transition/unit-cost audits
+and stop replay; all 28 primary pilot assignments reproduce exactly. Twenty-seven
+full assignments have no incidental rewards under the frozen floor rule, recorded
+without changing construction. Per-domain summary is preserved in the same
+output directory. Reference stage remains running; no final normalized coverage
+or completed full-suite freeze is asserted yet. Source/inputs stay fixed; final
+freeze is automatic after reference statuses and integrity checks. No OS planner
+comparison is running.

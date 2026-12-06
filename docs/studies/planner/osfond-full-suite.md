@@ -80,3 +80,30 @@ Final dry run confirms 248 construction jobs, 221 new reference jobs, 27 certifi
 reuses, fixed memory/time/concurrency and unchanged source hashes. Frozen source
 inventory has 787 files; source byte hashes match the earlier complete audit.
 No planner algorithm or heuristic recurrence was changed.
+
+## Persistent full-build launch and completed construction audits
+
+Launched from `618767c8b965cb0e2978b818cac78d79a6f522bd` at 19:44:02 UTC,
+6 December 2026. Detached controller PID 1804145; run:
+`runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/`.
+Launch record and log: `outputs/osfond-full-suite/launch.json`, `build.log`.
+Source/inputs remain fixed until execution ends. The process survives VPN/SSH/chat
+disconnection; it automatically freezes the final collection after reference
+searches and integrity checks, without launching any OS comparison campaign.
+
+All 248 utility assignments/templates have been constructed successfully. Every
+task passes independent grounded action/outcome/unit-cost comparison and initial
+stopping-policy replay. The full generation exactly reproduces all 28 primary
+pilot utility assignments and pool metadata. The known source duplicate remains
+marked. Twenty-seven of 248 assignments have no incidental rewards under the
+fixed floor rule; this is reported, not repaired by adding rewards. Per-domain
+counts: `outputs/osfond-full-suite/construction-summary.json`.
+
+Missing reference searches are still running at this launch record. Final
+normalized/control counts and the finalized collection are not yet claimed.
+The target will be `benchmarks/osfond/full_suite_v1/`, with shared domains,
+problem templates, per-task construction records, copied reference records,
+selection manifest and file inventory. The controller's final report and
+`python -m campaigns.osfond_full_suite.run --validate` distinguish a completed
+freeze from this running build. Raw constructed payloads are already durable in
+each task's `construction/payload/` directory within the run.
