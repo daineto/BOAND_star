@@ -112,3 +112,28 @@ Validation for this addition:
 
 Artifacts are in `outputs/osfond-main/preflight-preparation/`. The complete
 208-job preflight has been prepared, but not launched as part of this change.
+
+## Completed local preflight (7 December 2026)
+
+The user subsequently authorized execution. The documented command
+`PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_main.run --preflight`
+finished in 228.62 seconds with the default four workers, 6,000,000 KB/job and
+10/8-second whole/cooperative limits. Source/input/backend/package guards passed.
+
+- 208/208 jobs executed across all 26 sampled tasks and 13 domains.
+- 208/208 preprocessing and initial stopping-policy replays completed; no jobs
+  remain unchecked before initial replay in `validation.json`.
+- 104 searches completed and 104 stopped at the cooperative limit: 26 completed
+  fronts per heuristic, on the same 26 of 52 queries.
+- All completed fronts and four-dimensional representative vectors agree across
+  the four methods; no saved partial incumbent contradicts a completed front.
+- 190 search policies passed independent replay, in addition to the 208 initial
+  stopping-policy checks. No worker errors, invalid policies, external timeouts
+  or memory-limit failures occurred. Maximum measured child RSS was 547,024 KB.
+
+Raw results: `runs/osfond_main/2026-12-07T10-01-39Z-59bad8c8/`.
+Exports: `outputs/osfond-main/preflight-analysis/2026-12-07T10-01-39Z-59bad8c8/`.
+This establishes successful execution of the bounded sample here, not complete
+front coverage on resource-limited searches or absence of errors on omitted
+inputs/deeper searches. It does not replace destination-machine validation or
+any main/supplementary campaign measurements. No full paper campaign was launched.
