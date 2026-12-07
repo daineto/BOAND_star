@@ -10,15 +10,17 @@ def main():
     parser.add_argument('--smoke', action='store_true')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--validate', action='store_true', help='Verify inputs and native installation without running searches')
-    parser.add_argument('--ablation', action='store_true', help='Only utility-sum on the fixed 26-task subset')
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument('--ablation', action='store_true', help='Only utility-sum on the fixed 26-task subset')
+    profile.add_argument('--preflight', action='store_true', help='Short validation: 26 tasks, 1x/2x budgets, all four heuristics (208 jobs)')
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--memory-kb', type=int, default=6_000_000, help='Virtual memory per job, in KB')
-    parser.add_argument('--time-limit', type=float, help='Whole-job seconds including preprocessing and replay; default 600 (smoke 30)')
+    parser.add_argument('--time-limit', type=float, help='Whole-job seconds including preprocessing and replay; default 600 (smoke 30, preflight 10)')
     parser.add_argument('--cooperative-seconds', type=float, help='Cooperative whole-job allowance, strictly below --time-limit')
     args = parser.parse_args()
     path = Path(__file__).with_name('instances.json')
     selection = json.loads(path.read_text())
-    options = dict(ablation=args.ablation, workers=args.workers, memory_kb=args.memory_kb,
+    options = dict(ablation=args.ablation, preflight=args.preflight, workers=args.workers, memory_kb=args.memory_kb,
                    time_limit=args.time_limit, cooperative_seconds=args.cooperative_seconds)
     if args.validate:
         from experiment_support.osfond_calibration import sha
@@ -39,7 +41,8 @@ def main():
         return
     directory, report = run(selection, path, args.smoke, **options)
     from analysis.osfond_main import export
-    output = ROOT/'outputs/osfond-main'/('smoke-analysis' if args.smoke else 'analysis')/directory.name
+    kind = ('preflight-smoke-analysis' if args.smoke else 'preflight-analysis') if args.preflight else ('smoke-analysis' if args.smoke else 'analysis')
+    output = ROOT/'outputs/osfond-main'/kind/directory.name
     export(directory, output)
 
 

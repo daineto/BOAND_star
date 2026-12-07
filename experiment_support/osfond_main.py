@@ -7,6 +7,7 @@ import sys
 
 from analysis.osfond_main import summarize
 from campaigns.osfond_main.campaign import (CAMPAIGN, VERSION, HEURISTICS, ABLATION_HEURISTICS,
+    PREFLIGHT_HEURISTICS, PREFLIGHT_VERSION, PREFLIGHT_LEVELS,
     WORKERS, MEMORY_KB, PROFILES, SMOKE_INSTANCES)
 from campaigns.osfond_main.freeze import selection as approved_selection
 from experiment_support import osfond_matched as matched
@@ -28,11 +29,13 @@ def sources():
     return dict(matched.sources(), **{str(p.relative_to(ROOT)): sha(p) for p in extra})
 
 
-def manifest(selection, directory, smoke=False, *, ablation=False, workers=WORKERS,
+def manifest(selection, directory, smoke=False, *, ablation=False, preflight=False, workers=WORKERS,
              memory_kb=MEMORY_KB, time_limit=None, cooperative_seconds=None):
     if selection != approved_selection():
         raise ValueError('Main selection differs from approved frozen definition')
-    profile = dict(PROFILES['smoke' if smoke else 'paper'])
+    if ablation and preflight:
+        raise ValueError('Preflight and ablation are separate profiles')
+    profile = dict(PROFILES['preflight' if preflight else 'smoke' if smoke else 'paper'])
     if time_limit is not None:
         profile['whole_seconds'] = time_limit
         profile['cooperative_seconds'] = max(time_limit * 0.9, time_limit - 10)
@@ -42,9 +45,11 @@ def manifest(selection, directory, smoke=False, *, ablation=False, workers=WORKE
             not 0 < profile['cooperative_seconds'] < profile['whole_seconds']):
         raise ValueError('Require positive workers/memory and 0 < cooperative time < whole time')
     rows = selection['instances']
-    heuristics = ABLATION_HEURISTICS if ablation else HEURISTICS
-    if ablation:
+    heuristics = PREFLIGHT_HEURISTICS if preflight else ABLATION_HEURISTICS if ablation else HEURISTICS
+    if ablation or preflight:
         rows = [r for r in rows if f"{r['domain']}/{r['instance']}" in selection['ablation_instances']]
+    if preflight:
+        rows = [dict(r, budgets=[b for b in r['budgets'] if set(b['levels']) & set(PREFLIGHT_LEVELS)]) for r in rows]
     if smoke:
         rows = [r for r in rows if (r['domain'], r['instance']) in SMOKE_INSTANCES]
     jobs = []
@@ -67,7 +72,9 @@ def manifest(selection, directory, smoke=False, *, ablation=False, workers=WORKE
     return dict(schema_version=1, campaign=CAMPAIGN, version=VERSION,
         selection_version=selection['selection_version'],
         evaluation_selection_sha256=selection['evaluation_selection_sha256'],
-        profile=('ablation-smoke' if smoke else 'ablation') if ablation else ('smoke' if smoke else 'paper'),
+        profile=(('preflight-smoke' if smoke else 'preflight') if preflight else
+                 ('ablation-smoke' if smoke else 'ablation') if ablation else ('smoke' if smoke else 'paper')),
+        preflight_version=PREFLIGHT_VERSION if preflight else None,
         workers=workers, memory_kb=memory_kb,
         timeout_seconds=profile['whole_seconds'],
         cooperative_whole_job_seconds=profile['cooperative_seconds'],
@@ -91,7 +98,8 @@ def smoke_check(records, *, heuristics=HEURISTICS):
 def run(selection, path, smoke=False, **options):
     from functools import partial
     from experiment_support.execution import atomic_json
-    heuristics = ABLATION_HEURISTICS if options.get('ablation') else HEURISTICS
+    heuristics = (PREFLIGHT_HEURISTICS if options.get('preflight') else
+                  ABLATION_HEURISTICS if options.get('ablation') else HEURISTICS)
     built = {}
 
     def build(data, directory, is_smoke):

@@ -70,3 +70,45 @@ existing journal/analytical correctness selections were unchanged.
 Preparation logs and dry-run manifests remain ignored under
 `outputs/osfond-main/preparation/`. Destination-machine installation and timing
 have not been tested; run validation and both smokes after building there.
+
+## Local preflight profile, version 1 (7 December 2026)
+
+The requested small local validation reuses the fixed 26-task ablation sample
+(two numbered instances per domain), the existing 1× and 2× budgets, and all four
+heuristics: 52 queries / 208 jobs. Defaults are 10 whole-job/8 cooperative seconds,
+four workers and 6,000,000 KB virtual memory/job, for an approximately nine-minute
+at-limit schedule plus overhead. This replaces the initially proposed all-159
+input check with a bounded domain sample. Main and ablation selections, reference
+costs, utilities, limits and numerical semantics remain unchanged.
+
+The [preflight guide](../../../campaigns/osfond_main/PREFLIGHT.md) documents the
+command, separate result/export locations and limitations. Resource outcomes are
+retained; they do not prove unsolvability or full-front coverage. `validation.json`
+explicitly lists jobs that stopped before initial policy replay, preventing
+incomplete preprocessing from being counted as checked input. This sample cannot
+guarantee absence of errors on omitted instances or deeper search paths. It is
+not accepted as a main/ablation run by the analysis join.
+
+Validation for this addition:
+
+- Before journal smoke: 14 instances/14 replayed policies, 14.15 seconds;
+  `runs/journal_development/2026-12-07T09-56-24Z-smoke-39525c5d/`.
+- Before analytical OS/FOND smoke: 48 queries/52 replayed policies, 4.24 seconds;
+  `runs/osfond_icaps2027/2026-12-07T09-56-58Z-smoke-db3e7a94/`.
+- After journal smoke: 14 instances/14 replayed policies, 14.99 seconds;
+  `runs/journal_development/2026-12-07T09-59-50Z-smoke-55c6ec1e/`.
+- After analytical OS/FOND smoke: 48 queries/52 replayed policies, 4.20 seconds;
+  `runs/osfond_icaps2027/2026-12-07T10-00-03Z-smoke-72f66040/`.
+- Preflight smoke: all 24 jobs completed, with initial and search-policy replay
+  and matching four-method fronts/representatives;
+  `runs/osfond_main/2026-12-07T09-59-14Z-3115df48/`.
+- Existing main and supplementary smokes pass unchanged, 36 and 12 jobs;
+  `runs/osfond_main/2026-12-07T09-59-17Z-28a931d1/` and
+  `runs/osfond_main/2026-12-07T09-59-20Z-0ea9c288/`.
+- 47 relevant tests pass, including fixed selection/budgets, custom limits,
+  preservation of resource-limited partial results, and export diagnostics for
+  unchecked preprocessing. Main/supplement manifests retain 1,863/102 jobs;
+  the preflight manifest has 208. Documented Bash syntax and links pass checks.
+
+Artifacts are in `outputs/osfond-main/preflight-preparation/`. The complete
+208-job preflight has been prepared, but not launched as part of this change.

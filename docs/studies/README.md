@@ -18,7 +18,7 @@ conclusions apply to the inputs and revisions each report records.
 | [OS/FOND construction pilot](planner/osfond-construction-pilot.md) | Versioned Katz-style FOND construction, fixed budget calibration and limited utility sensitivity |
 | [OS/FOND matched pilot](planner/osfond-matched-pilot.md) | Joint/repeated comparison under longer limits, durable replayed incumbents and exact paired certification checks |
 | [Full OS/FOND suite construction](planner/osfond-full-suite.md) | All-source construction, certified references, transition audits and final freeze provenance |
-| [OS/FOND main campaign preparation](planner/osfond-main-campaign.md) | Fixed three-method main comparison, small nested ablation and portable resource-configurable launch |
+| [OS/FOND main campaign preparation](planner/osfond-main-campaign.md) | Fixed three-method main comparison, small nested ablation, local preflight and portable resource-configurable launch |
 | [OS/FOND hmax variant pilot](planner/osfond-heuristic-pilot.md) | Three heuristic configurations on the primary pilot and agreed geometric budget sweep |
 | [Historical OS/FOND bounds](planner/osfond-bound-comparison.md) | Matched encoded budgets versus current optimal-reference levels and implications for sweep coverage |
 | [OS/FOND frontier memory](planner/osfond-memory-diagnostics.md) | Bounded joint/repeated probes attributing memory to retained evaluation graphs and prefix maps |

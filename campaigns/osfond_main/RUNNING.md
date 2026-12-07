@@ -26,6 +26,20 @@ jobs. The short smoke executions must finish successfully (36 main jobs and
 12 supplementary jobs). A dry run checks scheduling; it does not replace these
 installation checks and smoke searches.
 
+Before committing to the long experiment, the optional
+[local validation profile](PREFLIGHT.md) exercises two instances per domain,
+all four heuristics and the 1×/2× budgets with short limits:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_main.run --preflight
+```
+
+This is 208 jobs with a default 10-second whole-job limit, approximately nine
+minutes plus overhead at the limit with four workers. Inspect its errors,
+replays and resource statuses as described in the profile guide. Repeat it on
+the destination machine if practical. Preflight results remain separate from
+paper results and must not be used as substitute main-run measurements.
+
 ## 2. Launch both profiles in a persistent session
 
 For example, start a tmux session, change to this checkout inside it, and execute

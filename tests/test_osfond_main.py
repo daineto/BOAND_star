@@ -47,6 +47,59 @@ class MainCampaignTests(unittest.TestCase):
         bad = deepcopy(data); bad['instances'].pop()
         with self.assertRaises(ValueError):manifest(bad,Path('/RUN'))
 
+    def test_preflight_has_fixed_domain_sample_and_two_budgets(self):
+        data = selection(); original = deepcopy(data)
+        m = manifest(data, Path('/RUN'), preflight=True)
+        self.assertEqual((len(m['instances']),len(m['jobs'])), (26,208))
+        self.assertEqual(m['profile'],'preflight')
+        self.assertEqual(m['preflight_version'],'1')
+        self.assertEqual((m['timeout_seconds'],m['cooperative_whole_job_seconds']), (10,8))
+        self.assertEqual(set(m['heuristics']), {'blind','hmax','utility-sum','andor'})
+        self.assertEqual({f"{r['domain']}/{r['instance']}" for r in m['instances']}, set(data['ablation_instances']))
+        self.assertEqual(len({r['domain'] for r in m['instances']}),13)
+        for r in m['instances']:
+            self.assertEqual({b['budget'] for b in r['budgets']}, {r['reference']['cost'],2*r['reference']['cost']})
+        for i in range(0,len(m['jobs']),4):
+            group=m['jobs'][i:i+4]
+            self.assertEqual(len({(r['domain'],r['instance'],r['budget']) for r in group}),1)
+            self.assertEqual({r['heuristic'] for r in group},set(m['heuristics']))
+        self.assertEqual(len(manifest(data,Path('/RUN'),True,preflight=True)['jobs']),24)
+        custom=manifest(data,Path('/RUN'),preflight=True,time_limit=20,cooperative_seconds=18,workers=2)
+        self.assertEqual((custom['timeout_seconds'],custom['cooperative_whole_job_seconds'],custom['workers']), (20,18,2))
+        self.assertEqual(data,original)
+        with self.assertRaises(ValueError):manifest(data,Path('/RUN'),preflight=True,ablation=True)
+
+    def test_preflight_resource_limits_do_not_imply_complete_fronts(self):
+        rows = [dict(domain='x', instance='p1', budget=1, level='1x', normalization='optimal-classical',
+                     heuristic=h, search_complete=False, status='cooperative-limit', points=[],
+                     vectors=[], stop_policy_replayed=True)
+                for h in ('blind','hmax','utility-sum','andor')]
+        summary,_=summarize(rows,heuristics=('blind','hmax','utility-sum','andor'))
+        self.assertEqual(summary['all_complete'],0)
+        self.assertEqual(summary['by_heuristic']['blind']['stopping_checkpoints'],1)
+
+    def test_preflight_export_flags_unchecked_preprocessing(self):
+        from analysis.osfond_main import export
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with TemporaryDirectory() as temp:
+            root=Path(temp); run=root/'run'; run.mkdir()
+            rows=[dict(domain='x',instance='p1',budget=1,level='1x',normalization='optimal-classical',
+                       heuristic=h,search_complete=False,status='time-limit',points=[],vectors=[],
+                       stop_policy_replayed=h!='andor',statistics_scope='last-replayed-checkpoint',
+                       execution=dict(wall_seconds=10,peak_child_rss_kb=100))
+                  for h in ('blind','hmax','utility-sum','andor')]
+            (run/'manifest.json').write_text(json.dumps(dict(profile='preflight',preflight_version='1')))
+            (run/'report.json').write_text(json.dumps(dict(campaign='osfond_main',version='1',records=rows)))
+            (run/'status.json').write_text(json.dumps(dict(state='finished')))
+            with redirect_stdout(StringIO()):export(run,root/'out')
+            checked=json.loads((root/'out/validation.json').read_text())
+            self.assertEqual(checked['initial_replays'],3)
+            self.assertFalse(checked['all_inputs_replayed'])
+            self.assertEqual(checked['jobs_without_initial_replay'][0]['heuristic'],'andor')
+            summary=json.loads((root/'out/summary.json').read_text())['summary']
+            self.assertEqual(summary['all_complete'],0)
+
     def test_blind_is_a_required_matched_control(self):
         rows = [dict(domain='x', instance='p1', budget=1, level='1x', normalization='optimal-classical',
                      heuristic=h, search_complete=True, status='complete', points=[['10','20']],

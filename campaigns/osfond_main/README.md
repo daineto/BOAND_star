@@ -14,6 +14,12 @@ Umin/Umax frontier with the same four-dimensional representative guarantee.
 | Supplement (`--ablation`) | First and upper-median numbered task in each selected domain: 26 tasks, 102 budget queries | utility-sum only | 102 |
 | Smoke | Acrobatics p1, Doors p1, Truck p1; all 12 budget queries | same three main methods | 36 |
 | Supplement smoke | Same three tasks/12 queries | utility-sum | 12 |
+| Local validation (`--preflight`, version 1) | Same fixed 26-task subset, 1× and 2× budgets | all four methods | 208 |
+
+For a broader but bounded local check before the long runs, see the
+[preflight validation profile](PREFLIGHT.md). It uses 10 whole-job/8 cooperative
+seconds by default, keeps resource-limited results, and does not replace any
+main or supplementary observations.
 
 ## Fixed scientific choices
 
