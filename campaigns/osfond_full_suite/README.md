@@ -1,5 +1,36 @@
 # Full OS/FOND suite construction
 
+## Approved evaluation selection v1
+
+The evaluation excludes the entire Zenotravel domain (15 tasks) and retains
+Earth Observation. The versioned `evaluation-selection-v1.json` pins the frozen
+source manifest and explicitly lists selected and excluded identities. It selects
+**233 tasks in 13 domains, with 914 distinct normalized budget queries and no
+absolute controls**. Utility assignments, reference costs and budgets are unchanged.
+Planner configurations for the final comparison remain to be defined.
+
+Zenotravel was absent from the rejected-paper collection and ten of its tasks
+lack certified references, while one has a zero reference. Earth Observation,
+also absent historically, has positive certified references for all 15 tasks and
+remains included despite its low pilot coverage. This is a domain-level decision;
+no individual tasks are removed based on OS search completion or heuristic wins.
+
+Resolve the approved selection for future evaluation manifests with
+`campaigns.osfond_full_suite.selection.load_selection()`. Inspect or validate it:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.selection
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.selection --manifest
+PYTHONHASHSEED=0 .venv/bin/python -m campaigns.osfond_full_suite.selection --validate
+```
+
+The construction commands below retain all 248 sources, including Zenotravel,
+for provenance. They do not execute the selected evaluation campaign. The frozen
+collection, source inventory, construction smoke and historical pilot runs are
+unchanged; do not treat their full inventory as the approved evaluation selection.
+
+## Complete source construction
+
 This user-authorized build constructs all **248 numbered original FOND tasks**:
 218 from `fond-domains-orig.zip` and 30 Icylake files from the preserved BOAND*
 collection. Keep the one structurally duplicate source, marking its identity.

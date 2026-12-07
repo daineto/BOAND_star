@@ -216,3 +216,24 @@ benchmark construction, not completion or launch of the final planner comparison
 Final comparison configurations and reporting rules still need to be fixed before
 running that campaign. The 237 normalized tasks and 11 controls must be reported
 separately in such an evaluation.
+
+## Approved evaluation subset (7 December 2026)
+
+After reviewing domain provenance and reference availability, the user excluded
+Zenotravel as a whole and retained Earth Observation. Evaluation selection v1
+contains **233 tasks / 13 domains / 914 distinct normalized budget queries**;
+all selected tasks have positive certified optimal classical references. There
+are no absolute controls in this subset. This supersedes the proposed full
+248-task evaluation above, without altering the frozen construction inventory.
+
+The exclusion removes 15 Zenotravel tasks (four positive references, one zero,
+ten unresolved), comprising 16 normalized and 44 absolute queries. Earth
+Observation's 15 tasks remain despite low OS pilot completion: all have positive
+certified references and meet the common construction protocol. Selection is at
+domain level, not based on individual OS results or heuristic wins.
+
+The versioned [selection definition](../../../campaigns/osfond_full_suite/evaluation-selection-v1.json)
+pins the original manifest hash and every selected/excluded identity. The
+[campaign instructions](../../../campaigns/osfond_full_suite/README.md)
+provide inspection and validation commands. No planners are rerun for this
+selection change, and final comparison configurations remain undecided.
