@@ -1,5 +1,9 @@
 # Main OS/FOND comparison, definition 1
 
+For a colleague running this on another machine, follow the
+[launch and results handoff checklist](RUNNING.md). It includes persistent
+execution, configurable limits, completion checks and an archive to return.
+
 This definition prepares the agreed main campaign; it does not launch a full run
 when installed or validated. All three methods compute the same robust-budget
 Umin/Umax frontier with the same four-dimensional representative guarantee.
