@@ -1,6 +1,16 @@
 # Full OS/FOND suite construction
 
-## Approved evaluation selection v1
+## Approved evaluation selection v2
+
+Current `evaluation-selection-v2.json` supersedes v1: select numeric instance
+numbers 1–15 from Icylake (`p01`–`p15`) and Tireworld Truck (`p1`–`p15`),
+keep Zenotravel excluded, and keep every other domain unchanged, including
+Earth Observation. This yields **159 tasks in 13 domains, 621 distinct normalized
+budget queries, and no absolute controls**. Numeric selection avoids taking the
+first 15 lexicographically sorted filenames. No planner results determine this
+size reduction. The resolver below defaults to v2; v1 remains preserved.
+
+### Historical evaluation selection v1
 
 The evaluation excludes the entire Zenotravel domain (15 tasks) and retains
 Earth Observation. The versioned `evaluation-selection-v1.json` pins the frozen
@@ -15,7 +25,7 @@ also absent historically, has positive certified references for all 15 tasks and
 remains included despite its low pilot coverage. This is a domain-level decision;
 no individual tasks are removed based on OS search completion or heuristic wins.
 
-Resolve the approved selection for future evaluation manifests with
+Resolve the current approved selection for future evaluation manifests with
 `campaigns.osfond_full_suite.selection.load_selection()`. Inspect or validate it:
 
 ```bash

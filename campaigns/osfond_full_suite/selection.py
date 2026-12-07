@@ -5,18 +5,25 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SELECTION = Path(__file__).with_name('evaluation-selection-v1.json')
+SELECTION = Path(__file__).with_name('evaluation-selection-v2.json')
 
 
-def load_selection():
-    definition = json.loads(SELECTION.read_text())
+def load_selection(selection_path=SELECTION):
+    definition = json.loads(Path(selection_path).read_text())
     source = ROOT / definition['source_manifest']
     if hashlib.sha256(source.read_bytes()).hexdigest() != definition['source_manifest_sha256']:
         raise ValueError('Frozen source manifest changed')
     rows = json.loads(source.read_text())['instances']
     excluded = set(definition['excluded_domains'])
-    selected = [r for r in rows if r['domain'] not in excluded]
-    omitted = [r for r in rows if r['domain'] in excluded]
+    limits = definition.get('instance_number_limits', {})
+
+    def included(row):
+        domain = row['domain']
+        return domain not in excluded and (domain not in limits or
+               int(row['instance'].removeprefix('p')) <= limits[domain])
+
+    selected = [r for r in rows if included(r)]
+    omitted = [r for r in rows if not included(r)]
     identity = lambda r: f"{r['domain']}/{r['instance']}"
     if ([identity(r) for r in selected] != definition['instances'] or
             [identity(r) for r in omitted] != definition['excluded_instances']):

@@ -237,3 +237,17 @@ pins the original manifest hash and every selected/excluded identity. The
 [campaign instructions](../../../campaigns/osfond_full_suite/README.md)
 provide inspection and validation commands. No planners are rerun for this
 selection change, and final comparison configurations remain undecided.
+
+## Reduced evaluation subset v2 (7 December 2026)
+
+The user subsequently limited Icylake and Tireworld Truck to their first 15
+numbered instances each: Icylake `p01`–`p15`, Truck `p1`–`p15`. This removes
+15 Icylake and 59 Truck tasks from v1, leaving **159 tasks in 13 domains and
+621 distinct normalized budget queries**, with no absolute controls. All other
+domains remain unchanged; Earth Observation stays included and Zenotravel stays
+excluded. Numbering is numeric, not filename lexicographic order, and does not
+depend on planner outcomes.
+
+[Selection v2](../../../campaigns/osfond_full_suite/evaluation-selection-v2.json)
+is now the resolver default. Selection v1 and the complete 248-task construction
+remain preserved. No planner execution is needed for this manifest-only change.
