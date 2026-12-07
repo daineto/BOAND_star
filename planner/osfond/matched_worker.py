@@ -21,7 +21,7 @@ def main(argv=None):
     parser.add_argument('problem', type=Path)
     parser.add_argument('--budget', type=Fraction, required=True)
     parser.add_argument('--algorithm', choices=('joint','repeated'), required=True)
-    parser.add_argument('--heuristic', choices=('hmax','utility-sum','andor'), default='hmax')
+    parser.add_argument('--heuristic', choices=('blind','hmax','utility-sum','andor'), default='hmax')
     parser.add_argument('--cooperative-seconds', type=float, default=590)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)

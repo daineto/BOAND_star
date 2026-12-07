@@ -1,0 +1,7265 @@
+{
+  "schema_version": 1,
+  "campaign": "osfond_main",
+  "version": "1",
+  "selection_version": "osfond-evaluation-v2",
+  "evaluation_selection_path": "campaigns/osfond_full_suite/evaluation-selection-v2.json",
+  "evaluation_selection_sha256": "dc93bb9f937f1e0fbc57f0f5803eda3c4e2317e3b22522c6ea0f1e9d42b8e1d6",
+  "construction_path": "benchmarks/osfond/full_suite_v1/selection.json",
+  "construction_sha256": "4247641da98db5d42495914e6664bcd9d85daa9d16aea0de4eec6b80547422ef",
+  "ablation_rule": "First and upper-median numeric instance per domain, within main selection",
+  "ablation_instances": [
+    "acrobatics/p1",
+    "acrobatics/p5",
+    "beam-walk/p1",
+    "beam-walk/p4",
+    "blocksworld/p1",
+    "blocksworld/p8",
+    "chain-of-rooms/p1",
+    "chain-of-rooms/p6",
+    "doors/p1",
+    "doors/p8",
+    "earth-observation/p1",
+    "earth-observation/p8",
+    "elevators/p1",
+    "elevators/p8",
+    "first-responders/p1",
+    "first-responders/p6",
+    "icylake/p01",
+    "icylake/p08",
+    "islands/p1",
+    "islands/p6",
+    "miner/p1",
+    "miner/p6",
+    "tireworld/p1",
+    "tireworld/p8",
+    "tireworld-truck/p1",
+    "tireworld-truck/p8"
+  ],
+  "instances": [
+    {
+      "domain": "acrobatics",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p1-seed0.pddl",
+      "problem_sha256": "8f84fd91d701ad0e3815f307175d795b9481211c332f3cdaaf81a46faed4c75c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p2-seed0.pddl",
+      "problem_sha256": "444162ebb05c8d706ad954526d12e0be5a42bb479cf8cbbb6fabc7a8f6ff43a6",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p3-seed0.pddl",
+      "problem_sha256": "71a0f722e84e5b4027abb98e3aa49843af48c514bd544d9279b6be57044dbcf0",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p4-seed0.pddl",
+      "problem_sha256": "71926d873b9332a24688a016a2bf010de0cc662901af0e2bc3f9541c078e7c65",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 17,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 34,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "24",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p5-seed0.pddl",
+      "problem_sha256": "4f0c513343cf2689169f0ff4d191a2f83981197fa30a2bc6da6cc55a6d42e5d8",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 17
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 8,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 33,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 66,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "27",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p6-seed0.pddl",
+      "problem_sha256": "184cf50af69f8d82729351a207ad46bdbc32b891afa97529eaf63816e5569a22",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 33
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 16,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 65,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 130,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "36",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p7-seed0.pddl",
+      "problem_sha256": "ec973f7c9387e5241dcf9a843b93991a86acbba793b11dc9c142c821179388e5",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 65
+      }
+    },
+    {
+      "domain": "acrobatics",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 32,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 64,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 129,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 258,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "52",
+      "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+      "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+      "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p8-seed0.pddl",
+      "problem_sha256": "e1c12b0e5b5bd4b0e8d9ee8bb8d912eadf1d30e24f4e435521e4f63f89f067e8",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 129
+      }
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p1-seed0.pddl",
+      "problem_sha256": "385ac7695717611e2936758f05376f7e8d32482e8f5c3defb3583593a974ba7e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p2-seed0.pddl",
+      "problem_sha256": "1d23a5867780b572894a939d9bcb31dbea8c1330595dd2cb11b68d990fa6cd91",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p3-seed0.pddl",
+      "problem_sha256": "33b355de090dc2d7088a88400442c0634c4d4504248d7f9df60e766b85511d6c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 16
+      }
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 8,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 64,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "22",
+      "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p4-seed0.pddl",
+      "problem_sha256": "19491d8da5ae1b58560a8c642b2a651a2114ea31dc1e6c3dffe9aaec04b53787",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 32
+      }
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 16,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 64,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 128,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "28",
+      "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p5-seed0.pddl",
+      "problem_sha256": "dde13c3ef7704c115e36689c348efe0f8cd77444bb4e314e15ae80d43f3ead34",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 64
+      }
+    },
+    {
+      "domain": "beam-walk",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 32,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 64,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 128,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 256,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "38",
+      "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+      "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+      "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p6-seed0.pddl",
+      "problem_sha256": "5bd71b4b20a2651414dc7eca66f8669bd0f899bea2285afc14f36103ecfa9d91",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 128
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "30",
+      "maximum_utility": "91",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p1-seed0.pddl",
+      "problem_sha256": "1de1466433d5d6bee8e979034bb390ede91a01be9afc7f134112815d2f569d98",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "21",
+      "maximum_utility": "91",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p10-seed0.pddl",
+      "problem_sha256": "e65123b7b65cfcb70ceb67e19a43338bf149fcbc6454ad8d733ed13bf99d6a32",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 19,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 38,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "43",
+      "maximum_utility": "149",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p11-seed0.pddl",
+      "problem_sha256": "79f85ec4af1c62fe2e81d26e15f06846be8f4f2a87bffc6d37729af704127d4d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 19
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "30",
+      "maximum_utility": "144",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p12-seed0.pddl",
+      "problem_sha256": "7ac78191f2731a0bc383041b0f1a7f60bf284ac304af90822ee7d7860bc93951",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 16
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 17,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 34,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "70",
+      "maximum_utility": "155",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p13-seed0.pddl",
+      "problem_sha256": "d78cd9fc5a2363d687a09e4eabdb02e65eb002e0adfacaeacf6ae77fe4ad6a49",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 17
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 24,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "70",
+      "maximum_utility": "159",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p14-seed0.pddl",
+      "problem_sha256": "f357a281c666fd058ea8f211d4c1f2310e8a5551733ff2864424d798526df997",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 12
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 36,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "20",
+      "maximum_utility": "143",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p15-seed0.pddl",
+      "problem_sha256": "e4a188a0feb4c67fecbb52cb4048200305af6d0bfdb99992b51905d14e36f7dd",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "70",
+      "maximum_utility": "94",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p2-seed0.pddl",
+      "problem_sha256": "153d879dff599635e457418c755bd79fd990033908d8fc5d43873f135b02670e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "30",
+      "maximum_utility": "94",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p3-seed0.pddl",
+      "problem_sha256": "956e825092fa22a36861dd9d9f1be9f1fb782a63f3ddc389bbcd68b5b1cf78dc",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "15",
+      "maximum_utility": "75",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p4-seed0.pddl",
+      "problem_sha256": "61487d5b3a393de2d0499f49262c60cd8d284c76a5d61ca3506f6732f0777ff1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "81",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p5-seed0.pddl",
+      "problem_sha256": "8b512e9573bb768bc03d80178d7a816555f57f8d9c94ab8b5bbbf5106c3c090c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "40",
+      "maximum_utility": "85",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p6-seed0.pddl",
+      "problem_sha256": "3207fab7bf78bfda7fe73c2c430bd57b1361a0ae3a50726946e9ce29a0cddfd1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "84",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p7-seed0.pddl",
+      "problem_sha256": "7c5d3699a944596be3c628c1e5403fd0f244c4b7886f1567d10e827ad386b6e2",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "81",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p8-seed0.pddl",
+      "problem_sha256": "940ba40ea378c6115d0b3552ac2e275302daede00447821f9a0a05cdf30d7d40",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "blocksworld",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "20",
+      "maximum_utility": "94",
+      "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+      "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+      "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p9-seed0.pddl",
+      "problem_sha256": "f4ef4ef171c02d8b77c1d01b0d1bdb1bb16eafc99fa8caeb5832e461cde64908",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 6
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 36,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "104",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p1-seed0.pddl",
+      "problem_sha256": "88437c917eb9e25d5c8bbb4919654b1a5a4ed3472d28ae6c64447160b3ad3daf",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 49,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 99,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 198,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 396,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "20",
+      "maximum_utility": "1060",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p10-seed0.pddl",
+      "problem_sha256": "a23802fa96e9272fbaf31cc0f27af9d8e12f2f29aa004fe0de8b72af8f9bfff0",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 198
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 9,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 19,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 38,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 76,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "12",
+      "maximum_utility": "206",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p2-seed0.pddl",
+      "problem_sha256": "eef2034b31f88aa17220cf938d0224de4bf2a44b97e46111f31b81db85347769",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 38
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 14,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 29,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 58,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 116,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "319",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p3-seed0.pddl",
+      "problem_sha256": "bbd4754f14efe287049bf16238c34ed09933091d22de8a6d1b34d559190146c2",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 58
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 19,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 39,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 78,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 156,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "14",
+      "maximum_utility": "425",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p4-seed0.pddl",
+      "problem_sha256": "b3ec4c02fbb45bc82bc4b07a6c3075f5c15bf949b516a99cc89e7249ea734046",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 78
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 24,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 49,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 98,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 196,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "22",
+      "maximum_utility": "532",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p5-seed0.pddl",
+      "problem_sha256": "228e0296675190a439f4961b40f95670f04ef29f273031fe5f577e4e78e04141",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 98
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 29,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 59,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 118,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 236,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "14",
+      "maximum_utility": "630",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p6-seed0.pddl",
+      "problem_sha256": "8ea1fa69ab5993cdcc2bea35e90713f82d5b9396bd6c191e27bd34a4341099f6",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 118
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 34,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 69,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 138,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 276,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "19",
+      "maximum_utility": "746",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p7-seed0.pddl",
+      "problem_sha256": "3d8f95e971504fe18cff9c9d862b0125a74c39322520f6a9cc3bc595ddace826",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 138
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 39,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 79,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 158,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 316,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "28",
+      "maximum_utility": "849",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p8-seed0.pddl",
+      "problem_sha256": "e588b9a3ee28a334748eee97346b5162c8fa999e0821a6cc0abc50ae4b4278cb",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 158
+      }
+    },
+    {
+      "domain": "chain-of-rooms",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 44,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 89,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 178,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 356,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "21",
+      "maximum_utility": "950",
+      "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+      "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+      "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p9-seed0.pddl",
+      "problem_sha256": "6bfa0496573efb8c28d853713a89d28143e0c2de257947ec71cf01376a190324",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 178
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p1-seed0.pddl",
+      "problem_sha256": "9805f6fc97e9c1f7f6fdcb3a1682d6d23c6c232fa700cb612487f44a375b18f6",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 11,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 22,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p10-seed0.pddl",
+      "problem_sha256": "42e7e274a7d9961e39d62e9f041109c239dbae246990dd04c1f6d2932624fc0b",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 11
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 24,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p11-seed0.pddl",
+      "problem_sha256": "a0de19dda944ebe6a3052ec8622bafb0a0521446b0ba3907d24af5a2cc4cef87",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 12
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 13,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 26,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "7",
+      "maximum_utility": "17",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p12-seed0.pddl",
+      "problem_sha256": "d14942976dbf7d45d573fe8bef30b6af920b30cc39d3d91a7c87caee99732fa5",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 13
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 28,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "18",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p13-seed0.pddl",
+      "problem_sha256": "b026cc3db1dfeb1c69ea1a9b3ca297bcf457feeafd7c9e52e98fb06d0dbe9525",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 14
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 15,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 30,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p14-seed0.pddl",
+      "problem_sha256": "b02e5ec41ed9275b4f2cce5a76b81f232b1be283257677cde85f7555c5f1d0bc",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 15
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "18",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p15-seed0.pddl",
+      "problem_sha256": "7010c3256e6a1ff1f57120a8a4b325322d29a39059e40ed1b495fedf89f7e1b0",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 16
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p2-seed0.pddl",
+      "problem_sha256": "a1457e6fe3151a590f569dec67b31fae1e131e77218b3c3e2bb9ab82939b8a33",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p3-seed0.pddl",
+      "problem_sha256": "91ccda2f2197b4edefb919d3bcefd8a380ebc54eebb4e6aacd876f0aed256dd5",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p4-seed0.pddl",
+      "problem_sha256": "fba0eae65000f4c65cfd2bfe91d6cae5050ba07bef34a8aebcd13133d27ecf21",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p5-seed0.pddl",
+      "problem_sha256": "280e84f8a9043b25c5a90603c630fadab9c39659089f015ef2bf91734d02b7be",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 6
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p6-seed0.pddl",
+      "problem_sha256": "1f79663a07a0f35249987f8bc1a4ebe15c7199e1e060a774317ff091e6bb27a6",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "12",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p7-seed0.pddl",
+      "problem_sha256": "11d0d567ca6dc2d411da5fb5039d713db89759c7ef44861e5b8cfa3a980d934b",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "2",
+      "maximum_utility": "12",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p8-seed0.pddl",
+      "problem_sha256": "18ead428fcff7569f3509f04d5c0d13c6f8a84e816d6359acc2d81c3e49a4f6e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "doors",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 20,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/doors/domain-a297e279643bb954.pddl",
+      "domain_sha256": "a297e279643bb954dff4426e6e77687e74673e65d0733226bb1dcdb3df7ba4d4",
+      "problem_path": "benchmarks/osfond/full_suite_v1/doors/instances/p9-seed0.pddl",
+      "problem_sha256": "0a5e63d694ee55f928007c882ad548f9158bdf45fd5c14622c068945ee2e7f29",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 10
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "60",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p1-seed0.pddl",
+      "problem_sha256": "7454bc0b0da998cc4df728cd5ce3972c72cfb3ca2ad1a5b5958bdfec4e11bd34",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 8,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 17,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 35,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 70,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "233",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p10-seed0.pddl",
+      "problem_sha256": "fafd8b17c9443ad2824d196d116b3afe69ec1bc49665b61a6b9cbc9a4f25ea78",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 35
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p11-seed0.pddl",
+      "problem_sha256": "a334f5a344917e781e050041133a8240db8ffc7178841d9ad9f478f7902083bb",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 6,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 24,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 48,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "112",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p12-seed0.pddl",
+      "problem_sha256": "f446b3a1a3770bef855deff8214a4c04d5977edb5c56541f07823419e69e4b19",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 24
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 5,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 21,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 42,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "141",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p13-seed0.pddl",
+      "problem_sha256": "96e16c67305fef616afc75604cf0500c204ea13243c8830cfcc495b2d8e4e987",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 21
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 5,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 20,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 40,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "73",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p14-seed0.pddl",
+      "problem_sha256": "9d613e8c5233865face1ebdcde21c931d0f8c7d29bcfabff2d7292320c53b879",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 20
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 10,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 21,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 43,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 86,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "240",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p15-seed0.pddl",
+      "problem_sha256": "391840bdbe065f90f6bd074204312cf882eb8af213d0c7169f9d4a68d22fce32",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 43
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p2-seed0.pddl",
+      "problem_sha256": "c0a0ae7c91453b8f8d0b5011cd9092573578f753ed62b9d812e3008debf49d95",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 28,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "70",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p3-seed0.pddl",
+      "problem_sha256": "4bbe2e579d0ce72922a8e3676eb600600785998c7988fbe229220610c32a0c4c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 14
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 6,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 13,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 26,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 52,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "164",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p4-seed0.pddl",
+      "problem_sha256": "b5d9802348e4925d773a34b85ca1b8e0c66bde27159df68c4824ededc0371ac1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 26
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 6,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 24,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 48,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "133",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p5-seed0.pddl",
+      "problem_sha256": "5ad9c8e3173be97830d7a5ea2785b14ee075baa3bb08d3ee20cc5fbee6f980a4",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 24
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 11,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 22,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "60",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p6-seed0.pddl",
+      "problem_sha256": "7ea8266813a192e904d5020ada10fe935e0b9287cb072535275510de1cbf19d8",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 11
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 20,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "40",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p7-seed0.pddl",
+      "problem_sha256": "e20bac74024667bfb869324346ed639f4b338aac571f6c3ae644146ce64f8fbf",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 10
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p8-seed0.pddl",
+      "problem_sha256": "90cea284efdd518beb1dd9d45f8f4a9472513a31e8548c9b64b1124558c63747",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "earth-observation",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 4,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 36,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "115",
+      "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+      "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+      "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p9-seed0.pddl",
+      "problem_sha256": "65b8ed72e9f98cfb382f70687d7700e86e451d2f39df446a460915e2b26fff4d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 18
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 13,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 26,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "33",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p1-seed0.pddl",
+      "problem_sha256": "7886977bfc48df3c374aad2a1ef51517504830b0d75d3879faec40e1e4f73d2d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 13
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 8,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 32,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 64,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "65",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p10-seed0.pddl",
+      "problem_sha256": "6dc2f83eb55304e99b87e2aef620f0feaf81f87e412c16d9869d3564c893435d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 32
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 9,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 19,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 39,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 78,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "97",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p11-seed0.pddl",
+      "problem_sha256": "ce5408342cafa71a12d8dab9d718c50db86b90f3147cc249bacda3b691bb9c0d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 39
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 7,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 15,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 31,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 62,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "96",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p12-seed0.pddl",
+      "problem_sha256": "1583dada44c20d4811c2f54197010d301f8ca8877a7efe05377ce41b9dc7210b",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 31
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 12,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 25,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 50,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 100,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "94",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p13-seed0.pddl",
+      "problem_sha256": "1f48270e96d1d5a2b0e261ae6f83fb1ebd242c4b4b2e6ddaa8a7512ac1b545fa",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 50
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 10,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 20,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 40,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 80,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "5",
+      "maximum_utility": "97",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p14-seed0.pddl",
+      "problem_sha256": "ece2f482f1a240f8fea574e7cb3290616fce8c8253f7cea617437de000c60ccd",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 40
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 10,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 21,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 43,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 86,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "1",
+      "maximum_utility": "95",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p15-seed0.pddl",
+      "problem_sha256": "7b451d1c6984cc0325c5aeb61bbd4002e95eb37b484abee32a0afd7de30e2399",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 43
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "4",
+      "maximum_utility": "34",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p2-seed0.pddl",
+      "problem_sha256": "de6a5fe5aa2112874d4f6f3c4b86ee0c53bf8d650a0c24d358a0f4ad2eb03c2e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 15,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 30,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "33",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p3-seed0.pddl",
+      "problem_sha256": "c1a56dacec1e6b267af006781b5c2bc6d6896738e3a462e4f1319d6b6da4bc49",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 15
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 13,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 26,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "35",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p4-seed0.pddl",
+      "problem_sha256": "dc83d5470b28a267f7450bd70a250180ab77779e17961406799414569c561c5b",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 13
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 11,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 22,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "34",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p5-seed0.pddl",
+      "problem_sha256": "8da34f759e2ebb1e74fc626ac5b5c404e7e21ab14554de746c6e420d2d5dd28c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 11
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 5,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 20,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 40,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "63",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p6-seed0.pddl",
+      "problem_sha256": "c9fd73e9ca59548c443689636efc5616e7611be04bcefd7d448bf1354cdf08fc",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 20
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 5,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 11,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 22,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 44,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "63",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p7-seed0.pddl",
+      "problem_sha256": "14a1a964b0b2a9dcb7a6a5a3ca57d62b4d2efbef60432d5d0e33cac9bb194a06",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 22
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 7,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 15,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 30,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 60,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "65",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p8-seed0.pddl",
+      "problem_sha256": "017bdf58a7dbb228f743800094951c7f02f2279e95acf8213c9d3edf93890eaf",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 30
+      }
+    },
+    {
+      "domain": "elevators",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 7,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 29,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 58,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "65",
+      "domain_path": "benchmarks/osfond/full_suite_v1/elevators/domain-5cbe06fe9d94f970.pddl",
+      "domain_sha256": "5cbe06fe9d94f9703c85171c953cddf3a98c853a333b0d553518a188383de859",
+      "problem_path": "benchmarks/osfond/full_suite_v1/elevators/instances/p9-seed0.pddl",
+      "problem_sha256": "136154222167d66c077a85763c9a3680f0f81c388e6c6c2dc752b2bdfc344a5e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 29
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p1-seed0.pddl",
+      "problem_sha256": "790de655a56396b40bb2843bb976b515dd73bca1819cb53015f75bf3951cafca",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 3,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 24,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "113",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p10-seed0.pddl",
+      "problem_sha256": "5b60584d7dcb2060b61b769def66d83abe3e7574401e5ff2b8c0efd598bca66d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 12
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "30",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p2-seed0.pddl",
+      "problem_sha256": "3b70cfb340759919c46aa77f3982bc0fda6685c2e48010807920cbfc5e75c4c9",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "40",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p3-seed0.pddl",
+      "problem_sha256": "bb3f475486268c89b72397c7868297397c604020099f39d6d0d5a73d5f330bda",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "50",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p4-seed0.pddl",
+      "problem_sha256": "4cbaef8e19e9fc0f526717a67203a1e9fa0751f3c55fa3f483bb59aa4417cd04",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 6
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "60",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p5-seed0.pddl",
+      "problem_sha256": "1721338e7f06d171cdb2bcecc90a5d57cdcf9f3c4617628e740acf62594c08b6",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "4",
+      "maximum_utility": "74",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p6-seed0.pddl",
+      "problem_sha256": "c5e66ea05f85bbd1a6c719567ab6c9ca7bc9ce7e6051eeb94d3aa5f229990300",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "82",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p7-seed0.pddl",
+      "problem_sha256": "162ac7355b50e4dd00bb366f71e3290b7bc12db07b7dd4656406fe920ec95e20",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 20,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "94",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p8-seed0.pddl",
+      "problem_sha256": "56d6f77b657651d0e60c910f1ebfdc0963bd73f02c84ca9daf194a2e62834237",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 10
+      }
+    },
+    {
+      "domain": "first-responders",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 11,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 22,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "2",
+      "maximum_utility": "102",
+      "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+      "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+      "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p9-seed0.pddl",
+      "problem_sha256": "6da7e82f95aa5640afdde5dc86091a7894523ee1056c7c0a2571c71fec2b04a9",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 11
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p1-seed0.pddl",
+      "problem_sha256": "709057c015c1259d6854bdde0fdfa9990287e7d030cc2fb10ce4345f72f65002",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "32",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p10-seed0.pddl",
+      "problem_sha256": "ee6ac83abd2e5e23dc25c7c9049c6eb95680332fa70c81ebc19f758772f58b54",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p2-seed0.pddl",
+      "problem_sha256": "61c232c6df7478c359e451c51ca5b378b06b473e9bc1f0a32649b27ab92e61a8",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "12",
+      "maximum_utility": "22",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p3-seed0.pddl",
+      "problem_sha256": "1a6ff0ec56a3f2c40e75a5d920de412f7fc21aa47d5d0d439fece0670afaba70",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "22",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p4-seed0.pddl",
+      "problem_sha256": "a3dfe9feee892c6d83b7ff8e6df8f6a53de0d046b9429fd2996d13902afe5ca1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "24",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p5-seed0.pddl",
+      "problem_sha256": "075cab47d94d4d821b8faa5c362e0b98578216590f8e48cddaf9c1428725a307",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "24",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p6-seed0.pddl",
+      "problem_sha256": "dff55edc864633b40c7517da103ccc2070edcd020f6767ff0a07b9035457a25f",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "25",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p7-seed0.pddl",
+      "problem_sha256": "069805a55ed2e5bf6218ac744a26dce3a3fee96636a1c8658d43d638e6df956d",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "16",
+      "maximum_utility": "28",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p8-seed0.pddl",
+      "problem_sha256": "89edb1ac6b4f53e3ad156f68ddeaed7768eef574e428370aac9149d813ea1571",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "islands",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "28",
+      "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+      "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+      "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p9-seed0.pddl",
+      "problem_sha256": "ea50ae249b23edfca874e0f1681aa51cec5a7e7783a90a68e6ef8694225dd29c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "14",
+      "maximum_utility": "39",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p1-seed0.pddl",
+      "problem_sha256": "758c7cc9ad8bb480e597cfff81d6f35376cc89f0e2001c6aade6045da2603de0",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 7,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 14,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "105",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p10-seed0.pddl",
+      "problem_sha256": "e7c83c80335fce92db84b08af17657102454e5713b54617612b3084b895fa169",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 7
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 16,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "15",
+      "maximum_utility": "43",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p2-seed0.pddl",
+      "problem_sha256": "57a8d8745de1a6d56fab9ac4401ae1e7a3e2a906e8f2646909feb4074cfea32b",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 8
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "61",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p3-seed0.pddl",
+      "problem_sha256": "e9e575bf034dc26de7abe433fbbe128c8d0b14bd38341f36fc975aca16be2e59",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 6
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "14",
+      "maximum_utility": "90",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p4-seed0.pddl",
+      "problem_sha256": "3248602bd497de2c49a9d08d62aa77c89572e196fccdefd90552034d154a2b57",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "15",
+      "maximum_utility": "60",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p5-seed0.pddl",
+      "problem_sha256": "ffe3bcd2d2bcda8fc0ffc4be9ee0e65f8d1fc1829aa8866c2acd740603daedf1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 2,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 9,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 18,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "20",
+      "maximum_utility": "96",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p6-seed0.pddl",
+      "problem_sha256": "fc6d90d4d4ba10bbe22d2dd9300473cc863696c0000d2f2b6b4cb1dd84bea539",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 9
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "19",
+      "maximum_utility": "99",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p7-seed0.pddl",
+      "problem_sha256": "293580584d944651a536e23bf8224b0f0f3a22ec5ef78d47c82852b88e3e771f",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "106",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p8-seed0.pddl",
+      "problem_sha256": "92587523416a61e33eaa5e7653e3af2a494796b5c244ee182c9674535052cf03",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "miner",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "119",
+      "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+      "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p9-seed0.pddl",
+      "problem_sha256": "f31d633b3eba6b66dd162260f58b4a020f9b057a7f0b358d64f4f8322406e03a",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 6
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p1-seed0.pddl",
+      "problem_sha256": "069a5376e8afc5460b248c588f6f1e4e31c4fc3bffd992904c768a29002d0a3a",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 12,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "1",
+      "maximum_utility": "26",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p10-seed0.pddl",
+      "problem_sha256": "fe2204419d41bd764e86d917d2fda854afc5f9e1265cee57f2d2fc3ce6b7ad56",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 6
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "6",
+      "maximum_utility": "19",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p11-seed0.pddl",
+      "problem_sha256": "9af4eb5315340c86a5ba88c83b4e561a3932f1291eaf851e027d1f58251f5d47",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p12-seed0.pddl",
+      "problem_sha256": "c94c3455fa2436e326cfe25e30241c076808fb43d4e12f84aa225c984b55a504",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p13-seed0.pddl",
+      "problem_sha256": "5c1f58c2ae2f377610709ed418e25a94e1a6d3787084eb9b15ac233f3b9e33cf",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "19",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p14-seed0.pddl",
+      "problem_sha256": "c013300672946a3b835711fb6c70b32cb8dc5faffbba45fecc6200cea20022da",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p15-seed0.pddl",
+      "problem_sha256": "2bae3b78ec97e392382af7a71ed8bd29c3deddcbc82ac09a157283c58b17aef5",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "10",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p2-seed0.pddl",
+      "problem_sha256": "83fc2b56e2d26a1a05b282ab5c1d808e065ed8fcea3840446669a0ad5529ac6e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p3-seed0.pddl",
+      "problem_sha256": "63d905d9fef8ab01956529f5a0d9860853587b9b9cc29474eca6f290a8ef825a",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p4-seed0.pddl",
+      "problem_sha256": "364e8b122481cef169e2fcc6c0001dc79bd5342559dc7ab91a43e103e9679866",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "4",
+      "maximum_utility": "14",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p5-seed0.pddl",
+      "problem_sha256": "395db5890652ed38863d316125ad1c311277941d9a48686c0e9856631739074e",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "2",
+      "maximum_utility": "17",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p6-seed0.pddl",
+      "problem_sha256": "50ef08f060dd9cecfed34df42e84975f2c94f8c1be0fb943091ea7553f47e5d8",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "2",
+      "maximum_utility": "19",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p7-seed0.pddl",
+      "problem_sha256": "580928b3e8009fd28d2b2ba4262b718f9ac19d33300503f263970f60e87d99fe",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "6",
+      "maximum_utility": "18",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p8-seed0.pddl",
+      "problem_sha256": "1738e799a1986a3659285494a15ebfd6f4183d21f31c0d194e20d00ad7fb56e1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld-truck",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "2",
+      "maximum_utility": "21",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+      "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p9-seed0.pddl",
+      "problem_sha256": "495070f251669c89740c0e23405279665ff128d0a9708b38dc57cd2636ba17b7",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p1",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "5",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p1-seed0.pddl",
+      "problem_sha256": "7a64633f30f15945ca91693127f535b9633563132651bf11cee48478f4fde102",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "18",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p10-seed0.pddl",
+      "problem_sha256": "8cd52adb71dd13b46b005d51ac9c760c1dfc8861e622be9fe9dccc28e66f34b1",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "16",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p11-seed0.pddl",
+      "problem_sha256": "2694a3088902bfaea196a548aadbc04ca4cc8761f736b3ace4c07e46c7212c40",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p12-seed0.pddl",
+      "problem_sha256": "cc7ed3fdea0c2eef06da831b5c5e53e567ca94103d0a9d40b9460fd099086555",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "10",
+      "maximum_utility": "20",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p13-seed0.pddl",
+      "problem_sha256": "ee39d6c0a0016e2a189a03e26443b7399b07ce6dd60927d972a1d3f72fb41a8c",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "4",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p14-seed0.pddl",
+      "problem_sha256": "d7c9bdbdc125628a56e8c2f82479a8aedd472e65594d91096692d2582399ed6f",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "5",
+      "maximum_utility": "17",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p15-seed0.pddl",
+      "problem_sha256": "a974ee90a2d401f45cb41f2b306672dfa7399ba274de114334c45bb23ba26229",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p2",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "14",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p2-seed0.pddl",
+      "problem_sha256": "22220cb760e008be71bf39fa7999a6925928c774841002f85f07a6635491dbd6",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p3",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "1",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p3-seed0.pddl",
+      "problem_sha256": "e7be0575cc67a3c76f7d073a83ccfdb7fb9bef3f7d45b97a0a61f06d81ca1d0f",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p4",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p4-seed0.pddl",
+      "problem_sha256": "1cc7a96158c75a192cb2ee5986649524676554fdeda6c8e059cd9404e7723bc9",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p5",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "1",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p5-seed0.pddl",
+      "problem_sha256": "36f65e36d8c4c98198a422b010a50e1d3c2890c8633e97ae41dd4529cdbabb77",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p6",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p6-seed0.pddl",
+      "problem_sha256": "e19c5e09261951f737eadfb24be42f5a82f071fd4d6853c4058a490bb828f776",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p7",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "1",
+      "maximum_utility": "14",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p7-seed0.pddl",
+      "problem_sha256": "34ee7cd4ccb00d8221d59ced59cf256a81410a9c29b4a6e45008dee33b8f3aff",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p8",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "5",
+      "maximum_utility": "19",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p8-seed0.pddl",
+      "problem_sha256": "ecbfc0efa6391673e3cdd9d8ada3e826c83c81d55b5130e02cc9257b3adee522",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "tireworld",
+      "instance": "p9",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "3",
+      "maximum_utility": "16",
+      "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+      "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+      "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p9-seed0.pddl",
+      "problem_sha256": "9cfdb1053deacdcbc8d6b15f2a53a67a6558af7d7309876c18ffb390040dfa5f",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p01",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p01-seed0.pddl",
+      "problem_sha256": "ab5306b4b4101d1401b3af89339f0d35e949805156bc0cdbe6f1e7f68feab930",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p02",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p02-seed0.pddl",
+      "problem_sha256": "ebb2f458812826e05bb7516488e404cecaac8c4b19a8bb974f463626bcb5d879",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p03",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p03-seed0.pddl",
+      "problem_sha256": "c21c6a4dc28cd07d315b5e67fed2df8846cbaed39ab09ae13aa136c3c46bb611",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p04",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "14",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p04-seed0.pddl",
+      "problem_sha256": "108ee4c0313dfa822a8a82dcc62443bcc88f7e99bc12f4f21c33cdebee68e5cd",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p05",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "12",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p05-seed0.pddl",
+      "problem_sha256": "bb06513fe2aea24a75e4aa342176e5462204a5ee7d588ac293a23f5d49e7eaaf",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p06",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p06-seed0.pddl",
+      "problem_sha256": "f61a9a12b4d3029468f9b9e0f3da3a80024b7dd460e784f5c8fa0654711f4864",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p07",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p07-seed0.pddl",
+      "problem_sha256": "f34cd62a4294cb130382b43d2574fcf88eb527bd9fa2b947ec17d57845f044ef",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p08",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 8,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "11",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p08-seed0.pddl",
+      "problem_sha256": "22fdfa41c7534ec12f0e9e5fc9b436c13e6eceaa514f0e56cce5da451778babb",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 4
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p09",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p09-seed0.pddl",
+      "problem_sha256": "dfbf559c887bdef6de3e497d2dde9d9a8bc873481294293b70f165359aa33b87",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p10",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "15",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p10-seed0.pddl",
+      "problem_sha256": "efd23e762b201e308e87591be74cef59e7bbfacfed0c76f3d3817b64e0c474ca",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p11",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "14",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p11-seed0.pddl",
+      "problem_sha256": "515f8ff9d728bdcf5d5cbda10a081202e1268c37a6744e8cffd3f0dd2da0b099",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p12",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 4,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "14",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p12-seed0.pddl",
+      "problem_sha256": "25f1ac113b4761a125cff8c633c86f6a356e1a7fba21b51b324453d45cc4d3a4",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 2
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p13",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 1,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 5,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 10,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p13-seed0.pddl",
+      "problem_sha256": "c8709aebe4b349d1bd7a4e4fba7473c82a24c2a8db1c6285c0f2cd9d1b5ed055",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 5
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p14",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x",
+            "1/2x"
+          ],
+          "level": "1/4x / 1/2x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 2,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "12",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p14-seed0.pddl",
+      "problem_sha256": "0c9535addc9d8f38f6c8264db5e3df1eec38b1672ffcc385f1606bb70e578aca",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 1
+      }
+    },
+    {
+      "domain": "icylake",
+      "instance": "p15",
+      "seed": 0,
+      "budgets": [
+        {
+          "budget": 0,
+          "levels": [
+            "1/4x"
+          ],
+          "level": "1/4x"
+        },
+        {
+          "budget": 1,
+          "levels": [
+            "1/2x"
+          ],
+          "level": "1/2x"
+        },
+        {
+          "budget": 3,
+          "levels": [
+            "1x"
+          ],
+          "level": "1x"
+        },
+        {
+          "budget": 6,
+          "levels": [
+            "2x"
+          ],
+          "level": "2x"
+        }
+      ],
+      "initial_utility": "0",
+      "maximum_utility": "13",
+      "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+      "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+      "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p15-seed0.pddl",
+      "problem_sha256": "46cc2e9ecbe21ffd0c728ed5206f695ab52cafe1f7a078fae4fdf4258f4a1ea9",
+      "structural_duplicate_of": null,
+      "reference": {
+        "kind": "optimal-classical",
+        "cost": 3
+      }
+    }
+  ]
+}

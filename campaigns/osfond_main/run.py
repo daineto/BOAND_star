@@ -1,0 +1,47 @@
+"""Inspect or execute the fixed main OS/FOND heuristic comparison."""
+import argparse
+import json
+from pathlib import Path
+from experiment_support.osfond_main import ROOT, manifest, run
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--validate', action='store_true', help='Verify inputs and native installation without running searches')
+    parser.add_argument('--ablation', action='store_true', help='Only utility-sum on the fixed 26-task subset')
+    parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--memory-kb', type=int, default=6_000_000, help='Virtual memory per job, in KB')
+    parser.add_argument('--time-limit', type=float, help='Whole-job seconds including preprocessing and replay; default 600 (smoke 30)')
+    parser.add_argument('--cooperative-seconds', type=float, help='Cooperative whole-job allowance, strictly below --time-limit')
+    args = parser.parse_args()
+    path = Path(__file__).with_name('instances.json')
+    selection = json.loads(path.read_text())
+    options = dict(ablation=args.ablation, workers=args.workers, memory_kb=args.memory_kb,
+                   time_limit=args.time_limit, cooperative_seconds=args.cooperative_seconds)
+    if args.validate:
+        from experiment_support.osfond_calibration import sha
+        from planner.backends.downward import native_provenance
+        from planner.backends.grounding import translator_provenance
+        data = manifest(selection, Path('/RUN'), args.smoke, **options)
+        for row in data['instances']:
+            for key in ('domain', 'problem'):
+                if sha(ROOT/row[key+'_path']) != row[key+'_sha256']:
+                    raise ValueError('Frozen input changed')
+        native_provenance(); translator_provenance()
+        print(json.dumps(dict(profile=data['profile'], tasks=len(data['instances']),
+                              jobs=len(data['jobs']), workers=data['workers'],
+                              memory_kb=data['memory_kb'], timeout_seconds=data['timeout_seconds']), indent=2))
+        return
+    if args.dry_run:
+        print(json.dumps(manifest(selection, Path('/RUN'), args.smoke, **options), indent=2))
+        return
+    directory, report = run(selection, path, args.smoke, **options)
+    from analysis.osfond_main import export
+    output = ROOT/'outputs/osfond-main'/('smoke-analysis' if args.smoke else 'analysis')/directory.name
+    export(directory, output)
+
+
+if __name__ == '__main__':
+    main()

@@ -109,6 +109,10 @@ archive and the paper.
 
 ## Run an experimental campaign
 
+For the prepared OS/FOND main comparison (159 tasks, three main heuristics and
+a smaller aggregation supplement), use the [portable campaign guide](campaigns/osfond_main/README.md).
+Its dedicated launcher supports configurable time, memory and concurrency.
+
 Journal development uses the direct Fast Downward backend with hmax. Build the
 pinned native dependency once before running its profiles:
 

@@ -1,5 +1,11 @@
 # Adding and maintaining paper campaigns
 
+The prepared OS/FOND main comparison uses its dedicated
+[`campaigns.osfond_main.run`](../campaigns/osfond_main/README.md) launcher,
+with configurable per-job time/memory and worker count. It is not a registry
+entry for `experiment_support.run`. Its main and supplementary ablation profiles
+share a pinned evaluation selection and reuse matching controls in analysis.
+
 Scientific definitions live in `campaigns/<id>/`; shared mechanics live in
 `experiment_support/` and `analysis/`. ICAPS 2025 is the first campaign, not a
 shared default for future papers. Compatibility imports preserve old ICAPS

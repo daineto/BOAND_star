@@ -5,18 +5,18 @@ from analysis.osfond_matched import frontier
 from campaigns.osfond_heuristic_pilot.campaign import HEURISTICS
 
 
-def summarize(records):
+def summarize(records, *, heuristics=HEURISTICS):
     grouped = {}
     for row in records:
         key = row['domain'],row['instance'],row['budget']
         bucket = grouped.setdefault(key,{})
-        if row['heuristic'] not in HEURISTICS or row['heuristic'] in bucket:
+        if row['heuristic'] not in heuristics or row['heuristic'] in bucket:
             raise ValueError('Unknown or duplicate heuristic')
         bucket[row['heuristic']] = row
     comparisons = []
     for key,rows in sorted(grouped.items()):
-        if set(rows) != set(HEURISTICS):
-            raise ValueError('Every query requires all three heuristics')
+        if set(rows) != set(heuristics):
+            raise ValueError('Every query requires all configured heuristics')
         for left,right in combinations(rows.values(),2):
             if left['search_complete'] and right['search_complete']:
                 if frontier(left['points']) != frontier(right['points']):
@@ -30,10 +30,10 @@ def summarize(records):
                         raise ValueError(f'Incumbent contradicts completed heuristic front: {key}')
         comparisons.append(dict(domain=key[0],instance=key[1],budget=key[2],
             level=next(iter(rows.values()))['level'],normalization=next(iter(rows.values()))['normalization'],
-            complete={h:rows[h]['search_complete'] for h in HEURISTICS},
-            points={h:rows[h]['points'] for h in HEURISTICS}))
+            complete={h:rows[h]['search_complete'] for h in heuristics},
+            points={h:rows[h]['points'] for h in heuristics}))
     by_heuristic = {}
-    for h in HEURISTICS:
+    for h in heuristics:
         rows = [r for r in records if r['heuristic']==h]
         by_heuristic[h] = dict(jobs=len(rows),complete=sum(r['search_complete'] for r in rows),
             statuses=dict(Counter(r['status'] for r in rows)),
@@ -44,16 +44,16 @@ def summarize(records):
         all_complete=sum(all(c['complete'].values()) for c in comparisons)),comparisons
 
 
-def export(run,output):
+def export(run,output, *, expected_campaign=None, heuristics=HEURISTICS):
     import csv,hashlib,json
     from experiment_support.execution import atomic_json
     from campaigns.osfond_heuristic_pilot.campaign import CAMPAIGN,VERSION
     data = json.loads((run/'report.json').read_text())
-    if (data.get('campaign'),data.get('version')) != (CAMPAIGN,VERSION):
+    if (data.get('campaign'),data.get('version')) != (expected_campaign or (CAMPAIGN,VERSION)):
         raise ValueError('Wrong heuristic campaign/version')
     if json.loads((run/'status.json').read_text())['state'] != 'finished':
         raise ValueError('Execution not finished')
-    summary,comparisons = summarize(data['records'])
+    summary,comparisons = summarize(data['records'],heuristics=heuristics)
     if output.exists():raise ValueError('Choose a fresh analysis directory')
     output.mkdir(parents=True)
     atomic_json(output/'summary.json',dict(summary=summary,run=str(run.resolve()),report_sha256=hashlib.sha256((run/'report.json').read_bytes()).hexdigest()))
