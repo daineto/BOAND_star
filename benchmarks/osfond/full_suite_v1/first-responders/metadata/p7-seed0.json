@@ -1,0 +1,126 @@
+{
+  "domain": "first-responders",
+  "instance": "p7",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/first-responders/metadata/p7.json",
+  "original_domain_sha256": "0a94a36626950e3cb182ec041ea95468484600c0e0bd7dbd555e4dff37d67a3a",
+  "original_problem_sha256": "c7582aad5860c6cf87465f800b3e832e0c5785157a7710b7f75aa35e52d40c57",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 9,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 9,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 9,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/first-responders/p7/reference/reference.json",
+      "artifact_sha256": "aec7b94b9cfd8c4c9d37854ac3612cc5d69793c34037d7d7415e39f67d269ef3",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.23389498703181744,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 71152,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 376,
+        "generations": 8428,
+        "states": 3136,
+        "open": 2759
+      },
+      "grounding_seconds": 0.044174894224852324,
+      "search_seconds": 0.033603175077587366
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/first-responders/references/p7.json",
+    "record_sha256": "aec7b94b9cfd8c4c9d37854ac3612cc5d69793c34037d7d7415e39f67d269ef3"
+  },
+  "budgets": [
+    {
+      "budget": 2,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 4,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 9,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 18,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(have-victim-in-unit v2 m1)": 2,
+    "(nfire l1)": 10,
+    "(victim-status v1 healthy)": 10,
+    "(victim-status v2 healthy)": 10,
+    "(victim-status v3 healthy)": 10,
+    "(victim-status v4 healthy)": 10,
+    "(victim-status v5 healthy)": 10,
+    "(victim-status v6 healthy)": 10,
+    "(victim-status v7 healthy)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "first-responders/p7",
+    "eligible_count": 23,
+    "sampled_count": 1,
+    "eligible_sha256": "0e2db41ef879cd1216775f6adc6002a89c88036a9a37114d1a2ed31d5f38fd90",
+    "selected_non_goal_facts": [
+      "(have-victim-in-unit v2 m1)"
+    ],
+    "original_goal_literals": [
+      "(nfire l1)",
+      "(victim-status v1 healthy)",
+      "(victim-status v2 healthy)",
+      "(victim-status v3 healthy)",
+      "(victim-status v4 healthy)",
+      "(victim-status v5 healthy)",
+      "(victim-status v6 healthy)",
+      "(victim-status v7 healthy)"
+    ]
+  },
+  "initial_utility": "0",
+  "maximum_utility": "82",
+  "transition_audit": {
+    "actions": 31,
+    "distinct_outcome_signatures": 38
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/first-responders/domain-a110e446554ca47b.pddl",
+  "domain_sha256": "a110e446554ca47b3fadebf0064608e0dcfc1cda4db36a922057d89d7db37d88",
+  "problem_path": "benchmarks/osfond/full_suite_v1/first-responders/instances/p7-seed0.pddl",
+  "problem_sha256": "162ac7355b50e4dd00bb366f71e3290b7bc12db07b7dd4656406fe920ec95e20"
+}

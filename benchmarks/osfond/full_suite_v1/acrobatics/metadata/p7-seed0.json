@@ -1,0 +1,129 @@
+{
+  "domain": "acrobatics",
+  "instance": "p7",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/acrobatics/metadata/p7.json",
+  "original_domain_sha256": "c0fa63e1db7f454a2c867235487349cddb968775bc8dcdd38d39c234bd2fe1d9",
+  "original_problem_sha256": "52e6b5c61cd826c5d51eb99623cf49928a8ba9ad00bf785e553705095401a541",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 65,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "domain": "acrobatics",
+      "instance": "p7",
+      "status": "optimal",
+      "cost": 65,
+      "optimal": true,
+      "replayed": true,
+      "origin": "certified-recovery-reuse",
+      "certificate_heuristic": "native-unit-hmax",
+      "incumbent_cost": 65,
+      "artifact": "runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/acrobatics/p7/reference/reference.json",
+      "artifact_sha256": "67318d20d4372a60d98eb929b555e99dd32a3735b24374136f3659b5671eae12",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.28732897574082017,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 72484,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 128,
+        "generations": 1132,
+        "states": 383,
+        "open": 254
+      },
+      "grounding_seconds": 0.1122488952241838,
+      "search_seconds": 0.006522496696561575,
+      "report_path": "runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/manifest.json",
+      "report_sha256": "cb0f619b754758f907ab974aee4b99d775dc6c88640b5b8491e8803c2f3f5b5d",
+      "certificate_worker_sha256": "8d9de64c21d31dd77f486f5d7127fb30ea7d6a35746c13b6da38be6fd8fddf57"
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/acrobatics/references/p7.json",
+    "record_sha256": "67318d20d4372a60d98eb929b555e99dd32a3735b24374136f3659b5671eae12"
+  },
+  "budgets": [
+    {
+      "budget": 16,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 32,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 65,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 130,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(broken-leg)": 4,
+    "(position p0)": 3,
+    "(position p32)": 1,
+    "(position p52)": 2,
+    "(position p69)": 5,
+    "(position p75)": 1,
+    "(position p127)": 10,
+    "(up)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "acrobatics/p7",
+    "eligible_count": 128,
+    "sampled_count": 6,
+    "eligible_sha256": "d37e3c860c80187dc384d758c32f81327bbf77737346d25b13723002e90f60b5",
+    "selected_non_goal_facts": [
+      "(broken-leg)",
+      "(position p0)",
+      "(position p32)",
+      "(position p52)",
+      "(position p69)",
+      "(position p75)"
+    ],
+    "original_goal_literals": [
+      "(position p127)",
+      "(up)"
+    ]
+  },
+  "initial_utility": "3",
+  "maximum_utility": "36",
+  "transition_audit": {
+    "actions": 509,
+    "distinct_outcome_signatures": 1266
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+  "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+  "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p7-seed0.pddl",
+  "problem_sha256": "ec973f7c9387e5241dcf9a843b93991a86acbba793b11dc9c142c821179388e5"
+}

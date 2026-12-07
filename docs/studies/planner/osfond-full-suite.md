@@ -175,3 +175,44 @@ processes. The first new job (Blocksworld p12) certified an optimum; remaining
 jobs continue with native LM-cut. All 248 constructions and 38 prior certified
 costs remain reused. Keep source/inputs fixed. Final freeze remains automatic;
 this launch record does not claim the full suite's reference stage has finished.
+
+## Completed full suite (reviewed 7 December 2026)
+
+Definition-2 recovery finished successfully in 3,058.39 seconds (50.97 minutes).
+All 210 new LM-cut reference workers exited zero: 200 certified optima and ten
+resource-limited unresolved searches. No new external kills, worker errors or
+numerical validation failures occurred. With the 38 retained certified costs,
+the collection has 238 proven optimal references, including one zero-cost task.
+Execution source/input/backend/package integrity checks passed before freeze.
+
+The full collection is now frozen at `benchmarks/osfond/full_suite_v1/`:
+
+| Category | Tasks | Distinct budget queries |
+| --- | ---: | ---: |
+| Positive proven optimal classical reference | 237 | 930 normalized |
+| Zero-reference control | 1 | 4 absolute |
+| Unresolved-reference controls | 10 | 40 absolute |
+| Total | 248 | 974 |
+
+All ten unresolved tasks are Zenotravel p6–p15. No reference incumbent was found
+within those attempts; this does not establish unsolvability. They remain in the
+collection with explicit absolute controls, never an invented normalized cost.
+The zero-reference control is Zenotravel p1. Twenty-seven assignments have no
+incidental rewards under the frozen floor rule, and the one source duplicate
+remains marked. No tasks were filtered by reference availability or solver wins.
+
+Every task retains utility/eligibility metadata, independent transition/unit-cost
+audit, initial stopping-policy replay, original-source hashes and reference
+provenance. Replayed reference plans/certificates or unresolved diagnostic records
+are copied into each domain's `references/` directory. The inventory includes
+all final collection files; shared domain files preserve identical content.
+Budget query metadata preserves merged labels when integer rounding produces
+duplicates. No `:bound` is inserted into the shared utility problem templates.
+
+The dedicated `--validate` command passes again after completion, verifying file
+hashes, reference records/plan lengths, utility sampling and budget rules. Original
+source files and all historical collections remain intact. This is completion of
+benchmark construction, not completion or launch of the final planner comparison.
+Final comparison configurations and reporting rules still need to be fixed before
+running that campaign. The 237 normalized tasks and 11 controls must be reported
+separately in such an evaluation.

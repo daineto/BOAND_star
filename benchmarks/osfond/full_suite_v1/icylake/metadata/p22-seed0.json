@@ -1,0 +1,112 @@
+{
+  "domain": "icylake",
+  "instance": "p22",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/icylake/metadata/p22.json",
+  "original_domain_sha256": "756541601e1720cf8767b50ee4b48500d4b750e269d73821be3ebda2c5ee1f96",
+  "original_problem_sha256": "4c35e11728bde7e52c66776880cd4ac163e86012bfbb42b4a5df01ce1d81887c",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 5,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 5,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 5,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/icylake/p22/reference/reference.json",
+      "artifact_sha256": "232fc72ad3c4fb248db106e6737f3d74c1719bf0a65cebe6dec09cb838899f9c",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.20124386297538877,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 68764,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 7,
+        "generations": 33,
+        "states": 19,
+        "open": 11
+      },
+      "grounding_seconds": 0.05287348572164774,
+      "search_seconds": 0.0007503638043999672
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/icylake/references/p22.json",
+    "record_sha256": "232fc72ad3c4fb248db106e6737f3d74c1719bf0a65cebe6dec09cb838899f9c"
+  },
+  "budgets": [
+    {
+      "budget": 1,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 5,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 10,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(at tile_2_3)": 3,
+    "(at tile_5_0)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "icylake/p22",
+    "eligible_count": 34,
+    "sampled_count": 1,
+    "eligible_sha256": "44480c4a91ff1aa7e7580c6815436a7327fc5d53890b4049afddc554844c4a3c",
+    "selected_non_goal_facts": [
+      "(at tile_2_3)"
+    ],
+    "original_goal_literals": [
+      "(at tile_5_0)"
+    ]
+  },
+  "initial_utility": "0",
+  "maximum_utility": "13",
+  "transition_audit": {
+    "actions": 80,
+    "distinct_outcome_signatures": 143
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/icylake/domain-bb4a61ef1e9281a3.pddl",
+  "domain_sha256": "bb4a61ef1e9281a3137f8bf00eaa532b59397c47e15a82b70cea1dd21d0213c5",
+  "problem_path": "benchmarks/osfond/full_suite_v1/icylake/instances/p22-seed0.pddl",
+  "problem_sha256": "92824f8084182026942e58bedf6fe9c7fa99cd68acf240ea3d7d283574c00294"
+}

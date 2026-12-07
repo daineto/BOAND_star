@@ -1,0 +1,129 @@
+{
+  "domain": "beam-walk",
+  "instance": "p6",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/beam-walk/metadata/p6.json",
+  "original_domain_sha256": "7822d52ac32c969bbd1e280cfb7490a0e989e7eb0eed4e6532617b1ffef1710b",
+  "original_problem_sha256": "9b90d10422a002871528927be7017efda11d440cf0d5206f8ef3e16cb1f8d3fe",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 128,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "domain": "beam-walk",
+      "instance": "p6",
+      "status": "optimal",
+      "cost": 128,
+      "optimal": true,
+      "replayed": true,
+      "origin": "certified-recovery-reuse",
+      "certificate_heuristic": "native-unit-hmax",
+      "incumbent_cost": 128,
+      "artifact": "runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/beam-walk/p6/reference/reference.json",
+      "artifact_sha256": "d5940e81dd5baa44dc12929959a0fab39daf8ffa971a196bd11b47d9f2d999ce",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.21960070310160518,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 67560,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 128,
+        "generations": 255,
+        "states": 256,
+        "open": 127
+      },
+      "grounding_seconds": 0.05442951386794448,
+      "search_seconds": 0.004177876282483339,
+      "report_path": "runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/manifest.json",
+      "report_sha256": "cb0f619b754758f907ab974aee4b99d775dc6c88640b5b8491e8803c2f3f5b5d",
+      "certificate_worker_sha256": "8d9de64c21d31dd77f486f5d7127fb30ea7d6a35746c13b6da38be6fd8fddf57"
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/beam-walk/references/p6.json",
+    "record_sha256": "d5940e81dd5baa44dc12929959a0fab39daf8ffa971a196bd11b47d9f2d999ce"
+  },
+  "budgets": [
+    {
+      "budget": 32,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 64,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 128,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 256,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(position p121)": 5,
+    "(position p124)": 3,
+    "(position p16)": 4,
+    "(position p25)": 2,
+    "(position p4)": 1,
+    "(position p47)": 3,
+    "(position p127)": 10,
+    "(up)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "beam-walk/p6",
+    "eligible_count": 127,
+    "sampled_count": 6,
+    "eligible_sha256": "8cbc37fef10874b8d733ec2fcd129d24305935413a0e9554686a9dd4450935c6",
+    "selected_non_goal_facts": [
+      "(position p121)",
+      "(position p124)",
+      "(position p16)",
+      "(position p25)",
+      "(position p4)",
+      "(position p47)"
+    ],
+    "original_goal_literals": [
+      "(position p127)",
+      "(up)"
+    ]
+  },
+  "initial_utility": "0",
+  "maximum_utility": "38",
+  "transition_audit": {
+    "actions": 255,
+    "distinct_outcome_signatures": 382
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/beam-walk/domain-ba68e1fe743a26d1.pddl",
+  "domain_sha256": "ba68e1fe743a26d13382edc146f1f1ac82b1a520f7d77f6c39f86fa59fc41835",
+  "problem_path": "benchmarks/osfond/full_suite_v1/beam-walk/instances/p6-seed0.pddl",
+  "problem_sha256": "5bd71b4b20a2651414dc7eca66f8669bd0f899bea2285afc14f36103ecfa9d91"
+}

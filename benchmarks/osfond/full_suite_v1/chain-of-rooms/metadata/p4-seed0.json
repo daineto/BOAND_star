@@ -1,0 +1,202 @@
+{
+  "domain": "chain-of-rooms",
+  "instance": "p4",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/chain-of-rooms/metadata/p4.json",
+  "original_domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+  "original_problem_sha256": "c2c52575e08b35b890118ca40e0dd8a75ecde63c7aee09114c7fbea565c8210d",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 78,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 78,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 78,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/chain-of-rooms/p4/reference/reference.json",
+      "artifact_sha256": "c82d5a1f3e4f15583c2c00100aefd4c35e3ee39dcd7c819dc38f8a9687da57e1",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.22600130876526237,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 67576,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 78,
+        "generations": 232,
+        "states": 194,
+        "open": 115
+      },
+      "grounding_seconds": 0.04507657792419195,
+      "search_seconds": 0.02335789194330573
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/references/p4.json",
+    "record_sha256": "c82d5a1f3e4f15583c2c00100aefd4c35e3ee39dcd7c819dc38f8a9687da57e1"
+  },
+  "budgets": [
+    {
+      "budget": 19,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 39,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 78,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 156,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(agent_position r6)": 2,
+    "(door_unlocked r35)": 5,
+    "(door_unlocked r7)": 3,
+    "(door_unlocked r8)": 5,
+    "(light_off r31)": 4,
+    "(light_on r2)": 1,
+    "(light_on r33)": 5,
+    "(visited r1)": 10,
+    "(visited r10)": 10,
+    "(visited r11)": 10,
+    "(visited r12)": 10,
+    "(visited r13)": 10,
+    "(visited r14)": 10,
+    "(visited r15)": 10,
+    "(visited r16)": 10,
+    "(visited r17)": 10,
+    "(visited r18)": 10,
+    "(visited r19)": 10,
+    "(visited r2)": 10,
+    "(visited r20)": 10,
+    "(visited r21)": 10,
+    "(visited r22)": 10,
+    "(visited r23)": 10,
+    "(visited r24)": 10,
+    "(visited r25)": 10,
+    "(visited r26)": 10,
+    "(visited r27)": 10,
+    "(visited r28)": 10,
+    "(visited r29)": 10,
+    "(visited r3)": 10,
+    "(visited r30)": 10,
+    "(visited r31)": 10,
+    "(visited r32)": 10,
+    "(visited r33)": 10,
+    "(visited r34)": 10,
+    "(visited r35)": 10,
+    "(visited r36)": 10,
+    "(visited r37)": 10,
+    "(visited r38)": 10,
+    "(visited r39)": 10,
+    "(visited r4)": 10,
+    "(visited r40)": 10,
+    "(visited r5)": 10,
+    "(visited r6)": 10,
+    "(visited r7)": 10,
+    "(visited r8)": 10,
+    "(visited r9)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "chain-of-rooms/p4",
+    "eligible_count": 157,
+    "sampled_count": 7,
+    "eligible_sha256": "201366918174ec72cd333eeb387444a4c2c235886aa08543bac60f4ac9c3feb3",
+    "selected_non_goal_facts": [
+      "(agent_position r6)",
+      "(door_unlocked r35)",
+      "(door_unlocked r7)",
+      "(door_unlocked r8)",
+      "(light_off r31)",
+      "(light_on r2)",
+      "(light_on r33)"
+    ],
+    "original_goal_literals": [
+      "(visited r1)",
+      "(visited r10)",
+      "(visited r11)",
+      "(visited r12)",
+      "(visited r13)",
+      "(visited r14)",
+      "(visited r15)",
+      "(visited r16)",
+      "(visited r17)",
+      "(visited r18)",
+      "(visited r19)",
+      "(visited r2)",
+      "(visited r20)",
+      "(visited r21)",
+      "(visited r22)",
+      "(visited r23)",
+      "(visited r24)",
+      "(visited r25)",
+      "(visited r26)",
+      "(visited r27)",
+      "(visited r28)",
+      "(visited r29)",
+      "(visited r3)",
+      "(visited r30)",
+      "(visited r31)",
+      "(visited r32)",
+      "(visited r33)",
+      "(visited r34)",
+      "(visited r35)",
+      "(visited r36)",
+      "(visited r37)",
+      "(visited r38)",
+      "(visited r39)",
+      "(visited r4)",
+      "(visited r40)",
+      "(visited r5)",
+      "(visited r6)",
+      "(visited r7)",
+      "(visited r8)",
+      "(visited r9)"
+    ]
+  },
+  "initial_utility": "14",
+  "maximum_utility": "425",
+  "transition_audit": {
+    "actions": 156,
+    "distinct_outcome_signatures": 195
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+  "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+  "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p4-seed0.pddl",
+  "problem_sha256": "b3ec4c02fbb45bc82bc4b07a6c3075f5c15bf949b516a99cc89e7249ea734046"
+}

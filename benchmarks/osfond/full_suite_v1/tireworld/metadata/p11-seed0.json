@@ -1,0 +1,114 @@
+{
+  "domain": "tireworld",
+  "instance": "p11",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/tireworld/metadata/p11.json",
+  "original_domain_sha256": "06132df7a7e79ce685a8c0f36c501fb92b6eab9ac8c8e4c2dade917cd0211ddf",
+  "original_problem_sha256": "3eaf769ae703a223691033e582ecb88c22651010e055f8e06252f6aeec787223",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 2,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 2,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 2,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/tireworld/p11/reference/reference.json",
+      "artifact_sha256": "38d7d8cbe56f09fc063d22a0dc33cfcb1c2f89f9c04afdfdffb0601b359b2e5b",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.20390167366713285,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 68208,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 2,
+        "generations": 22,
+        "states": 15,
+        "open": 12
+      },
+      "grounding_seconds": 0.05233376892283559,
+      "search_seconds": 0.0009409529156982899
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/tireworld/references/p11.json",
+    "record_sha256": "38d7d8cbe56f09fc063d22a0dc33cfcb1c2f89f9c04afdfdffb0601b359b2e5b"
+  },
+  "budgets": [
+    {
+      "budget": 0,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 1,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 4,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(spare-in n30)": 3,
+    "(vehicle-at n30)": 3,
+    "(vehicle-at n18)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "tireworld/p11",
+    "eligible_count": 54,
+    "sampled_count": 2,
+    "eligible_sha256": "104969b9442672e09dbfc726c3aa06a215c842ce2048741b8932f2b57a88c11c",
+    "selected_non_goal_facts": [
+      "(spare-in n30)",
+      "(vehicle-at n30)"
+    ],
+    "original_goal_literals": [
+      "(vehicle-at n18)"
+    ]
+  },
+  "initial_utility": "3",
+  "maximum_utility": "16",
+  "transition_audit": {
+    "actions": 161,
+    "distinct_outcome_signatures": 306
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/tireworld/domain-1d6bbebf15b1adfb.pddl",
+  "domain_sha256": "1d6bbebf15b1adfb55a46728ed2ec2538ecf72f9510d3dd74db97b0f032f3376",
+  "problem_path": "benchmarks/osfond/full_suite_v1/tireworld/instances/p11-seed0.pddl",
+  "problem_sha256": "2694a3088902bfaea196a548aadbc04ca4cc8761f736b3ace4c07e46c7212c40"
+}

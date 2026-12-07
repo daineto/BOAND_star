@@ -1,0 +1,164 @@
+{
+  "domain": "miner",
+  "instance": "p7",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/miner/metadata/p7.json",
+  "original_domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+  "original_problem_sha256": "baffc52a36fb11d4ee68b6c1cf1c42482ceb585f01d9151e33d33f09064803bf",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 5,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 5,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 5,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/miner/p7/reference/reference.json",
+      "artifact_sha256": "864f9acc81317fabf71d2f0d1e87c069d0e174e663c3aa584c33f03344362a9f",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.23519786540418863,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 70648,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 22,
+        "generations": 120,
+        "states": 92,
+        "open": 69
+      },
+      "grounding_seconds": 0.07010302599519491,
+      "search_seconds": 0.005773332901299
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/miner/references/p7.json",
+    "record_sha256": "864f9acc81317fabf71d2f0d1e87c069d0e174e663c3aa584c33f03344362a9f"
+  },
+  "budgets": [
+    {
+      "budget": 1,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 5,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 10,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(person-at l35)": 2,
+    "(rock-at r1 l25)": 5,
+    "(rock-at r1 l74)": 3,
+    "(rock-at r2 l22)": 5,
+    "(rock-at r3 l15)": 2,
+    "(rock-at r3 l21)": 5,
+    "(rock-at r3 l31)": 3,
+    "(rock-at r3 l75)": 5,
+    "(rock-at r3 l83)": 2,
+    "(rock-at r4 l105)": 1,
+    "(rock-at r5 l101)": 2,
+    "(rock-at r5 l75)": 4,
+    "(rock-at r6 l14)": 4,
+    "(rock-at r6 l51)": 5,
+    "(rock-at r7 l63)": 1,
+    "(rock-at r7 l92)": 4,
+    "(rock-at r8 l101)": 4,
+    "(rock-at r8 l11)": 1,
+    "(rock-at r8 l21)": 5,
+    "(rock-at r8 l34)": 4,
+    "(rock-at r8 l71)": 1,
+    "(rock-at r8 l85)": 1,
+    "(rock-at r9 l101)": 4,
+    "(rock-at r9 l42)": 1,
+    "(rock-at r9 l53)": 3,
+    "(rock-at r9 l64)": 2,
+    "(goldcount-3)": 10,
+    "(person-alive)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "miner/p7",
+    "eligible_count": 524,
+    "sampled_count": 26,
+    "eligible_sha256": "51f3ddd076fd87fb57e01673b852e27bc85f4d391be70750e9946dd45b8a2d74",
+    "selected_non_goal_facts": [
+      "(person-at l35)",
+      "(rock-at r1 l25)",
+      "(rock-at r1 l74)",
+      "(rock-at r2 l22)",
+      "(rock-at r3 l15)",
+      "(rock-at r3 l21)",
+      "(rock-at r3 l31)",
+      "(rock-at r3 l75)",
+      "(rock-at r3 l83)",
+      "(rock-at r4 l105)",
+      "(rock-at r5 l101)",
+      "(rock-at r5 l75)",
+      "(rock-at r6 l14)",
+      "(rock-at r6 l51)",
+      "(rock-at r7 l63)",
+      "(rock-at r7 l92)",
+      "(rock-at r8 l101)",
+      "(rock-at r8 l11)",
+      "(rock-at r8 l21)",
+      "(rock-at r8 l34)",
+      "(rock-at r8 l71)",
+      "(rock-at r8 l85)",
+      "(rock-at r9 l101)",
+      "(rock-at r9 l42)",
+      "(rock-at r9 l53)",
+      "(rock-at r9 l64)"
+    ],
+    "original_goal_literals": [
+      "(goldcount-3)",
+      "(person-alive)"
+    ]
+  },
+  "initial_utility": "19",
+  "maximum_utility": "99",
+  "transition_audit": {
+    "actions": 1084,
+    "distinct_outcome_signatures": 1108
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+  "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+  "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p7-seed0.pddl",
+  "problem_sha256": "293580584d944651a536e23bf8224b0f0f3a22ec5ef78d47c82852b88e3e771f"
+}

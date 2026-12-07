@@ -1,0 +1,92 @@
+{
+  "domain": "islands",
+  "instance": "p1",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/islands/metadata/p1.json",
+  "original_domain_sha256": "07fd0f9b315da0ffd1f0b48dece6182a3cb3853baa2ccbe5122c318481fde8a3",
+  "original_problem_sha256": "f8c390de77216e4e72160e15300245645484dbae4d41165ae77d46384bb811f1",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 1,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "domain": "islands",
+      "instance": "p1",
+      "status": "optimal",
+      "cost": 1,
+      "optimal": true,
+      "replayed": true,
+      "origin": "certified-pilot-reuse",
+      "artifact": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/islands/p1/deterministic/reference.json",
+      "artifact_sha256": "c29eca284cc0f281fd2281db7408be026008b256d581037ef0176675fa62b1f4",
+      "report_path": "runs/osfond_reference_pilot/2026-12-06T14-17-47Z-6f602885/report.json",
+      "report_sha256": "d8ae8cfeb4bac502ec906a1a5dfb93c6e43355cc6e8b096a7ac850309bc81297",
+      "checked_source_sha256": {
+        "planner/reference_search.py": "5a111160247d522d4f6d9340ffe3532bda8ef6447dafad4c61dbfb6534c139a4",
+        "planner/reference_pddl.py": "1117e88dbf596c4c7746c8edff87965dc2eb959870988d63d890cbf5df2295b1",
+        "analysis/reference_replay.py": "e9b44ae740a5585b2ee3768e1145631e0d51e5645430f6141831c4d8c6f95de8"
+      },
+      "certificate_worker_sha256": "8d9de64c21d31dd77f486f5d7127fb30ea7d6a35746c13b6da38be6fd8fddf57",
+      "certificate_heuristic": "native-unit-hmax"
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/islands/references/p1.json",
+    "record_sha256": "c29eca284cc0f281fd2281db7408be026008b256d581037ef0176675fa62b1f4"
+  },
+  "budgets": [
+    {
+      "budget": 0,
+      "levels": [
+        "1/4x",
+        "1/2x"
+      ],
+      "level": "1/4x / 1/2x"
+    },
+    {
+      "budget": 1,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(person-alive)": 10,
+    "(person-at l21-2)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "islands/p1",
+    "eligible_count": 7,
+    "sampled_count": 0,
+    "eligible_sha256": "e6115f9fcbb395854013ae08aa141f6be68943fb93bb17ae48fc41fcaa8add97",
+    "selected_non_goal_facts": [],
+    "original_goal_literals": [
+      "(person-alive)",
+      "(person-at l21-2)"
+    ]
+  },
+  "initial_utility": "10",
+  "maximum_utility": "20",
+  "transition_audit": {
+    "actions": 24,
+    "distinct_outcome_signatures": 28
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/islands/domain-b04041b19e402e01.pddl",
+  "domain_sha256": "b04041b19e402e015ebbdae414da1fe3a5d632cf25facb26f04f8cabb9775cdc",
+  "problem_path": "benchmarks/osfond/full_suite_v1/islands/instances/p1-seed0.pddl",
+  "problem_sha256": "709057c015c1259d6854bdde0fdfa9990287e7d030cc2fb10ce4345f72f65002"
+}

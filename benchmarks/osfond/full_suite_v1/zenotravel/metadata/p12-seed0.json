@@ -1,0 +1,198 @@
+{
+  "domain": "zenotravel",
+  "instance": "p12",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/zenotravel/metadata/p12.json",
+  "original_domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+  "original_problem_sha256": "d905a6ac5d6907b4d8765592962d6c8a99d735119535ffb8e6f7c543fa42fad1",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "unresolved-control",
+    "cost": null,
+    "status": "unresolved-at-limit",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "unresolved-at-limit",
+      "cost": null,
+      "optimal": false,
+      "replayed": false,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": null,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/zenotravel/p12/reference/reference.json",
+      "artifact_sha256": "2a8537baff00f49589b4fdec68d4ac9da0d84ae02b8b7ac676e61762ece48756",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 590.4717564042658,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 291768,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 629,
+        "generations": 67874,
+        "states": 50344,
+        "open": 49715
+      },
+      "grounding_seconds": 0.8238270659931004,
+      "search_seconds": 589.221228542272
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/zenotravel/references/p12.json",
+    "record_sha256": "2a8537baff00f49589b4fdec68d4ac9da0d84ae02b8b7ac676e61762ece48756"
+  },
+  "budgets": [
+    {
+      "budget": 0,
+      "levels": [
+        "absolute-0"
+      ],
+      "level": "absolute-0"
+    },
+    {
+      "budget": 1,
+      "levels": [
+        "absolute-1"
+      ],
+      "level": "absolute-1"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "absolute-2"
+      ],
+      "level": "absolute-2"
+    },
+    {
+      "budget": 4,
+      "levels": [
+        "absolute-4"
+      ],
+      "level": "absolute-4"
+    }
+  ],
+  "utilities": {
+    "(at-aircraft a2 c3)": 4,
+    "(at-aircraft a3 c0)": 1,
+    "(at-aircraft a3 c15)": 5,
+    "(at-aircraft a4 c10)": 2,
+    "(at-aircraft a4 c6)": 3,
+    "(at-aircraft a4 c7)": 4,
+    "(at-aircraft a5 c0)": 2,
+    "(at-aircraft a5 c7)": 1,
+    "(at-aircraft a5 c9)": 4,
+    "(at-person p4 c14)": 2,
+    "(at-person p5 c2)": 3,
+    "(at-person p6 c6)": 1,
+    "(boarding p3 a5)": 5,
+    "(boarding p9 a4)": 2,
+    "(debarking p5 a4)": 3,
+    "(debarking p6 a0)": 2,
+    "(flying a0 c2)": 5,
+    "(flying a1 c6)": 2,
+    "(flying a2 c3)": 3,
+    "(flying a3 c8)": 4,
+    "(flying a4 c15)": 2,
+    "(flying a5 c10)": 3,
+    "(flying a5 c6)": 2,
+    "(fuel-level a0 f4)": 4,
+    "(fuel-level a2 f0)": 1,
+    "(in p0 a0)": 3,
+    "(in p3 a0)": 5,
+    "(in p8 a5)": 3,
+    "(refueling a3)": 1,
+    "(zooming a0 c12)": 5,
+    "(zooming a0 c9)": 2,
+    "(zooming a2 c16)": 1,
+    "(zooming a4 c12)": 3,
+    "(zooming a4 c2)": 4,
+    "(zooming a5 c14)": 5,
+    "(at-person p0 c2)": 10,
+    "(at-person p1 c13)": 10,
+    "(at-person p2 c13)": 10,
+    "(at-person p3 c16)": 10,
+    "(at-person p4 c4)": 10,
+    "(at-person p5 c6)": 10,
+    "(at-person p6 c4)": 10,
+    "(at-person p7 c16)": 10,
+    "(at-person p8 c8)": 10,
+    "(at-person p9 c12)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "zenotravel/p12",
+    "eligible_count": 708,
+    "sampled_count": 35,
+    "eligible_sha256": "0df67ab79e4135a90f2f3884dfb5fec019e6f6bfed3e78dcf6022ae5a554c8c2",
+    "selected_non_goal_facts": [
+      "(at-aircraft a2 c3)",
+      "(at-aircraft a3 c0)",
+      "(at-aircraft a3 c15)",
+      "(at-aircraft a4 c10)",
+      "(at-aircraft a4 c6)",
+      "(at-aircraft a4 c7)",
+      "(at-aircraft a5 c0)",
+      "(at-aircraft a5 c7)",
+      "(at-aircraft a5 c9)",
+      "(at-person p4 c14)",
+      "(at-person p5 c2)",
+      "(at-person p6 c6)",
+      "(boarding p3 a5)",
+      "(boarding p9 a4)",
+      "(debarking p5 a4)",
+      "(debarking p6 a0)",
+      "(flying a0 c2)",
+      "(flying a1 c6)",
+      "(flying a2 c3)",
+      "(flying a3 c8)",
+      "(flying a4 c15)",
+      "(flying a5 c10)",
+      "(flying a5 c6)",
+      "(fuel-level a0 f4)",
+      "(fuel-level a2 f0)",
+      "(in p0 a0)",
+      "(in p3 a0)",
+      "(in p8 a5)",
+      "(refueling a3)",
+      "(zooming a0 c12)",
+      "(zooming a0 c9)",
+      "(zooming a2 c16)",
+      "(zooming a4 c12)",
+      "(zooming a4 c2)",
+      "(zooming a5 c14)"
+    ],
+    "original_goal_literals": [
+      "(at-person p0 c2)",
+      "(at-person p1 c13)",
+      "(at-person p2 c13)",
+      "(at-person p3 c16)",
+      "(at-person p4 c4)",
+      "(at-person p5 c6)",
+      "(at-person p6 c4)",
+      "(at-person p7 c16)",
+      "(at-person p8 c8)",
+      "(at-person p9 c12)"
+    ]
+  },
+  "initial_utility": "14",
+  "maximum_utility": "202",
+  "transition_audit": {
+    "actions": 17364,
+    "distinct_outcome_signatures": 20142
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/zenotravel/domain-7338c94d007c532e.pddl",
+  "domain_sha256": "7338c94d007c532e82d27d2dfbaf15a002584643b2a56ee2b1975e54ba65b6b1",
+  "problem_path": "benchmarks/osfond/full_suite_v1/zenotravel/instances/p12-seed0.pddl",
+  "problem_sha256": "5832b487dba753730e53acaa978672942b199c962591946db85a9b622399be36"
+}

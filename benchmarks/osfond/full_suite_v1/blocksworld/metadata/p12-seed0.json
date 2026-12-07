@@ -1,0 +1,144 @@
+{
+  "domain": "blocksworld",
+  "instance": "p12",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/blocksworld/metadata/p12.json",
+  "original_domain_sha256": "7e449016387b4f1ffbc93673f0f834c0282927ad39d5120d4843d060bf281a39",
+  "original_problem_sha256": "07404bb0091774e28359cb5d5f1746bf6c2c633eb1757d634ddaa695e44de727",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 16,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 16,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 16,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/blocksworld/p12/reference/reference.json",
+      "artifact_sha256": "eebf6a0770007d38cb7e1491818d716ad6e79c27d97d7757721a6e944675ee18",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 3.15349009167403,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 89616,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 1176,
+        "generations": 21876,
+        "states": 8624,
+        "open": 7475
+      },
+      "grounding_seconds": 0.13862247578799725,
+      "search_seconds": 2.824328356888145
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/blocksworld/references/p12.json",
+    "record_sha256": "eebf6a0770007d38cb7e1491818d716ad6e79c27d97d7757721a6e944675ee18"
+  },
+  "budgets": [
+    {
+      "budget": 4,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 8,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 16,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 32,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(holding b4)": 1,
+    "(on b5 b3)": 3,
+    "(on b6 b2)": 3,
+    "(on b6 b3)": 4,
+    "(on b8 b5)": 3,
+    "(clear b5)": 10,
+    "(clear b6)": 10,
+    "(emptyhand)": 10,
+    "(on b1 b3)": 10,
+    "(on b10 b8)": 10,
+    "(on b2 b9)": 10,
+    "(on b4 b10)": 10,
+    "(on b5 b7)": 10,
+    "(on b6 b4)": 10,
+    "(on b8 b2)": 10,
+    "(on b9 b1)": 10,
+    "(on-table b3)": 10,
+    "(on-table b7)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "blocksworld/p12",
+    "eligible_count": 118,
+    "sampled_count": 5,
+    "eligible_sha256": "bab1b8da99b1ead1fe159c2284a24efb725faf4515491acc91315a9a1c6dee50",
+    "selected_non_goal_facts": [
+      "(holding b4)",
+      "(on b5 b3)",
+      "(on b6 b2)",
+      "(on b6 b3)",
+      "(on b8 b5)"
+    ],
+    "original_goal_literals": [
+      "(clear b5)",
+      "(clear b6)",
+      "(emptyhand)",
+      "(on b1 b3)",
+      "(on b10 b8)",
+      "(on b2 b9)",
+      "(on b4 b10)",
+      "(on b5 b7)",
+      "(on b6 b4)",
+      "(on b8 b2)",
+      "(on b9 b1)",
+      "(on-table b3)",
+      "(on-table b7)"
+    ]
+  },
+  "initial_utility": "30",
+  "maximum_utility": "144",
+  "transition_audit": {
+    "actions": 2310,
+    "distinct_outcome_signatures": 4510
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/blocksworld/domain-809199b8f5563047.pddl",
+  "domain_sha256": "809199b8f55630474cdbab75976f1127b9c5acd1654a7692c58011c4ad1d5fde",
+  "problem_path": "benchmarks/osfond/full_suite_v1/blocksworld/instances/p12-seed0.pddl",
+  "problem_sha256": "7ac78191f2731a0bc383041b0f1a7f60bf284ac304af90822ee7d7860bc93951"
+}

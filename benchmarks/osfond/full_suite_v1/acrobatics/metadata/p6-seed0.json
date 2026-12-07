@@ -1,0 +1,123 @@
+{
+  "domain": "acrobatics",
+  "instance": "p6",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/acrobatics/metadata/p6.json",
+  "original_domain_sha256": "c0fa63e1db7f454a2c867235487349cddb968775bc8dcdd38d39c234bd2fe1d9",
+  "original_problem_sha256": "39f94c05bc781fd3865d9a47dc874a991a636b0a2eeb184d24a173cfa1f35841",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 33,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "domain": "acrobatics",
+      "instance": "p6",
+      "status": "optimal",
+      "cost": 33,
+      "optimal": true,
+      "replayed": true,
+      "origin": "certified-recovery-reuse",
+      "certificate_heuristic": "native-unit-hmax",
+      "incumbent_cost": 33,
+      "artifact": "runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/acrobatics/p6/reference/reference.json",
+      "artifact_sha256": "64400aad44f3423a6d444a1657231806c54e41ba565557d84c9745670c1d7e7f",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.23528954200446606,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 69456,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 64,
+        "generations": 556,
+        "states": 191,
+        "open": 126
+      },
+      "grounding_seconds": 0.07345027010887861,
+      "search_seconds": 0.002405189909040928,
+      "report_path": "runs/osfond_full_suite/2026-12-06T19-44-02Z-3e7326c1/manifest.json",
+      "report_sha256": "cb0f619b754758f907ab974aee4b99d775dc6c88640b5b8491e8803c2f3f5b5d",
+      "certificate_worker_sha256": "8d9de64c21d31dd77f486f5d7127fb30ea7d6a35746c13b6da38be6fd8fddf57"
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/acrobatics/references/p6.json",
+    "record_sha256": "64400aad44f3423a6d444a1657231806c54e41ba565557d84c9745670c1d7e7f"
+  },
+  "budgets": [
+    {
+      "budget": 8,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 16,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 33,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 66,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(position p1)": 4,
+    "(position p48)": 1,
+    "(position p50)": 2,
+    "(position p63)": 10,
+    "(up)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "acrobatics/p6",
+    "eligible_count": 64,
+    "sampled_count": 3,
+    "eligible_sha256": "92e0a6bf31dfcd0c0d3ed7e30e9ea086ac530c01604d697e6c76f368845d191c",
+    "selected_non_goal_facts": [
+      "(position p1)",
+      "(position p48)",
+      "(position p50)"
+    ],
+    "original_goal_literals": [
+      "(position p63)",
+      "(up)"
+    ]
+  },
+  "initial_utility": "0",
+  "maximum_utility": "27",
+  "transition_audit": {
+    "actions": 253,
+    "distinct_outcome_signatures": 626
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/acrobatics/domain-ea4f1c4a31d9ef4d.pddl",
+  "domain_sha256": "ea4f1c4a31d9ef4d4df2932ba600007f1b7d3cb5e48bbb7003e8062b5ef885a3",
+  "problem_path": "benchmarks/osfond/full_suite_v1/acrobatics/instances/p6-seed0.pddl",
+  "problem_sha256": "184cf50af69f8d82729351a207ad46bdbc32b891afa97529eaf63816e5569a22"
+}

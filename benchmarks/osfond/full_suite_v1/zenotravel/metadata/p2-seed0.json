@@ -1,0 +1,120 @@
+{
+  "domain": "zenotravel",
+  "instance": "p2",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/zenotravel/metadata/p2.json",
+  "original_domain_sha256": "f5f366cb0335ef5f9ce765d392cc302e96fc6c48e7362e3f92b069d9efb9c6b0",
+  "original_problem_sha256": "a830291ebc1a6015c73278b5698e8db79275f7096cc893290128090bc08156bb",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 16,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 16,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 16,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/zenotravel/p2/reference/reference.json",
+      "artifact_sha256": "3f7b75ef2085dde9052ae70054749b4101ad1d4aa187549d1924f2ec73fe695a",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.3089391877874732,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 71400,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 180,
+        "generations": 1147,
+        "states": 689,
+        "open": 508
+      },
+      "grounding_seconds": 0.07371876621618867,
+      "search_seconds": 0.06876790290698409
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/zenotravel/references/p2.json",
+    "record_sha256": "3f7b75ef2085dde9052ae70054749b4101ad1d4aa187549d1924f2ec73fe695a"
+  },
+  "budgets": [
+    {
+      "budget": 4,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 8,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 16,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 32,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(at-aircraft a1 c1)": 3,
+    "(flying a0 c0)": 4,
+    "(fuel-level a1 f1)": 4,
+    "(zooming a1 c6)": 5,
+    "(at-person p0 c3)": 10,
+    "(at-person p1 c3)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "zenotravel/p2",
+    "eligible_count": 84,
+    "sampled_count": 4,
+    "eligible_sha256": "ced5e3bec4fb9b13746b5f7d0508f4c76238e2dd8462d6c9abb7a4fe0f76cd32",
+    "selected_non_goal_facts": [
+      "(at-aircraft a1 c1)",
+      "(flying a0 c0)",
+      "(fuel-level a1 f1)",
+      "(zooming a1 c6)"
+    ],
+    "original_goal_literals": [
+      "(at-person p0 c3)",
+      "(at-person p1 c3)"
+    ]
+  },
+  "initial_utility": "0",
+  "maximum_utility": "36",
+  "transition_audit": {
+    "actions": 960,
+    "distinct_outcome_signatures": 1122
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/zenotravel/domain-e1ebda601f312ccb.pddl",
+  "domain_sha256": "e1ebda601f312ccbf13106e405bbb9a1f6dea8cd69e52ec645a22e0a9931b4d1",
+  "problem_path": "benchmarks/osfond/full_suite_v1/zenotravel/instances/p2-seed0.pddl",
+  "problem_sha256": "48b418273927a73b99f7eb173bfe10afc0078290b2bfd9cc41c308ffd9fad02d"
+}

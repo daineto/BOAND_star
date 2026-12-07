@@ -1,0 +1,142 @@
+{
+  "domain": "earth-observation",
+  "instance": "p4",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/earth-observation/metadata/p4.json",
+  "original_domain_sha256": "aa54f33233637111bcf74ed86ba1caf1faec8a5f0b1b0abc01db9a7a40719dc4",
+  "original_problem_sha256": "fe756849411ab0aa77bf4a99d93bcf793e38e6f7ca1e1c6aeeaee1f27b667ba8",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 26,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 26,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 26,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/earth-observation/p4/reference/reference.json",
+      "artifact_sha256": "a0baa6aeeca12f95e1febfb4e533170afebb7ea6544a06a824cb4207830d8a45",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.315316217020154,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 73324,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 1721,
+        "generations": 7102,
+        "states": 4591,
+        "open": 2869
+      },
+      "grounding_seconds": 0.0438166749663651,
+      "search_seconds": 0.1187092843465507
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/earth-observation/references/p4.json",
+    "record_sha256": "a0baa6aeeca12f95e1febfb4e533170afebb7ea6544a06a824cb4207830d8a45"
+  },
+  "budgets": [
+    {
+      "budget": 6,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 13,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 26,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 52,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(is-focal-point p35)": 4,
+    "(not (is-target p11))": 10,
+    "(not (is-target p12))": 10,
+    "(not (is-target p13))": 10,
+    "(not (is-target p14))": 10,
+    "(not (is-target p21))": 10,
+    "(not (is-target p23))": 10,
+    "(not (is-target p24))": 10,
+    "(not (is-target p25))": 10,
+    "(not (is-target p26))": 10,
+    "(not (is-target p27))": 10,
+    "(not (is-target p31))": 10,
+    "(not (is-target p32))": 10,
+    "(not (is-target p33))": 10,
+    "(not (is-target p34))": 10,
+    "(not (is-target p35))": 10,
+    "(not (is-target p36))": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "earth-observation/p4",
+    "eligible_count": 21,
+    "sampled_count": 1,
+    "eligible_sha256": "a675994d7de787fa4782cfd7cfedcf5321bf2c64cc60fb1b6f289db077d9b728",
+    "selected_non_goal_facts": [
+      "(is-focal-point p35)"
+    ],
+    "original_goal_literals": [
+      "(not (is-target p11))",
+      "(not (is-target p12))",
+      "(not (is-target p13))",
+      "(not (is-target p14))",
+      "(not (is-target p21))",
+      "(not (is-target p23))",
+      "(not (is-target p24))",
+      "(not (is-target p25))",
+      "(not (is-target p26))",
+      "(not (is-target p27))",
+      "(not (is-target p31))",
+      "(not (is-target p32))",
+      "(not (is-target p33))",
+      "(not (is-target p34))",
+      "(not (is-target p35))",
+      "(not (is-target p36))"
+    ]
+  },
+  "initial_utility": "0",
+  "maximum_utility": "164",
+  "transition_audit": {
+    "actions": 73,
+    "distinct_outcome_signatures": 89
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/earth-observation/domain-1928b6ada18cf47d.pddl",
+  "domain_sha256": "1928b6ada18cf47d8b417a857495b34f00fad8ff6f4e3d4d5f38959cac18f634",
+  "problem_path": "benchmarks/osfond/full_suite_v1/earth-observation/instances/p4-seed0.pddl",
+  "problem_sha256": "b5d9802348e4925d773a34b85ca1b8e0c66bde27159df68c4824ededc0371ac1"
+}

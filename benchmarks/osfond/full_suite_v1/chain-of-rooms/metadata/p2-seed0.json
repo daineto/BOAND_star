@@ -1,0 +1,154 @@
+{
+  "domain": "chain-of-rooms",
+  "instance": "p2",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/chain-of-rooms/metadata/p2.json",
+  "original_domain_sha256": "242b8e244349c7b26c914c1a4303d1ba41512f61d026a1301d043bba763ece96",
+  "original_problem_sha256": "2dc882a6d6bc2ee1977a4d1baa2fc72f86263a25a5b819d4b53e6a34bd5dfe88",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 38,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 38,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 38,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/chain-of-rooms/p2/reference/reference.json",
+      "artifact_sha256": "9c7c66ed58f57a8073359cfce2ea7a6bba08997ef8f46a5228c15311a7325cc5",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.18986912397667766,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 67512,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 38,
+        "generations": 112,
+        "states": 94,
+        "open": 55
+      },
+      "grounding_seconds": 0.04204981587827206,
+      "search_seconds": 0.004079871345311403
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/references/p2.json",
+    "record_sha256": "9c7c66ed58f57a8073359cfce2ea7a6bba08997ef8f46a5228c15311a7325cc5"
+  },
+  "budgets": [
+    {
+      "budget": 9,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 19,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 38,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 76,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(agent_position r7)": 3,
+    "(light_off r17)": 2,
+    "(light_on r12)": 1,
+    "(visited r1)": 10,
+    "(visited r10)": 10,
+    "(visited r11)": 10,
+    "(visited r12)": 10,
+    "(visited r13)": 10,
+    "(visited r14)": 10,
+    "(visited r15)": 10,
+    "(visited r16)": 10,
+    "(visited r17)": 10,
+    "(visited r18)": 10,
+    "(visited r19)": 10,
+    "(visited r2)": 10,
+    "(visited r20)": 10,
+    "(visited r3)": 10,
+    "(visited r4)": 10,
+    "(visited r5)": 10,
+    "(visited r6)": 10,
+    "(visited r7)": 10,
+    "(visited r8)": 10,
+    "(visited r9)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "chain-of-rooms/p2",
+    "eligible_count": 77,
+    "sampled_count": 3,
+    "eligible_sha256": "3f0673084d79bacc09b2635fefd61e719e12ca6f2a7497677fc893163b0a1067",
+    "selected_non_goal_facts": [
+      "(agent_position r7)",
+      "(light_off r17)",
+      "(light_on r12)"
+    ],
+    "original_goal_literals": [
+      "(visited r1)",
+      "(visited r10)",
+      "(visited r11)",
+      "(visited r12)",
+      "(visited r13)",
+      "(visited r14)",
+      "(visited r15)",
+      "(visited r16)",
+      "(visited r17)",
+      "(visited r18)",
+      "(visited r19)",
+      "(visited r2)",
+      "(visited r20)",
+      "(visited r3)",
+      "(visited r4)",
+      "(visited r5)",
+      "(visited r6)",
+      "(visited r7)",
+      "(visited r8)",
+      "(visited r9)"
+    ]
+  },
+  "initial_utility": "12",
+  "maximum_utility": "206",
+  "transition_audit": {
+    "actions": 76,
+    "distinct_outcome_signatures": 95
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/domain-4f769e5f13b44f67.pddl",
+  "domain_sha256": "4f769e5f13b44f677a6744edbe43ebabbdb92fd7da5e4f6bda02c1883fb61591",
+  "problem_path": "benchmarks/osfond/full_suite_v1/chain-of-rooms/instances/p2-seed0.pddl",
+  "problem_sha256": "eef2034b31f88aa17220cf938d0224de4bf2a44b97e46111f31b81db85347769"
+}

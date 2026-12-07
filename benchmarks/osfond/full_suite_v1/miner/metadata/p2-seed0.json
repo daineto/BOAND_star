@@ -1,0 +1,130 @@
+{
+  "domain": "miner",
+  "instance": "p2",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/miner/metadata/p2.json",
+  "original_domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+  "original_problem_sha256": "01241c2501747858268db20299eb54dfda052f667a519296ef4480a7d15abbe1",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 8,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 8,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 8,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/miner/p2/reference/reference.json",
+      "artifact_sha256": "01511828c8958cf9f5c2baa5bb1b9bada72ad59d12ce7441bc574f3617c8f15f",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.24019307317212224,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 68872,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 287,
+        "generations": 1805,
+        "states": 1292,
+        "open": 1004
+      },
+      "grounding_seconds": 0.053664824925363064,
+      "search_seconds": 0.027608885895460844
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/miner/references/p2.json",
+    "record_sha256": "01511828c8958cf9f5c2baa5bb1b9bada72ad59d12ce7441bc574f3617c8f15f"
+  },
+  "budgets": [
+    {
+      "budget": 2,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 4,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 8,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 16,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(gold-good-at l71)": 1,
+    "(person-at l23)": 2,
+    "(person-at l52)": 3,
+    "(rock-at r2 l31)": 4,
+    "(rock-at r2 l73)": 4,
+    "(rock-at r4 l32)": 2,
+    "(rock-at r4 l52)": 2,
+    "(rock-at r4 l72)": 4,
+    "(rock-at r5 l83)": 1,
+    "(goldcount-3)": 10,
+    "(person-alive)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "miner/p2",
+    "eligible_count": 184,
+    "sampled_count": 9,
+    "eligible_sha256": "86bf8a007c3dcdfd43f2bc5481ef67bc72872d72122f97912cd0da4469b36a4f",
+    "selected_non_goal_facts": [
+      "(gold-good-at l71)",
+      "(person-at l23)",
+      "(person-at l52)",
+      "(rock-at r2 l31)",
+      "(rock-at r2 l73)",
+      "(rock-at r4 l32)",
+      "(rock-at r4 l52)",
+      "(rock-at r4 l72)",
+      "(rock-at r5 l83)"
+    ],
+    "original_goal_literals": [
+      "(goldcount-3)",
+      "(person-alive)"
+    ]
+  },
+  "initial_utility": "15",
+  "maximum_utility": "43",
+  "transition_audit": {
+    "actions": 364,
+    "distinct_outcome_signatures": 373
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+  "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+  "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p2-seed0.pddl",
+  "problem_sha256": "57a8d8745de1a6d56fab9ac4401ae1e7a3e2a906e8f2646909feb4074cfea32b"
+}

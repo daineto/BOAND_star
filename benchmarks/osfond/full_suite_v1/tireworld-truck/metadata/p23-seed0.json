@@ -1,0 +1,116 @@
+{
+  "domain": "tireworld-truck",
+  "instance": "p23",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/tireworld-truck/metadata/p23.json",
+  "original_domain_sha256": "d218d0d9b0ead29cc671da859b2a99e36dcd280940f798d22c8414de99d70c80",
+  "original_problem_sha256": "3c377fa00f3a962e0ef3e120c0ff7196c1ce0bb07a2db7e21caf0c73cdd26c1d",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 4,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 4,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 4,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/tireworld-truck/p23/reference/reference.json",
+      "artifact_sha256": "febc31add6e525b16d7ec56ae166172e716dc70079c43fc51132db4efbcbbc02",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.19548874301835895,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 67392,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 4,
+        "generations": 52,
+        "states": 50,
+        "open": 45
+      },
+      "grounding_seconds": 0.046193177811801434,
+      "search_seconds": 0.0011369907297194004
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/references/p23.json",
+    "record_sha256": "febc31add6e525b16d7ec56ae166172e716dc70079c43fc51132db4efbcbbc02"
+  },
+  "budgets": [
+    {
+      "budget": 1,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 4,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 8,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(free n3)": 1,
+    "(tire-at t4 ng)": 5,
+    "(tire-at t9 n2)": 5,
+    "(car-at ng)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "tireworld-truck/p23",
+    "eligible_count": 75,
+    "sampled_count": 3,
+    "eligible_sha256": "4f5e698ff491648a9c9105fe6229736257fca2ad72cc68559b6cb81864c9396a",
+    "selected_non_goal_facts": [
+      "(free n3)",
+      "(tire-at t4 ng)",
+      "(tire-at t9 n2)"
+    ],
+    "original_goal_literals": [
+      "(car-at ng)"
+    ]
+  },
+  "initial_utility": "1",
+  "maximum_utility": "21",
+  "transition_audit": {
+    "actions": 166,
+    "distinct_outcome_signatures": 168
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/domain-6e9cede99243eb03.pddl",
+  "domain_sha256": "6e9cede99243eb03704383da290b54d7e569a49814d373f5a186e9674ea8d46f",
+  "problem_path": "benchmarks/osfond/full_suite_v1/tireworld-truck/instances/p23-seed0.pddl",
+  "problem_sha256": "5f98f785a5146d5fb0f3c5619e6b2524e53b112c565754ddeb5caf9e28735d79"
+}

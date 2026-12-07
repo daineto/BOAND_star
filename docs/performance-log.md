@@ -3718,3 +3718,18 @@ two workers and LM-cut. Host inspection confirms both reference workers active;
 first new Blocksworld p12 optimum certified. Raw launch/log:
 `outputs/osfond-full-suite/recovery/launch.json`, `build.log`. Source stays fixed
 until completion; automatic final suite freeze remains pending reference searches.
+
+Full-suite completion reviewed 2026-12-07: LM-cut recovery run
+`runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/` finishes successfully in
+3,058.39 seconds. All 210 new reference workers exit zero; 200 certify optimal
+costs and ten remain unresolved at their allowance, with no reference incumbent.
+No external kills or worker/numerical errors. Combined with 38 prior certificates:
+237 positive optimal references, one zero reference, ten unresolved Zenotravel
+p6–p15 controls. Frozen `benchmarks/osfond/full_suite_v1/` contains all 248 audited
+tasks, 930 normalized and 44 absolute-control queries (974 distinct queries total).
+One duplicate retained/marked; 27 assignments have no incidental rewards under
+the fixed sampling floor. Final inventory/reference-plan/budget/utility validator
+passes after execution; source/input/backend/package guards passed before freeze.
+Commit the completed collection and provenance as requested functionality. No
+full planner comparison launched, no heuristic default or speedup claim. Detailed
+conclusions and limits: `docs/studies/planner/osfond-full-suite.md`.

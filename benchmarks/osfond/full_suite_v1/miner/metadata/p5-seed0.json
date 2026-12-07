@@ -1,0 +1,140 @@
+{
+  "domain": "miner",
+  "instance": "p5",
+  "seed": 0,
+  "profile": "primary",
+  "source_selection_role": "full-collection",
+  "source_metadata_path": "benchmarks/osfond/reference_full_v1/miner/metadata/p5.json",
+  "original_domain_sha256": "faac72c9c95139da19db7bca400fbed6e25dbf1e6fb732baad2d7eda2e91bbec",
+  "original_problem_sha256": "210fc980396c0c4e1c118d1400036bc6663df79a473d205e3a5544750c7463ed",
+  "structural_duplicate_of": null,
+  "reference": {
+    "kind": "optimal-classical",
+    "cost": 5,
+    "status": "optimal",
+    "report_path": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/references.json",
+    "report_sha256": "7aa9404bf69a0b71bd05d4ea7e4523f6991eb1154d86b754336c21b09e856bd3",
+    "certificate": {
+      "status": "optimal",
+      "cost": 5,
+      "optimal": true,
+      "replayed": true,
+      "origin": "new-reference-search",
+      "certificate_heuristic": "native-unit-lmcut",
+      "incumbent_cost": 5,
+      "artifact": "runs/osfond_full_suite/2026-12-06T20-05-10Z-4a70cb8a/miner/p5/reference/reference.json",
+      "artifact_sha256": "0fd9b3d7b4a034d9402c8441e146d12910dd45c8b1453cd1ba354a194bd426fe",
+      "execution": {
+        "state": "finished",
+        "returncode": 0,
+        "wall_seconds": 0.2185879210010171,
+        "search_start_wall_seconds": null,
+        "first_strong_cyclic_certification_wall_seconds": null,
+        "first_strong_cyclic_certification_search_seconds": null,
+        "boand_first_proper_policy_wall_seconds": null,
+        "construction_finished_wall_seconds": null,
+        "first_policy_search_seconds": null,
+        "policy_available_wall_seconds": null,
+        "peak_child_rss_kb": 69424,
+        "termination": "other"
+      },
+      "counters": {
+        "expansions": 23,
+        "generations": 122,
+        "states": 92,
+        "open": 68
+      },
+      "grounding_seconds": 0.05534316785633564,
+      "search_seconds": 0.004070044960826635
+    },
+    "record_path": "benchmarks/osfond/full_suite_v1/miner/references/p5.json",
+    "record_sha256": "0fd9b3d7b4a034d9402c8441e146d12910dd45c8b1453cd1ba354a194bd426fe"
+  },
+  "budgets": [
+    {
+      "budget": 1,
+      "levels": [
+        "1/4x"
+      ],
+      "level": "1/4x"
+    },
+    {
+      "budget": 2,
+      "levels": [
+        "1/2x"
+      ],
+      "level": "1/2x"
+    },
+    {
+      "budget": 5,
+      "levels": [
+        "1x"
+      ],
+      "level": "1x"
+    },
+    {
+      "budget": 10,
+      "levels": [
+        "2x"
+      ],
+      "level": "2x"
+    }
+  ],
+  "utilities": {
+    "(gold-good-at l71)": 5,
+    "(person-at l14)": 1,
+    "(rock-at r1 l32)": 2,
+    "(rock-at r1 l81)": 5,
+    "(rock-at r1 l92)": 1,
+    "(rock-at r2 l94)": 5,
+    "(rock-at r3 l12)": 3,
+    "(rock-at r3 l41)": 4,
+    "(rock-at r3 l43)": 1,
+    "(rock-at r3 l63)": 3,
+    "(rock-at r4 l94)": 4,
+    "(rock-at r4 l95)": 2,
+    "(rock-at r5 l21)": 1,
+    "(rock-at r5 l74)": 3,
+    "(goldcount-3)": 10,
+    "(person-alive)": 10
+  },
+  "assignment": {
+    "version": "fond-katz-construction-v1",
+    "seed": 0,
+    "identity": "miner/p5",
+    "eligible_count": 290,
+    "sampled_count": 14,
+    "eligible_sha256": "9715443fd762763c3920b24ab5dd74f5a72af7818ed7b7c4e6f28e9aa1d690b7",
+    "selected_non_goal_facts": [
+      "(gold-good-at l71)",
+      "(person-at l14)",
+      "(rock-at r1 l32)",
+      "(rock-at r1 l81)",
+      "(rock-at r1 l92)",
+      "(rock-at r2 l94)",
+      "(rock-at r3 l12)",
+      "(rock-at r3 l41)",
+      "(rock-at r3 l43)",
+      "(rock-at r3 l63)",
+      "(rock-at r4 l94)",
+      "(rock-at r4 l95)",
+      "(rock-at r5 l21)",
+      "(rock-at r5 l74)"
+    ],
+    "original_goal_literals": [
+      "(goldcount-3)",
+      "(person-alive)"
+    ]
+  },
+  "initial_utility": "15",
+  "maximum_utility": "60",
+  "transition_audit": {
+    "actions": 615,
+    "distinct_outcome_signatures": 633
+  },
+  "stop_policy_replayed": true,
+  "domain_path": "benchmarks/osfond/full_suite_v1/miner/domain-c54d965d8ca20ba9.pddl",
+  "domain_sha256": "c54d965d8ca20ba9a3efbdf3672d6714c6aeb9c8e88495c4e92a5e16a0941d7f",
+  "problem_path": "benchmarks/osfond/full_suite_v1/miner/instances/p5-seed0.pddl",
+  "problem_sha256": "ffe3bcd2d2bcda8fc0ffc4be9ee0e65f8d1fc1829aa8866c2acd740603daedf1"
+}
