@@ -20,11 +20,12 @@ from tests.test_osfond_parsing import DOMAIN, PROBLEM
 
 class RepeatedConstrainedTests(unittest.TestCase):
     def test_rounds_reuse_the_same_budget_sensitive_heuristic_cache(self):
-        for heuristic in ('hmax', 'utility-sum', 'andor'):
+        for heuristic in ('hmax', 'utility-sum', 'andor', 'andor-adaptive'):
             with patch('planner.osfond.repeated._make_heuristic', wraps=_make_heuristic) as factory:
                 result = repeated_constrained_search(self.three_points(), RobustQuery(1), heuristic=heuristic)
             self.assertEqual(factory.call_count, 1)
-            key = 'lookahead_state_budget_depth' if heuristic == 'andor' else 'state_budget'
+            key = ('adaptive_estimates' if heuristic == 'andor-adaptive' else
+                   'lookahead_state_budget_depth' if heuristic == 'andor' else 'state_budget')
             snapshots = [r['heuristic_cache'][key] for r in result.rounds]
             self.assertGreater(snapshots[-1]['hits'], snapshots[0]['hits'])
             self.assertTrue(all(a['misses'] <= b['misses'] for a, b in zip(snapshots, snapshots[1:])))
@@ -67,7 +68,7 @@ class RepeatedConstrainedTests(unittest.TestCase):
 
     def test_unsupported_middle_point_and_exact_fractional_thresholds(self):
         for scale in (1, F(1, 1000003)):
-            for heuristic in ('blind', 'hmax', 'utility-sum', 'andor'):
+            for heuristic in ('blind', 'hmax', 'utility-sum', 'andor', 'andor-adaptive'):
                 result = self.check_front(self.three_points(scale), 1, heuristic=heuristic)
                 self.assertEqual([(s.evaluation.u_min, s.evaluation.u_max) for s in result.answers],
                                  [(4*scale, 4*scale), (scale, 7*scale), (0, 10*scale)])
@@ -78,7 +79,7 @@ class RepeatedConstrainedTests(unittest.TestCase):
         shared = make_task({0: [('split', [1, 2], 1)], 1: [('short', [3], 1)],
                             2: [('long', [3], 4)], 3: [('gain', [4], 2)]},
                            {0: 0, 1: 0, 2: 0, 3: 10, 4: 100})
-        for heuristic in ('blind', 'hmax', 'utility-sum', 'andor'):
+        for heuristic in ('blind', 'hmax', 'utility-sum', 'andor', 'andor-adaptive'):
             result = self.check_front(archived, 10, heuristic=heuristic)
             self.assertEqual(result.answers[0].evaluation.vector, (1, 1, 90, 0))
             for budget in (6, 7):
@@ -86,7 +87,7 @@ class RepeatedConstrainedTests(unittest.TestCase):
 
     def test_zero_budget_cycles_and_large_utilities(self):
         huge = 10 ** 400
-        for heuristic in ('blind', 'hmax', 'utility-sum', 'andor'):
+        for heuristic in ('blind', 'hmax', 'utility-sum', 'andor', 'andor-adaptive'):
             task = make_task({0: [('retry', [0, 1], F(1, 3))]}, {0: 0, 1: huge})
             for budget in (0, 1):
                 result = self.check_front(task, budget, heuristic=heuristic)
@@ -99,7 +100,7 @@ class RepeatedConstrainedTests(unittest.TestCase):
                                    F(rng.randrange(1, 7), 2)) for i in range(2)] for s in range(4)},
                              {s: F(rng.randrange(20), 3) for s in range(4)})
             budget = F(rng.randrange(9), 2)
-            for heuristic in ('blind', 'hmax', 'utility-sum'):
+            for heuristic in ('blind', 'hmax', 'utility-sum', 'andor-adaptive'):
                 self.check_front(task, budget, heuristic=heuristic)
             for depth in (0, 1, 2, 3):
                 self.check_front(task, budget, heuristic='andor', lookahead_depth=depth)

@@ -5,6 +5,27 @@ same checkout, native build, Python environment and resource settings for both
 the main campaign and supplement. Do not edit planner sources or benchmark
 inputs between them, and do not run the two profiles concurrently.
 
+Definition 2 uses adaptive AND/OR by default: depth cap 6, work quota 256,
+with the last completed depth selected separately for each state/budget call.
+Task selection, budgets, utilities, limits and job counts remain unchanged.
+The same setting applies to the repeated baseline and preflight profiles.
+
+For fixed-depth controls, append the following to **every** related launch,
+validation and dry-run command (including the supplement and baseline):
+
+```bash
+--andor-lookahead fixed --lookahead-depth 2
+```
+
+Depth 6 is another available fixed control. Adaptive mode accepts only cap 6;
+its quota is the selected tested rule, not an additional tuning option.
+Manifests/results record the mode, cap, quota and rule version; results also
+record selected-depth counts and cache statistics. Exports retain these fields.
+Old definition-1 depth-2 runs remain readable, but cannot be joined with new
+runs. Comparisons require matching configurations and core source hashes: even
+new fixed-depth runs require fresh matching controls under the new revision.
+Do not update code while a campaign is running.
+
 ## 1. Install and check
 
 Use Linux with Bash, Git, GNU timeout and the dependencies described in the

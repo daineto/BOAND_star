@@ -8,7 +8,7 @@ import time
 from planner.costs import nonnegative_cost
 from .evaluation import evaluate_policy
 from .heuristics import (HEURISTIC_VERSIONS, AndOrUtilityBounds, BoundSensitiveHMax,
-                         IndependentUtilityBounds, LookaheadTimeout, LossBounds)
+                         IndependentUtilityBounds, LookaheadTimeout, LossBounds, lookahead_configuration)
 
 
 @dataclass(frozen=True)
@@ -92,13 +92,10 @@ def _validate_options(query, heuristic, lookahead_depth, max_expansions, timeout
     if not isinstance(query, RobustQuery):
         raise ValueError('Expected RobustQuery')
     if heuristic not in HEURISTIC_VERSIONS:
-        raise ValueError('Guidance must be blind, hmax, utility-sum or andor')
-    if heuristic == 'andor':
-        lookahead_depth = 2 if lookahead_depth is None else lookahead_depth
-        if type(lookahead_depth) is not int or lookahead_depth < 0:
-            raise ValueError('Lookahead depth must be a nonnegative integer')
-    elif lookahead_depth is not None:
-        raise ValueError('lookahead_depth is only supported with andor guidance')
+        raise ValueError('Unknown OS/FOND guidance')
+    configuration = lookahead_configuration(heuristic, lookahead_depth)
+    if configuration is not None:
+        lookahead_depth = configuration.get('max_depth', configuration.get('depth'))
     if max_expansions is not None and (type(max_expansions) is not int or max_expansions < 0):
         raise ValueError('max_expansions must be a nonnegative integer')
     if timeout is not None:
@@ -123,6 +120,9 @@ def _make_heuristic(task, heuristic, lookahead_depth, expired):
         return BoundSensitiveHMax(task)
     if heuristic == 'utility-sum':
         return IndependentUtilityBounds(task)
+    if heuristic == 'andor-adaptive':
+        from .adaptive import AdaptiveBounds
+        return AdaptiveBounds(task, 'call-quota256-max6', expired=expired)
     if heuristic == 'andor':
         return AndOrUtilityBounds(task, lookahead_depth, expired=expired)
     return None

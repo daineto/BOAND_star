@@ -15,8 +15,8 @@ def combine(main, ablation, output):
     for directory, profile in ((main, 'paper'), (ablation, 'ablation')):
         m = json.loads((directory/'manifest.json').read_text())
         r = json.loads((directory/'report.json').read_text())
-        if ((m['campaign'], m['version'], m['profile']) != (CAMPAIGN, VERSION, profile)
-                or (r['campaign'], r['version']) != (CAMPAIGN, VERSION)
+        if ((m['campaign'], m['profile']) != (CAMPAIGN, profile) or m['version'] not in ('1','2')
+                or (r['campaign'], r['version']) != (CAMPAIGN, m['version'])
                 or json.loads((directory/'status.json').read_text())['state'] != 'finished'):
             raise ValueError('Require finished main and supplementary runs of this definition')
         actual = [(x['domain'], x['instance'], x['budget'], x['heuristic']) for x in r['records']]
@@ -25,6 +25,9 @@ def combine(main, ablation, output):
             raise ValueError('Report does not cover its complete job manifest')
         manifests.append(m); reports.append(r)
     a, b = manifests
+    if a['version']!=b['version'] or a.get('andor_lookahead')!=b.get('andor_lookahead'):
+        raise ValueError('Main/ablation AND/OR settings or definitions differ')
+    version=a['version']
     for key in ('workers', 'memory_kb', 'timeout_seconds', 'cooperative_whole_job_seconds',
                 'selection_version', 'evaluation_selection_sha256', 'budget_semantics',
                 'utility_seed', 'pythonhashseed', 'native', 'translator', 'packages', 'machine'):
@@ -44,11 +47,11 @@ def combine(main, ablation, output):
     if output.exists():
         raise ValueError('Choose a fresh output directory')
     evidence = output/'evidence'; evidence.mkdir(parents=True)
-    atomic_json(evidence/'report.json', dict(campaign=CAMPAIGN, version=VERSION, records=records,
+    atomic_json(evidence/'report.json', dict(campaign=CAMPAIGN, version=version, records=records,
         provenance=[dict(run=str(d.resolve()), report_sha256=sha(d/'report.json'),
                          manifest_sha256=sha(d/'manifest.json')) for d in (main, ablation)]))
     atomic_json(evidence/'status.json', dict(state='finished'))
-    export(evidence, output/'tables', expected_campaign=(CAMPAIGN, VERSION), heuristics=HEURISTICS)
+    export(evidence, output/'tables', expected_campaign=(CAMPAIGN, version), heuristics=HEURISTICS)
 
 
 if __name__ == '__main__':

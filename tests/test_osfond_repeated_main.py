@@ -21,7 +21,7 @@ class RepeatedMainTests(unittest.TestCase):
         self.assertEqual((len(m['instances']),len(m['jobs'])),(159,621))
         self.assertEqual(m['algorithms'],{'repeated':'repeated-constrained-v1'})
         self.assertEqual((m['timeout_seconds'],m['cooperative_whole_job_seconds'],m['workers'],m['memory_kb']),(600,590,4,6000000))
-        self.assertEqual(m['lookahead_depth'],2)
+        self.assertEqual(m['lookahead_depth'],6)
         for j in m['jobs']:
             self.assertEqual(j['command'][j['command'].index('--algorithm')+1],'repeated')
             self.assertEqual(j['command'][j['command'].index('--heuristic')+1],'andor')
@@ -67,6 +67,26 @@ class RepeatedMainTests(unittest.TestCase):
             for change in ({'workers':2},{'lookahead_depth':4},{'input_sha256':{'task':'different'}},{'source_sha256':{'planner/osfond/search.py':'different'}}):
                 p.write_text(json.dumps(dict(old,**change)))
                 with self.assertRaises(ValueError):compare(root/'main',root/'baseline',root/'bad')
+
+            # New definitions retain the same strict matching contract, including
+            # the full adaptive rule rather than merely its maximum depth.
+            from experiment_support.osfond_campaign_lookahead import configuration,metadata
+            setting=configuration();guidance=metadata('andor',setting)
+            for name in ('main','baseline'):
+                folder=root/name
+                m=json.loads((folder/'manifest.json').read_text()) if name=='main' else deepcopy(old)
+                m.update(version='2',andor_lookahead=setting,heuristic=guidance['version'],
+                         lookahead_depth=6,heuristics={'andor':guidance})
+                (folder/'manifest.json').write_text(json.dumps(m))
+                report=json.loads((folder/'report.json').read_text());report['version']='2'
+                (folder/'report.json').write_text(json.dumps(report))
+            with redirect_stdout(StringIO()):s=compare(root/'main',root/'baseline',root/'v2')
+            self.assertEqual(s['both_complete'],1)
+            p=root/'baseline/manifest.json';m=json.loads(p.read_text())
+            for setting in (configuration('fixed',6),dict(configuration(),node_quota=32)):
+                p.write_text(json.dumps(dict(m,andor_lookahead=setting)))
+                with self.assertRaisesRegex(ValueError,'configurations differ'):
+                    compare(root/'main',root/'baseline',root/'invalid-v2')
 
     def test_collection_script_archives_raw_data_and_metadata_without_itself(self):
         with TemporaryDirectory() as temp:

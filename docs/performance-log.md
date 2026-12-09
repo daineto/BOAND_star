@@ -3790,3 +3790,26 @@ optima validate all five rule variants (2,500 pairs); all 71 relevant tests pass
 Journal before/after gates pass 14/14; final gate is
 `runs/journal_development/2026-12-09T18-35-22Z-smoke-0c984b44/`. No main/repeated
 production default changed; no full 621-query campaign or push was performed.
+
+## 2026-12-09 — Requested adaptive experiment-launcher integration
+
+Parent `2502d42`; candidate is the commit containing this entry. Integrate the
+selected `call-quota256-max6` rule into normal OS/FOND joint/repeated execution,
+sharing the studied completed-depth implementation, bounded caches and deadline
+handling. This is requested functionality, not a new optimization attempt or
+performance claim. Main/repeated definition 2 defaults to adaptive; fixed controls
+remain explicit. Inputs, budgets, utilities, limits and job counts are unchanged;
+old definition-1 exports remain readable and mismatched comparisons are rejected.
+
+All 150 OS/FOND tests pass. Journal before/after gates pass 14/14 with replay:
+`runs/journal_development/2026-12-09T18-46-04Z-smoke-10104e46/` and
+`runs/journal_development/2026-12-09T18-53-18Z-smoke-c0d2f2e8/`.
+Adaptive main/supplement/repeated smokes complete 36/12/12 jobs; fixed-2 main
+and paired smokes complete 36/12. Full adaptive paired preflight completes 56/104
+searches, with 48 explicit cooperative limits, no errors, all initial replays
+and matching completed pairs. All six run source inventories remain unchanged.
+Manifest comparison to the parent confirms unchanged task/query/order/limit
+selection. Four workers, 6,000,000 KB/job, seed 0; runs sequential.
+Evidence: `outputs/osfond-adaptive-launcher/` and the
+[validation record](studies/planner/osfond-adaptive-launcher.md).
+Retain as requested integration; no full paper campaign or push performed.

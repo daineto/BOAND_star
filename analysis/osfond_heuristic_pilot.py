@@ -61,12 +61,12 @@ def export(run,output, *, expected_campaign=None, heuristics=HEURISTICS):
     fields = ['domain','instance','budget','level','normalization','heuristic','status','search_complete',
         'statistics_scope','points','vectors','initial_utility','maximum_utility','wall_seconds','peak_rss_kb',
         'preprocessing_seconds','search_seconds','search_excluding_checkpoint_seconds','checkpoint_seconds',
-        'first_search_policy_wall_seconds','expansions','generations','heuristic_cache','lookahead_depth']
+        'first_search_policy_wall_seconds','expansions','generations','heuristic_cache','lookahead_depth','lookahead_configuration']
     with (output/'queries.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
         for row in sorted(data['records'],key=lambda r:(r['domain'],r['instance'],r['budget'],r['heuristic'])):
             record={k:row[k] for k in fields if k in row}
-            for k in ('points','vectors','heuristic_cache'):record[k]=json.dumps(record.get(k))
+            for k in ('points','vectors','heuristic_cache','lookahead_configuration'):record[k]=json.dumps(record.get(k))
             timing=row.get('timings') or {};final=timing if row['statistics_scope']=='final-search-result' else {}
             record.update(wall_seconds=row['execution']['wall_seconds'],peak_rss_kb=row['execution']['peak_child_rss_kb'],
                 preprocessing_seconds=timing.get('parsing_compilation_grounding_seconds'),

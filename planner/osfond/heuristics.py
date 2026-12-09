@@ -15,7 +15,8 @@ from .task import AccountingState
 
 HEURISTIC_VERSIONS = {'blind': 'blind-v1', 'hmax': 'katz-keyder-hmax-v1',
                       'utility-sum': 'independent-utility-sum-v1',
-                      'andor': 'andor-utility-loss-v1'}
+                      'andor': 'andor-utility-loss-v1',
+                      'andor-adaptive': 'adaptive-andor-utility-loss-v1'}
 
 
 class LossBounds(NamedTuple):
@@ -229,3 +230,20 @@ class AndOrUtilityBounds:
     def cache_statistics(self):
         return {'cutoff_state_budget': self.cutoff.evaluate.cache_info()._asdict(),
                 'lookahead_state_budget_depth': self.lookahead.cache_info()._asdict()}
+
+
+def lookahead_configuration(heuristic, depth=None):
+    """Versioned selected AND/OR rule; depth is a cap for adaptive guidance."""
+    if heuristic == 'andor-adaptive':
+        if depth is not None and (type(depth) is not int or depth != 6):
+            raise ValueError('Selected adaptive rule requires maximum depth 6')
+        return {'mode':'adaptive','max_depth':6,'node_quota':256,
+                'rule_version':'completed-depth-selection-v1'}
+    if heuristic == 'andor':
+        depth = 2 if depth is None else depth
+        if type(depth) is not int or depth < 0:
+            raise ValueError('Lookahead depth must be a nonnegative integer')
+        return {'mode':'fixed','depth':depth}
+    if depth is not None:
+        raise ValueError('lookahead_depth is only supported with AND/OR guidance')
+    return None

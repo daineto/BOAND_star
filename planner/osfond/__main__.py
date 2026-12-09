@@ -10,7 +10,7 @@ from analysis.osfond_replay import replay_policy
 from .parsing import load_pddl_task
 from .evaluation import project_policy
 from .search import RobustQuery, search
-from .heuristics import HEURISTIC_VERSIONS
+from .heuristics import HEURISTIC_VERSIONS, lookahead_configuration
 from .repeated import repeated_constrained_search
 
 
@@ -34,6 +34,7 @@ def result_record(task, result, preprocessing_seconds):
             'heuristic': HEURISTIC_VERSIONS[result.heuristic],
             'loss_bounds_version': 'separate-suffix-loss-v1',
             'lookahead_depth': result.lookahead_depth,
+            'lookahead_configuration': lookahead_configuration(result.heuristic,result.lookahead_depth),
             'heuristic_cache': result.heuristic_cache,
             'input': getattr(task, 'input_provenance', {'adapter': 'programmatic'}),
             'budget': str(result.query.budget), 'budget_semantics': 'cmax',
@@ -55,7 +56,7 @@ def main(argv=None):
     parser.add_argument('--algorithm', choices=('joint', 'repeated'), default='joint',
                         help='Joint search or exact repeated constrained scalar solves')
     parser.add_argument('--lookahead-depth', type=int,
-                        help='AND/OR lookahead depth (default 2); only valid with --heuristic andor')
+                        help='Fixed AND/OR depth (default 2), or adaptive cap (selected rule requires 6)')
     parser.add_argument('--grounder', choices=('pyperplan', 'downward-direct'), default='pyperplan')
     parser.add_argument('--max-expansions', type=int)
     parser.add_argument('--timeout', type=float, default=30, help='Search deadline in seconds, excluding preprocessing')

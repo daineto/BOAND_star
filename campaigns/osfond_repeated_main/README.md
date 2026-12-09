@@ -1,9 +1,9 @@
-# Repeated constrained baseline, definition 1
+# Repeated constrained baseline, definition 2
 
 This campaign runs the implemented exact repeated constrained search on the same
-**159 tasks / 621 budget queries** as the main study, with **AND/OR depth two**.
+**159 tasks / 621 budget queries** as the main study, with **adaptive AND/OR (cap 6, quota 256)**.
 It adds **621 runs**, not a new heuristic factorial. Compare them with the 621
-existing joint-AND/OR main runs. Blind/hmax main results remain part of the main
+matching definition-2 joint-AND/OR main runs. Blind/hmax main results remain part of the main
 heuristic comparison, not duplicated as baseline controls.
 
 The baseline is a shared-engine alternative search strategy, not an independent
@@ -16,9 +16,12 @@ details exact thresholds, rational arithmetic, representative guarantees and
 certified outputs retained when later rounds hit limits.
 
 Main and baseline compute the same robust-budget Umin/Umax frontier and
-four-dimensionally nondominated representatives. No utility assignment, source,
-reference cost, budget rounding, main selection or main heuristic changes.
-Experimental adaptive-depth diagnostics are not enabled in this baseline.
+four-dimensionally nondominated representatives. Utility assignment, reference costs, budget rounding and main selection remain
+unchanged. Definition 2 enables the selected adaptive guidance for both strategies.
+For a fixed control, append `--andor-lookahead fixed --lookahead-depth 2`
+(or depth 6) to every matching main/supplement/baseline command. Old definition-1
+runs remain readable; joining them with definition-2 runs is rejected, including
+new fixed-depth runs whose core sources differ. Run fresh matching controls.
 
 ## Install on the colleague's machine
 
@@ -57,7 +60,7 @@ campaigns/osfond_repeated_main/launch.sh --preflight
 
 The preflight uses the fixed 26-task sample (first and upper-median numbered task
 in each domain) at 1×/2× budgets: 52 queries, **104 fresh jobs**, alternating joint
-and repeated search with identical AND/OR depth-two guidance. Defaults: four
+and repeated search with identical adaptive AND/OR guidance. Defaults: four
 workers, 6,000,000 KB virtual memory/job, ten seconds whole/eight cooperative.
 Its approximate all-jobs-at-limit schedule is 4m20s plus overhead. It is not a
 main-run measurement and cannot certify deeper or omitted execution paths.
@@ -128,7 +131,7 @@ PYTHONHASHSEED=0 .venv/bin/python -m analysis.osfond_repeated_comparison \
 ```
 
 Choose a fresh output directory. It requires equal limits, machines, dependencies,
-core planner/execution/replay sources, inputs and effective AND/OR depth. Different
+core planner/execution/replay sources, inputs and the complete AND/OR configuration (mode, depth and quota). Different
 wrapper/doc revisions are permitted when these core conditions match. It checks
 complete inventories, matched outputs and feasible partial points, then exports
 paired coverage, raw timing/work and round evidence with source report hashes.

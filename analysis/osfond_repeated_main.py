@@ -23,7 +23,7 @@ def summarize(records):
 
 def export(run,output):
     manifest=json.loads((run/'manifest.json').read_text());data=json.loads((run/'report.json').read_text())
-    if (data['campaign'],data['version'])!=('osfond_repeated_main','1') or json.loads((run/'status.json').read_text())['state']!='finished':raise ValueError('Require a finished baseline run')
+    if data['campaign']!='osfond_repeated_main' or data['version'] not in ('1','2') or manifest.get('version',data['version'])!=data['version'] or json.loads((run/'status.json').read_text())['state']!='finished':raise ValueError('Require a finished baseline run')
     keys=lambda rows:sorted((r['domain'],r['instance'],r['budget'],r['algorithm']) for r in rows)
     if keys(manifest['jobs'])!=keys(data['records']):raise ValueError('Report inventory differs from manifest')
     summary,pairs=summarize(data['records'])
@@ -34,12 +34,12 @@ def export(run,output):
     atomic_json(output/'validation.json',dict(jobs=len(data['records']),initial_replays=sum(r['stop_policy_replayed'] for r in data['records']),
         jobs_without_initial_replay=[{k:r[k] for k in ('domain','instance','budget','algorithm','status')} for r in data['records'] if not r['stop_policy_replayed']]))
     fields=('domain','instance','budget','level','algorithm','heuristic','status','search_complete','statistics_scope',
-            'points','vectors','rounds','wall_seconds','peak_rss_kb','preprocessing_seconds','search_seconds','bound_seconds','expansions','generations')
+            'lookahead_depth','lookahead_configuration','heuristic_cache','points','vectors','rounds','wall_seconds','peak_rss_kb','preprocessing_seconds','search_seconds','bound_seconds','expansions','generations')
     with (output/'queries.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
         for r in sorted(data['records'],key=lambda x:(x['domain'],x['instance'],x['budget'],x['algorithm'])):
             record={k:r[k] for k in fields if k in r};timing=r.get('timings') or {};counters=r.get('counters') or {}
-            for k in ('points','vectors','rounds'):record[k]=json.dumps(r.get(k))
+            for k in ('points','vectors','rounds','lookahead_configuration','heuristic_cache'):record[k]=json.dumps(r.get(k))
             record.update(wall_seconds=r['execution']['wall_seconds'],peak_rss_kb=r['execution']['peak_child_rss_kb'],
                 preprocessing_seconds=timing.get('parsing_compilation_grounding_seconds'),
                 search_seconds=timing.get('search_including_heuristic_seconds') if r['statistics_scope']=='final-search-result' else None,

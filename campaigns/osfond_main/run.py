@@ -13,6 +13,9 @@ def main():
     profile = parser.add_mutually_exclusive_group()
     profile.add_argument('--ablation', action='store_true', help='Only utility-sum on the fixed 26-task subset')
     profile.add_argument('--preflight', action='store_true', help='Short validation: 26 tasks, 1x/2x budgets, all four heuristics (208 jobs)')
+    parser.add_argument('--andor-lookahead',choices=('adaptive','fixed'),default='adaptive',
+                        help='Adaptive max-depth 6 / quota 256 (default), or fixed depth')
+    parser.add_argument('--lookahead-depth',type=int,help='Fixed depth (default 2); adaptive cap is 6')
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--memory-kb', type=int, default=6_000_000, help='Virtual memory per job, in KB')
     parser.add_argument('--time-limit', type=float, help='Whole-job seconds including preprocessing and replay; default 600 (smoke 30, preflight 10)')
@@ -20,7 +23,7 @@ def main():
     args = parser.parse_args()
     path = Path(__file__).with_name('instances.json')
     selection = json.loads(path.read_text())
-    options = dict(ablation=args.ablation, preflight=args.preflight, workers=args.workers, memory_kb=args.memory_kb,
+    options = dict(andor_lookahead=args.andor_lookahead,lookahead_depth=args.lookahead_depth,ablation=args.ablation, preflight=args.preflight, workers=args.workers, memory_kb=args.memory_kb,
                    time_limit=args.time_limit, cooperative_seconds=args.cooperative_seconds)
     if args.validate:
         from experiment_support.osfond_calibration import sha
@@ -33,7 +36,7 @@ def main():
                     raise ValueError('Frozen input changed')
         native_provenance(); translator_provenance()
         print(json.dumps(dict(profile=data['profile'], tasks=len(data['instances']),
-                              jobs=len(data['jobs']), workers=data['workers'],
+                              jobs=len(data['jobs']),andor_lookahead=data['andor_lookahead'], workers=data['workers'],
                               memory_kb=data['memory_kb'], timeout_seconds=data['timeout_seconds']), indent=2))
         return
     if args.dry_run:

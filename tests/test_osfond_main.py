@@ -52,7 +52,7 @@ class MainCampaignTests(unittest.TestCase):
         m = manifest(data, Path('/RUN'), preflight=True)
         self.assertEqual((len(m['instances']),len(m['jobs'])), (26,208))
         self.assertEqual(m['profile'],'preflight')
-        self.assertEqual(m['preflight_version'],'1')
+        self.assertEqual(m['preflight_version'],'2')
         self.assertEqual((m['timeout_seconds'],m['cooperative_whole_job_seconds']), (10,8))
         self.assertEqual(set(m['heuristics']), {'blind','hmax','utility-sum','andor'})
         self.assertEqual({f"{r['domain']}/{r['instance']}" for r in m['instances']}, set(data['ablation_instances']))
@@ -137,6 +137,20 @@ class MainCampaignTests(unittest.TestCase):
             path.write_text(json.dumps(m))
             with self.assertRaisesRegex(ValueError, 'Unmatched ablation conditions'):
                 combine(root/'main', root/'small', root/'invalid')
+
+            from experiment_support.osfond_campaign_lookahead import configuration
+            for name in ('main','small'):
+                folder=root/name;m=json.loads((folder/'manifest.json').read_text())
+                m.update(version='2',memory_kb=6000000,andor_lookahead=configuration())
+                (folder/'manifest.json').write_text(json.dumps(m))
+                r=json.loads((folder/'report.json').read_text());r['version']='2'
+                (folder/'report.json').write_text(json.dumps(r))
+            with patch('analysis.osfond_main_ablation.export'):
+                combine(root/'main',root/'small',root/'v2')
+            m=json.loads(path.read_text());m['andor_lookahead']=configuration('fixed',2)
+            path.write_text(json.dumps(m))
+            with self.assertRaisesRegex(ValueError,'settings or definitions differ'):
+                combine(root/'main',root/'small',root/'invalid-v2')
 
     def test_final_validation_failure_does_not_leave_running_status(self):
         from experiment_support.osfond_main import run

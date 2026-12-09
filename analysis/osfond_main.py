@@ -12,7 +12,11 @@ def export(run, output):
     manifest = json.loads((run/'manifest.json').read_text())
     preflight = manifest['profile'] in ('preflight', 'preflight-smoke')
     heuristics = PREFLIGHT_HEURISTICS if preflight else ABLATION_HEURISTICS if manifest['profile'] in ('ablation', 'ablation-smoke') else HEURISTICS
-    _export(run, output, expected_campaign=(CAMPAIGN, VERSION), heuristics=heuristics)
+    report=json.loads((run/'report.json').read_text())
+    version=report['version']
+    if version not in ('1','2') or manifest.get('version',version)!=version:
+        raise ValueError('Unsupported or mismatched main definition')
+    _export(run, output, expected_campaign=(CAMPAIGN, version), heuristics=heuristics)
     if preflight:
         from experiment_support.execution import atomic_json
         report = json.loads((run/'report.json').read_text())

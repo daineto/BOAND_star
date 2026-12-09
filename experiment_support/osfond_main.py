@@ -12,13 +12,14 @@ from campaigns.osfond_main.campaign import (CAMPAIGN, VERSION, HEURISTICS, ABLAT
 from campaigns.osfond_main.freeze import selection as approved_selection
 from experiment_support import osfond_matched as matched
 from experiment_support.osfond_calibration import ROOT, sha
-from experiment_support.osfond_heuristic_pilot import collect
+from experiment_support.osfond_campaign_lookahead import collect, configuration, metadata, arguments
 from planner.osfond.heuristics import HEURISTIC_VERSIONS
 
 
 def sources():
     extra = [Path(__file__), *sorted((ROOT/'analysis').glob('osfond_main*.py')),
              ROOT/'analysis/osfond_heuristic_pilot.py',
+             ROOT/'experiment_support/osfond_campaign_lookahead.py',
              ROOT/'experiment_support/osfond_heuristic_pilot.py',
              ROOT/'experiment_support/external_job.py',
              ROOT/'experiment_support/execution.py',
@@ -30,11 +31,12 @@ def sources():
 
 
 def manifest(selection, directory, smoke=False, *, ablation=False, preflight=False, workers=WORKERS,
-             memory_kb=MEMORY_KB, time_limit=None, cooperative_seconds=None):
+             memory_kb=MEMORY_KB, time_limit=None, cooperative_seconds=None, andor_lookahead='adaptive', lookahead_depth=None):
     if selection != approved_selection():
         raise ValueError('Main selection differs from approved frozen definition')
     if ablation and preflight:
         raise ValueError('Preflight and ablation are separate profiles')
+    setting = configuration(andor_lookahead,lookahead_depth)
     profile = dict(PROFILES['preflight' if preflight else 'smoke' if smoke else 'paper'])
     if time_limit is not None:
         profile['whole_seconds'] = time_limit
@@ -59,7 +61,7 @@ def manifest(selection, directory, smoke=False, *, ablation=False, preflight=Fal
             for h in heuristics[shift:] + heuristics[:shift]:
                 folder = directory/row['domain']/row['instance']/f'budget{budget["budget"]}'/h
                 jobs.append(dict(domain=row['domain'], instance=row['instance'],
-                    algorithm='joint', heuristic=h, budget=budget['budget'],
+                    algorithm='joint', heuristic=h, guidance=metadata(h,setting), budget=budget['budget'],
                     level=budget['level'], levels=budget['levels'],
                     normalization=row['reference']['kind'],
                     initial_utility=str(row['initial_utility']),
@@ -68,19 +70,19 @@ def manifest(selection, directory, smoke=False, *, ablation=False, preflight=Fal
                         str(ROOT/row['domain_path']), str(ROOT/row['problem_path']),
                         '--budget', str(budget['budget']), '--algorithm', 'joint',
                         '--heuristic', h, '--cooperative-seconds',
-                        str(profile['cooperative_seconds']), '--output', str(folder/'result.json')]))
+                        str(profile['cooperative_seconds']), '--output', str(folder/'result.json')] + arguments(h,setting)))
     return dict(schema_version=1, campaign=CAMPAIGN, version=VERSION,
         selection_version=selection['selection_version'],
         evaluation_selection_sha256=selection['evaluation_selection_sha256'],
         profile=(('preflight-smoke' if smoke else 'preflight') if preflight else
                  ('ablation-smoke' if smoke else 'ablation') if ablation else ('smoke' if smoke else 'paper')),
+        andor_lookahead=setting,
         preflight_version=PREFLIGHT_VERSION if preflight else None,
         workers=workers, memory_kb=memory_kb,
         timeout_seconds=profile['whole_seconds'],
         cooperative_whole_job_seconds=profile['cooperative_seconds'],
         algorithms={'joint': 'joint-frontier-v1'}, heuristic=None,
-        heuristics={h: dict(version=HEURISTIC_VERSIONS[h],
-                           lookahead_depth=2 if h == 'andor' else None) for h in heuristics},
+        heuristics={h: metadata(h,setting) for h in heuristics},
         grounder='downward-direct', checkpoint_version='replayed-frontier-v1',
         budget_semantics='cmax', utility_seed=0, pythonhashseed='0',
         machine=dict(hostname=platform.node(), platform=platform.platform(),

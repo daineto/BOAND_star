@@ -1,4 +1,4 @@
-# Local validation profile, version 1
+# Local validation profile, version 2
 
 This is a short execution check before the main campaign, not an additional
 scientific comparison or a guarantee of error-free long searches. It samples
@@ -7,7 +7,7 @@ from each of the 13 domains used by the ablation supplement. It does not choose
 tasks based on planner success, and does not change any frozen selection.
 
 Each task runs at its existing 1× and 2× reference-cost budgets under blind,
-Katz hmax, utility-sum and depth-two AND/OR: **52 queries / 208 jobs**. These
+Katz hmax, utility-sum and adaptive AND/OR (cap 6, quota 256): **52 queries / 208 jobs**. These
 budgets test more search than the tightest levels while retaining a bounded
 validation cost. It does not exercise every input, every budget, or the deeper
 search that a 600-second job could reach.

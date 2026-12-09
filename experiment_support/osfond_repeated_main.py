@@ -14,6 +14,7 @@ from experiment_support import osfond_matched as matched
 from experiment_support.osfond_calibration import ROOT,sha
 from experiment_support.osfond_main import sources as main_sources
 from experiment_support.execution import atomic_json
+from experiment_support.osfond_campaign_lookahead import configuration,metadata,arguments,collect as collect_configured
 
 
 def selection():
@@ -29,8 +30,9 @@ def sources():
     return dict(main_sources(),**{str(p.relative_to(ROOT)):sha(p) for p in paths})
 
 
-def manifest(data,directory,smoke=False, *, preflight=False,workers=WORKERS,memory_kb=MEMORY_KB,time_limit=None,cooperative_seconds=None):
+def manifest(data,directory,smoke=False, *, preflight=False,workers=WORKERS,memory_kb=MEMORY_KB,time_limit=None,cooperative_seconds=None,andor_lookahead='adaptive',lookahead_depth=None):
     if data!=selection():raise ValueError('Repeated baseline selection differs from approved definition')
+    setting=configuration(andor_lookahead,lookahead_depth);guidance=metadata('andor',setting)
     whole,coop=PROFILES['preflight' if preflight else 'smoke' if smoke else 'paper']
     if time_limit is not None:whole=time_limit;coop=max(whole*0.9,whole-10)
     if cooperative_seconds is not None:coop=cooperative_seconds
@@ -48,15 +50,16 @@ def manifest(data,directory,smoke=False, *, preflight=False,workers=WORKERS,memo
             if (i+j)%2:order=order[::-1]
             for algorithm in order:
                 folder=directory/r['domain']/r['instance']/f'budget{b["budget"]}'/algorithm
-                jobs.append(dict(domain=r['domain'],instance=r['instance'],algorithm=algorithm,
+                jobs.append(dict(domain=r['domain'],instance=r['instance'],algorithm=algorithm,guidance=guidance,
                     budget=b['budget'],level=b['level'],levels=b['levels'],normalization=r['reference']['kind'],
                     initial_utility=str(r['initial_utility']),maximum_utility=str(r['maximum_utility']),folder=str(folder),
                     command=[sys.executable,'-m','planner.osfond.matched_worker',str(ROOT/r['domain_path']),str(ROOT/r['problem_path']),
                              '--budget',str(b['budget']),'--algorithm',algorithm,'--heuristic','andor',
-                             '--cooperative-seconds',str(coop),'--output',str(folder/'result.json')]))
+                             '--cooperative-seconds',str(coop),'--output',str(folder/'result.json')]+arguments('andor',setting)))
     return dict(campaign=CAMPAIGN,version=VERSION,profile=('preflight-smoke' if smoke else 'preflight') if preflight else ('smoke' if smoke else 'paper'),
         workers=workers,memory_kb=memory_kb,timeout_seconds=whole,cooperative_whole_job_seconds=coop,
-        algorithms=algorithms,heuristic='andor-utility-loss-v1',lookahead_depth=2,
+        algorithms=algorithms,heuristic=guidance['version'],lookahead_depth=guidance['lookahead_depth'],
+        andor_lookahead=setting,
         grounder='downward-direct',budget_semantics='cmax',utility_seed=0,pythonhashseed='0',
         selection_version=data['selection_version'],evaluation_selection_sha256=data['evaluation_selection_sha256'],
         machine=dict(hostname=platform.node(),platform=platform.platform(),architecture=platform.machine(),logical_cpus=os.cpu_count()),
@@ -65,10 +68,8 @@ def manifest(data,directory,smoke=False, *, preflight=False,workers=WORKERS,memo
 
 
 def collect(item):
-    row=matched.collect(item,heuristic='andor-utility-loss-v1')
-    path=Path(item['folder'])/'result.json';result=json.loads(path.read_text()) if path.exists() else {}
-    if result.get('answers') and result.get('lookahead_depth')!=2:raise ValueError('Repeated baseline depth mismatch')
-    row.update(heuristic='andor',lookahead_depth=result.get('lookahead_depth'),heuristic_cache=result.get('heuristic_cache'))
+    row=collect_configured(item)
+    row['heuristic']='andor'
     return row
 
 

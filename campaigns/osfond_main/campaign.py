@@ -1,10 +1,11 @@
-"""Definition 1: selected robust-budget utility fronts, three main methods and a smaller aggregation ablation."""
+"""Definition 2: adaptive AND/OR, selected robust-budget utility fronts, three main methods and a smaller aggregation ablation."""
 CAMPAIGN = 'osfond_main'
-VERSION = '1'
+VERSION = '2'
+INPUT_VERSION = '1'
 HEURISTICS = ('blind', 'hmax', 'andor')
 ABLATION_HEURISTICS = ('utility-sum',)
 PREFLIGHT_HEURISTICS = ('blind', 'hmax', 'utility-sum', 'andor')
-PREFLIGHT_VERSION = '1'
+PREFLIGHT_VERSION = '2'
 PREFLIGHT_LEVELS = ('1x', '2x')
 WORKERS = 4
 MEMORY_KB = 6_000_000

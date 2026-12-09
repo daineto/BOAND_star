@@ -274,8 +274,13 @@ result = search(task, RobustQuery(10), heuristic='andor',
 print(result.heuristic_cache)
 ```
 
-AND/OR's default depth is 2. Depth must be a nonnegative integer; providing
-`lookahead_depth` with another heuristic fails explicitly. Prefer shallow
+The standalone fixed `andor` heuristic defaults to depth 2. Depth must be a
+nonnegative integer. The production `andor-adaptive` heuristic selects completed
+depths per state/budget call with cap 6 and quota 256; it accepts no other cap.
+Use `search(task, RobustQuery(10), heuristic='andor-adaptive')`.
+Definition-2 main/repeated campaign launchers select adaptive guidance by default
+([launch instructions](../campaigns/osfond_main/RUNNING.md)); standalone defaults
+remain unchanged. Passing `lookahead_depth` to a non-AND/OR heuristic fails. Prefer shallow
 depths: the implementation uses recursive lookahead, and large depths can exhaust
 resources. The search deadline is checked between lookahead nodes and actions.
 An interrupted evaluation is not cached; the query returns `complete=False`

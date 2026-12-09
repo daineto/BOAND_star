@@ -12,7 +12,10 @@ not replace any main-run observations. See the [preflight guide](../campaigns/os
 The separately prepared [repeated constrained baseline](../campaigns/osfond_repeated_main/README.md)
 uses `campaigns.osfond_repeated_main.run` or its `launch.sh`, with its own
 104-job paired preflight and result collection script. It runs 621 repeated
-AND/OR-depth-two queries and joins existing main AND/OR controls in analysis.
+adaptive AND/OR queries and joins matching main AND/OR controls in analysis.
+Definition 2 of both launchers defaults to completed-depth adaptive lookahead
+(cap 6, quota 256); `--andor-lookahead fixed --lookahead-depth 2` retains a
+fixed control. Definitions and full configurations must match when joining runs.
 It also uses a dedicated launcher, not the general campaign registry.
 
 Scientific definitions live in `campaigns/<id>/`; shared mechanics live in

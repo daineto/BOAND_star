@@ -13,6 +13,7 @@ from .parsing import load_pddl_task
 from .repeated import repeated_constrained_search
 from .search import RobustQuery, search
 from .task import OSFONDTask
+from .heuristics import lookahead_configuration
 
 
 def main(argv=None):
@@ -22,11 +23,20 @@ def main(argv=None):
     parser.add_argument('--budget', type=Fraction, required=True)
     parser.add_argument('--algorithm', choices=('joint','repeated'), required=True)
     parser.add_argument('--heuristic', choices=('blind','hmax','utility-sum','andor'), default='hmax')
+    parser.add_argument('--andor-lookahead',choices=('fixed','adaptive'),default='fixed')
+    parser.add_argument('--lookahead-depth',type=int)
     parser.add_argument('--cooperative-seconds', type=float, default=590)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
     if args.output.exists() or args.cooperative_seconds <= 0:
         parser.error('Choose a fresh output and a positive cooperative allowance')
+    guidance = 'andor-adaptive' if args.heuristic == 'andor' and args.andor_lookahead == 'adaptive' else args.heuristic
+    if args.heuristic != 'andor' and args.andor_lookahead != 'fixed':
+        parser.error('Adaptive lookahead requires --heuristic andor')
+    try:
+        configuration = lookahead_configuration(guidance,args.lookahead_depth)
+    except ValueError as error:
+        parser.error(str(error))
     args.output.parent.mkdir(parents=True,exist_ok=True)
     started = time.monotonic()
     # Reserve enough space to write a small status after allocation failure;
@@ -40,7 +50,7 @@ def main(argv=None):
         baseline_record = dict(complete=False,answers=[],initial_utility=str(baseline[2]),
                               maximum_utility=str(task.maximum_utility),stop_policy_replayed=True,
                               checkpoint_version='replayed-frontier-v1',
-                              preprocessing_seconds=preprocessing)
+                              preprocessing_seconds=preprocessing,lookahead_configuration=configuration)
         atomic_json(args.output,baseline_record)
         goal_variables = [v for v in task.variables if any(value.utility == 10 for value in v.values)]
         goal_task = OSFONDTask(task.original,goal_variables)
@@ -80,7 +90,8 @@ def main(argv=None):
             if not final:
                 checkpoint_seconds += time.monotonic()-tick
         solve = search if args.algorithm == 'joint' else repeated_constrained_search
-        result = solve(task,RobustQuery(args.budget),heuristic=args.heuristic,
+        result = solve(task,RobustQuery(args.budget),heuristic=guidance,
+                       **({} if args.lookahead_depth is None else {'lookahead_depth':args.lookahead_depth}),
                        timeout=max(0,args.cooperative_seconds-(time.monotonic()-started)),
                        checkpoint=save)
         save(result,True)

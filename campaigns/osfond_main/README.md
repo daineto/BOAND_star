@@ -1,4 +1,4 @@
-# Main OS/FOND comparison, definition 1
+# Main OS/FOND comparison, definition 2
 
 For a colleague running this on another machine, follow the
 [launch and results handoff checklist](RUNNING.md). It includes persistent
@@ -10,11 +10,11 @@ Umin/Umax frontier with the same four-dimensional representative guarantee.
 
 | Profile | Fixed inputs | Methods executed | Jobs |
 | --- | --- | --- | ---: |
-| Main (`paper`) | 159 tasks, 13 domains, 621 distinct budget queries | blind, Katz hmax, depth-two AND/OR | 1,863 |
+| Main (`paper`) | 159 tasks, 13 domains, 621 distinct budget queries | blind, Katz hmax, adaptive AND/OR | 1,863 |
 | Supplement (`--ablation`) | First and upper-median numbered task in each selected domain: 26 tasks, 102 budget queries | utility-sum only | 102 |
 | Smoke | Acrobatics p1, Doors p1, Truck p1; all 12 budget queries | same three main methods | 36 |
 | Supplement smoke | Same three tasks/12 queries | utility-sum | 12 |
-| Local validation (`--preflight`, version 1) | Same fixed 26-task subset, 1× and 2× budgets | all four methods | 208 |
+| Local validation (`--preflight`, version 2) | Same fixed 26-task subset, 1× and 2× budgets | all four methods | 208 |
 
 For a broader but bounded local check before the long runs, see the
 [preflight validation profile](PREFLIGHT.md). It uses 10 whole-job/8 cooperative
@@ -37,8 +37,11 @@ Use the frozen 1/4, 1/2, 1, 2 sweep, floor to integer budgets, retain zero and
 execute each distinct budget once, retaining merged multiplier labels. Each job
 uses direct Fast Downward grounding, positive unit original-action costs, joint
 frontier search, budget-aware admissible estimates and independent policy replay.
-AND/OR uses depth two with utility-sum cutoff bounds. It is the combined variant;
-there is no lookahead-depth factorial. Each job builds its own caches.
+AND/OR uses the selected adaptive rule: maximum depth 6, quota 256 new
+lookahead evaluations per uncached state/budget call, with utility-sum cutoff
+bounds. It retains the last fully completed depth when the quota interrupts
+the next depth. Each job builds its own caches; no depth factorial is added.
+See [adaptive launcher validation](../../docs/studies/planner/osfond-adaptive-launcher.md).
 
 The supplement selects the first and upper-median numeric instance *within the
 main selection*, before the main results. For an even domain size n, upper median
@@ -113,8 +116,8 @@ There is no resume option in this dedicated runner; an interrupted run remains
 preserved and a new invocation starts a fresh run.
 
 The separately prepared [repeated constrained baseline](../osfond_repeated_main/README.md)
-runs the same 621 queries with AND/OR depth two and reuses the main AND/OR
-observations for matched comparison. It has its own portable launch/collection
+runs the same 621 queries with matching adaptive AND/OR and reuses the main
+AND/OR observations for matched comparison. It has its own portable launch/collection
 scripts and paired validation preflight; it does not add jobs to this launcher.
 
 At default limits, the main run has an approximately 77h40m all-jobs-at-limit

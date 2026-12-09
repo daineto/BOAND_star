@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from campaigns.osfond_full_suite.selection import load_selection, SELECTION, ROOT
 from experiment_support.osfond_calibration import sha
-from .campaign import CAMPAIGN, VERSION
+from .campaign import CAMPAIGN, INPUT_VERSION
 
 
 def selection():
@@ -19,7 +19,7 @@ def selection():
         group = sorted((r for r in rows if r['domain'] == domain),
                        key=lambda r: int(r['instance'][1:]))
         ablation.extend(f"{r['domain']}/{r['instance']}" for r in (group[0], group[len(group)//2]))
-    return dict(schema_version=1, campaign=CAMPAIGN, version=VERSION,
+    return dict(schema_version=1, campaign=CAMPAIGN, version=INPUT_VERSION,
                 selection_version=source['selection_version'],
                 evaluation_selection_path=str(SELECTION.relative_to(ROOT)),
                 evaluation_selection_sha256=sha(SELECTION),

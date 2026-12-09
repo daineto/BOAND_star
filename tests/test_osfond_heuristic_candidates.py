@@ -179,5 +179,12 @@ class AndOrSearchTests(query_tests.RobustSearchTests):
                     self.compare_oracle(task, query, lookahead_depth=depth)
 
 
+class AdaptiveAndOrSearchTests(query_tests.RobustSearchTests):
+    def compare_oracle(self, task, query, **options):
+        options['heuristic'] = 'andor-adaptive'
+        options['lookahead_depth'] = 6
+        return super().compare_oracle(task, query, **options)
+
+
 if __name__ == '__main__':
     unittest.main()
