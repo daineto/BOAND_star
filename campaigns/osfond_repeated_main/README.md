@@ -25,6 +25,8 @@ Experimental adaptive-depth diagnostics are not enabled in this baseline.
 Clone the complete `codex/osfond-positive-costs` checkout and submodules, not
 just this directory. Follow the [repository installation](../../README.md#installation)
 and [pinned native build](../../README.md#run-an-experimental-campaign) guides.
+Launch/collection scripts require Bash, GNU timeout/coreutils (including realpath
+and sha256sum), tar and Git on Linux.
 Build the backend and `.venv` on that machine. Original ZIPs and historical raw
 runs are unnecessary. Before running, keep the same core planner, dependencies
 and input hashes used for the main campaign. Update source only after an active

@@ -9,6 +9,12 @@ Its opt-in `--preflight` profile is a separate, versioned local validation sampl
 26 tasks, two budgets and four methods, with short configurable limits. It does
 not replace any main-run observations. See the [preflight guide](../campaigns/osfond_main/PREFLIGHT.md).
 
+The separately prepared [repeated constrained baseline](../campaigns/osfond_repeated_main/README.md)
+uses `campaigns.osfond_repeated_main.run` or its `launch.sh`, with its own
+104-job paired preflight and result collection script. It runs 621 repeated
+AND/OR-depth-two queries and joins existing main AND/OR controls in analysis.
+It also uses a dedicated launcher, not the general campaign registry.
+
 Scientific definitions live in `campaigns/<id>/`; shared mechanics live in
 `experiment_support/` and `analysis/`. ICAPS 2025 is the first campaign, not a
 shared default for future papers. Compatibility imports preserve old ICAPS

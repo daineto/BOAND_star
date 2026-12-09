@@ -92,7 +92,7 @@ separately feasible initial stopping policy.
 
 Additional bounded initial-state probes explain why root strength alone is
 insufficient to pick depth. Acrobatics p5's worst-loss estimate becomes 10 at
- depth two (best-loss stays zero). Elevators and Truck have zero root estimates
+depth two (best-loss stays zero). Elevators and Truck have zero root estimates
 at all five depths despite the later search gains: useful distinctions appear
 at states reached during policy expansion. The root-probe script and data are
 retained in `outputs/osfond-depth-study/root_probe.py` and `root-probes.json`;
