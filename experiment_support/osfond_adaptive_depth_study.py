@@ -26,14 +26,16 @@ def sources():
     return dict(main_sources(),**{str(p.relative_to(ROOT)):sha(p) for p in extra})
 
 
-def manifest(data,directory,smoke=False):
+def manifest(data,directory,smoke=False, *, boundary_check=False):
     if data!=selection():raise ValueError('Adaptive study selection changed')
+    if smoke and boundary_check:raise ValueError('Choose smoke or boundary check')
     lookup={(r['domain'],r['instance']):r for r in data['instances']}
-    chosen=(CASES[1],CASES[6]) if smoke else CASES
+    chosen=(CASES[-1],) if boundary_check else (CASES[1],CASES[6]) if smoke else CASES
+    repetitions=5 if boundary_check else 1 if smoke else REPETITIONS
     jobs=[];rows=[]
     for i,(domain,instance,level) in enumerate(chosen):
         row=lookup[domain,instance];budget=next(b for b in row['budgets'] if level in b['levels']);rows.append(dict(row,budgets=[budget]))
-        for rep in range(1 if smoke else REPETITIONS):
+        for rep in range(repetitions):
             shift=(i+rep)%len(CONFIGURATIONS)
             # Repetition enters instance ID only in comparison/grouping metadata;
             # frozen PDDL remains the same task and is pinned independently.
@@ -47,7 +49,8 @@ def manifest(data,directory,smoke=False):
                         '--configuration',cfg,str(ROOT/row['domain_path']),str(ROOT/row['problem_path']),
                         '--budget',str(budget['budget']),'--algorithm','joint','--heuristic','andor',
                         '--cooperative-seconds','10','--output',str(folder/'result.json')]))
-    return dict(campaign=CAMPAIGN,version=VERSION,profile='smoke' if smoke else 'study',
+    return dict(campaign=CAMPAIGN,version=VERSION,profile='boundary-check' if boundary_check else 'smoke' if smoke else 'study',
+        repetitions=repetitions,
         workers=4,memory_kb=6000000,timeout_seconds=15,cooperative_whole_job_seconds=10,
         algorithms={'joint':'joint-frontier-v1'},heuristics={c:dict(rule_version='completed-depth-selection-v1') for c in CONFIGURATIONS},
         heuristic=None,grounder='downward-direct',utility_seed=0,budget_semantics='cmax',
@@ -65,11 +68,14 @@ def collect(item):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--smoke',action='store_true');parser.add_argument('--dry-run',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__)
+    profile=parser.add_mutually_exclusive_group();profile.add_argument('--smoke',action='store_true');profile.add_argument('--boundary-check',action='store_true')
+    parser.add_argument('--dry-run',action='store_true');args=parser.parse_args()
     data=selection();path=ROOT/'campaigns/osfond_main/instances.json'
-    if args.dry_run:print(json.dumps(manifest(data,Path('/RUN'),args.smoke),indent=2))
+    build=partial(manifest,boundary_check=args.boundary_check)
+    if args.dry_run:print(json.dumps(build(data,Path('/RUN'),args.smoke),indent=2))
     else:
-        run,report=matched.run(data,path,args.smoke,build_manifest=manifest,source_hashes=sources,
+        run,report=matched.run(data,path,args.smoke,build_manifest=build,source_hashes=sources,
             collect_result=collect,summarize_results=partial(compare,heuristics=CONFIGURATIONS),
             smoke_check=partial(smoke_check,heuristics=CONFIGURATIONS))
         export_records(run,ROOT/'outputs/osfond-adaptive-depth-study'/run.name,
