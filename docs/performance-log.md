@@ -3733,3 +3733,60 @@ passes after execution; source/input/backend/package guards passed before freeze
 Commit the completed collection and provenance as requested functionality. No
 full planner comparison launched, no heuristic default or speedup claim. Detailed
 conclusions and limits: `docs/studies/planner/osfond-full-suite.md`.
+
+
+## 2026-12-09 — Requested OS/FOND depth-choice experiments
+
+This is a user-requested configuration study before revising the main campaign,
+not an adopted production optimization. Hypothesis: stronger lookahead may reduce
+retained policies enough to convert memory failures into completed fronts. The
+original local baseline is `2c3666a`; production planner/main definitions remain
+identical to `ee3b771`. Candidate `0d2d842` adds experimental fixed6 and quota32
+with maximum six; its child `ed8be27` adds quota256/max6 for longer confirmation.
+`5dc6b99` prepares the broad follow-up. `5d0399b` adds strict cross-run identity
+checks and corrects supplemental area analysis; it changes no search behavior.
+
+The frozen screen has 32 queries/13 domains, four settings and one observation
+each, 45/40 whole/cooperative seconds. Confirmation explicitly selects seven
+queries informed by the screen, five settings and three fresh repetitions at
+300/295 seconds. All use four workers, 6,000,000 KB/job, hash seed zero, fresh
+processes and policy replay. Screen and confirmation timings are kept separate;
+no selected-sample speedup aggregate or incomplete-as-completed timing is claimed.
+The broad follow-up runs the new quota on the same 32 screen queries/limits.
+
+Raw runs: `runs/osfond_depth_decision/2026-12-09T17-31-48Z-869917a0/` and
+`2026-12-09T17-46-34Z-ddb70fa2/`; broad check at
+`runs/osfond_depth_validation/2026-12-09T18-31-20Z-20a771d2/`. Exports and oracle
+checks: `outputs/osfond-depth-decision/`, `outputs/osfond-depth-validation/`.
+The screen completes 13/32 fixed2 versus 15/32 fixed4/fixed6/quota32. Repeated
+confirmation completes 12/21 fixed2/fixed4 versus 15/21 fixed6/both quotas.
+Quota256 reduces Blocksworld p8 median search 168.213 to 8.072 seconds and RSS
+2,184 to 116 MiB; Icylake p08 changes from three fixed2 memory failures to three
+0.092-second completions. Miner p6 regresses 23.729 to 66.974 seconds and
+140 to 353 MiB; Truck p8 regresses 8.798 to 10.624 seconds. All settings fail
+Beam Walk p4 and Elevators p8 on memory in every repetition. These failures
+remain explicit. Full tables, variability and limitations are in the
+[study report](studies/planner/osfond-depth-decision.md).
+
+Retain the adapters as requested diagnostic tooling. Recommend quota256/max6
+for a versioned next-campaign setting; the actual main and repeated-baseline
+defaults remain fixed2. Do not claim a uniform speed/memory improvement or
+full-suite coverage benefit from this targeted follow-up. Supplemental area
+analysis version 2 counts dominated-area gain over stop from an origin reference,
+including risk/reward points below stopping utility on one coordinate; preliminary
+area exports are superseded, with raw search measurements preserved.
+
+The broad check completes 16/32 for quota256 versus 15/32 for the other deeper
+settings and 13/32 for fixed2; its extra Doors p8/B18 completion is close to the
+40-second deadline. A separate three-repeat five-setting boundary check at
+60/55 seconds completes all 15 jobs, with median search 42.064–43.631 seconds
+across settings, so that one-job screen difference is not treated as robust
+coverage evidence. Raw boundary run:
+`runs/osfond_depth_decision/2026-12-09T18-36-15Z-a7857287/`. All four phases total
+280 comparison jobs and 292 replayed search policies, plus 280 stopping replays,
+in 3,832.80 seconds of execution. Strict cross-run source/input/resource/native
+checks and completed/partial numerical comparisons pass. Independent small-task
+optima validate all five rule variants (2,500 pairs); all 71 relevant tests pass.
+Journal before/after gates pass 14/14; final gate is
+`runs/journal_development/2026-12-09T18-35-22Z-smoke-0c984b44/`. No main/repeated
+production default changed; no full 621-query campaign or push was performed.

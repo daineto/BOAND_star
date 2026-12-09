@@ -15,6 +15,7 @@ conclusions apply to the inputs and revisions each report records.
 | [OS/FOND heuristic integration](planner/osfond-heuristic-integration.md) | Opt-in production variants, separate MaxSum/MinSum suffix inputs, cache/deadline behavior and validation |
 | [OS/FOND lookahead depth](planner/osfond-lookahead-depth.md) | Exact bound strength and repeated depth 0–4 guidance/overhead diagnostics |
 | [OS/FOND adaptive depth](planner/osfond-adaptive-depth.md) | Safe per-call completed-depth selection, cheap rules, repeated diagnostics and deadline sensitivity |
+| [OS/FOND depth choice](planner/osfond-depth-decision.md) | Broader depth 2/4/6 and work-quota comparison, repeated memory-stress runs and recommendation for the next campaign |
 | [OS/FOND repeated constrained baseline](planner/osfond-repeated-baseline.md) | Exact frontier enumeration by strict constrained scalar optimization, matched smoke and independent policy checks |
 | [OS/FOND repeated baseline campaign](planner/osfond-repeated-main.md) | Portable 621-query baseline launch/collection and completed fresh paired preflight |
 | [OS/FOND reference-cost pilot](planner/osfond-reference-pilot.md) | Original-source selection, uniform all-outcome preparation and finite robust versus deterministic references |

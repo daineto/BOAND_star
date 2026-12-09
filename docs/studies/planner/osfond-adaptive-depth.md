@@ -154,3 +154,7 @@ instances/14 replayed policies in 11.92 seconds at
 Analytical OS/FOND smoke passes 48 queries/52 replayed policies in 6.68 seconds at
 `runs/osfond_icaps2027/2026-12-09T13-58-48Z-smoke-ba734b9c/`.
 These are correctness gates, not timing controls for adaptive speedups.
+
+The subsequent [broader depth-choice study](osfond-depth-decision.md) includes
+depth six, longer repeated memory-stress runs and a recommendation for the next
+campaign. The measurements and conclusions above preserve this earlier stage.

@@ -45,3 +45,15 @@ Raw runs: `runs/osfond_depth_decision/<id>/`. Exports:
 generations and adaptive cache/depth counters. Hard-limited runs may retain only
 last-checkpoint statistics; respect `statistics_scope`. RSS is not the virtual
 memory cap. No external main-campaign results are imported by this study.
+
+The broad follow-up is [a separate 32-job profile](../osfond_depth_validation/README.md).
+A near-deadline Doors p8/B18 result led to an additional explicit one-query
+boundary file, three repetitions and `--seconds 60` (15 jobs); its raw manifest
+records that post-screen selection. This does not revise the seven-query
+300-second confirmation or the original screen. The final report records both.
+
+Postprocessing uses `analysis.osfond_depth_decision RUN --output DIRECTORY`.
+Analysis version 2 measures dominated-area gain above the feasible stopping
+policy from an origin reference, preserving risky points below initial utility
+on one axis; earlier provisional area exports are superseded. Raw planner
+measurements are unchanged.

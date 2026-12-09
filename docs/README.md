@@ -26,6 +26,7 @@ that justify particular claims.
 - [OS/FOND development plan](osfond-development-plan.md): compilation, budget queries and the published bound-sensitive hmax target.
 - [Grounded OS/FOND interface](osfond-grounded.md): execution/loss measures and canonical terminal compilation.
 - [OS/FOND heuristic exploration](studies/planner/osfond-heuristic-candidates.md): stronger utility bounds and bounded AND/OR lookahead, with links to their subsequent production integration and validation.
+- [OS/FOND depth choice](studies/planner/osfond-depth-decision.md): broader fixed/adaptive lookahead measurements, memory failures, regressions and the next-campaign recommendation.
 - [OS/FOND repeated constrained baseline](studies/planner/osfond-repeated-baseline.md): exact alternative enumeration and a matched analytical comparison with joint search.
 - [OS/FOND reference-cost pilot](studies/planner/osfond-reference-pilot.md): original-task audit and reference-cost calibration before rebuilding the scientific collection.
 - [OS/FOND construction pilot](studies/planner/osfond-construction-pilot.md): Katz-style utility assignments, fixed budget calibration and limited utility sensitivity.

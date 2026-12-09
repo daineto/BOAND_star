@@ -130,3 +130,7 @@ No automatic rule or default change is adopted by this fixed-depth study.
 The journal before/after timing difference is not a depth-study speedup: its
 inputs do not use these OS/FOND heuristics and the host execution conditions
 vary. Planner, main campaign and frozen expected numerical costs are unchanged.
+
+The subsequent [broader depth-choice study](osfond-depth-decision.md) includes
+depth six, longer repeated memory-stress runs and a recommendation for the next
+campaign. The measurements and conclusions above preserve this earlier stage.

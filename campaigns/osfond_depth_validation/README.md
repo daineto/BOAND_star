@@ -22,3 +22,17 @@ Raw results: `runs/osfond_depth_validation/`. Exports:
 `outputs/osfond-depth-validation/`. The underlying production planner and depth-2
 main setting remain unchanged. Consult the [study report](../../docs/studies/planner/osfond-depth-decision.md)
 for the final decision and limitations.
+
+The strict cross-run join used for this study is:
+
+```bash
+.venv/bin/python -m analysis.osfond_depth_validation \
+  runs/osfond_depth_decision/2026-12-09T17-31-48Z-869917a0 \
+  runs/osfond_depth_validation/2026-12-09T18-31-20Z-20a771d2 \
+  runs/osfond_depth_decision/2026-12-09T17-46-34Z-ddb70fa2 \
+  --output outputs/osfond-depth-validation/comparison
+```
+
+Raw run folders are ignored by Git and must be copied separately to analyze them
+on another machine. The join verifies exact input/resource/backend/package
+identity and reviewed adapter source pairs, then checks numerical compatibility.
