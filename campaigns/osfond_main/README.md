@@ -112,6 +112,11 @@ matched ablation. Logs/results survive client disconnects when detached.
 There is no resume option in this dedicated runner; an interrupted run remains
 preserved and a new invocation starts a fresh run.
 
+The separately prepared [repeated constrained baseline](../osfond_repeated_main/README.md)
+runs the same 621 queries with AND/OR depth two and reuses the main AND/OR
+observations for matched comparison. It has its own portable launch/collection
+scripts and paired validation preflight; it does not add jobs to this launcher.
+
 At default limits, the main run has an approximately 77h40m all-jobs-at-limit
 ceiling plus overhead; the supplement adds 4h20m. These are scheduling ceilings,
 not runtime predictions. Tight-budget jobs can finish much sooner. This is
