@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from planner.osfond.heuristics import AndOrUtilityBounds, LookaheadTimeout
 
-CONFIGURATIONS = ('fixed2','fixed4','task-branch','call-branch','call-quota','call-quota32','fixed6','call-quota32-max6')
+CONFIGURATIONS = ('fixed2','fixed4','task-branch','call-branch','call-quota','call-quota32','fixed6','call-quota32-max6','call-quota256-max6')
 
 
 def branching_depth(task,state,budget,node_budget=128,max_depth=4):
@@ -28,7 +28,7 @@ class AdaptiveBounds:
         if configuration not in CONFIGURATIONS:raise ValueError('Unknown depth rule')
         self.task=task;self.configuration=configuration;self.global_expired=expired
         self.node_budget=node_budget;self.quota=32 if configuration.startswith('call-quota32') else quota;self.quota_start=None;self.task_depth=None
-        self.max_depth=6 if configuration in ('fixed6','call-quota32-max6') else 4
+        self.max_depth=6 if configuration in ('fixed6','call-quota32-max6','call-quota256-max6') else 4
         self.chosen=Counter();self.quota_stops=0
         self.model=AndOrUtilityBounds(task,depth=self.max_depth,expired=self.expired,maxsize=maxsize)
         self.estimate=lru_cache(maxsize=maxsize)(self._estimate)

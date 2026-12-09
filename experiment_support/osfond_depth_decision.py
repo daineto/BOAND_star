@@ -4,7 +4,7 @@ from functools import partial
 import json
 from pathlib import Path
 import sys
-from campaigns.osfond_depth_decision.campaign import CAMPAIGN, VERSION, CONFIGURATIONS
+from campaigns.osfond_depth_decision.campaign import CAMPAIGN, VERSION, CONFIGURATIONS, CONFIRM_CONFIGURATIONS
 from campaigns.osfond_depth_study.campaign import CASES
 from experiment_support import osfond_adaptive_depth_study as base
 from experiment_support import osfond_matched as matched
@@ -26,7 +26,7 @@ def screen_cases(data):
 
 
 def sources():
-    paths=[Path(__file__),*sorted((ROOT/'campaigns/osfond_depth_decision').glob('*.py'))]
+    paths=[Path(__file__),ROOT/'analysis/osfond_depth_decision.py',*sorted((ROOT/'campaigns/osfond_depth_decision').glob('*.py'))]
     return dict(base.sources(),**{str(p.relative_to(ROOT)):sha(p) for p in paths})
 
 
@@ -34,6 +34,7 @@ def manifest(data,directory,smoke=False,*,cases=None,seconds=45,repetitions=1):
     if data!=selection():raise ValueError('Selection changed')
     chosen=[('blocksworld','p1','1x'),('miner','p1','1x')] if smoke else screen_cases(data) if cases is None else cases
     if smoke:seconds=15;repetitions=1
+    configurations=CONFIRM_CONFIGURATIONS if cases is not None or smoke else CONFIGURATIONS
     lookup={(r['domain'],r['instance']):r for r in data['instances']}
     jobs=[];rows=[];seen=set()
     for i,(domain,instance,level) in enumerate(chosen):
@@ -42,8 +43,8 @@ def manifest(data,directory,smoke=False,*,cases=None,seconds=45,repetitions=1):
         if key in seen:continue
         seen.add(key);rows.append(dict(row,budgets=[budget]))
         for rep in range(repetitions):
-            shift=(i+rep)%len(CONFIGURATIONS)
-            for cfg in CONFIGURATIONS[shift:]+CONFIGURATIONS[:shift]:
+            shift=(i+rep)%len(configurations)
+            for cfg in configurations[shift:]+configurations[:shift]:
                 folder=directory/f'repeat{rep}'/domain/instance/f'budget{budget["budget"]}'/cfg
                 jobs.append(dict(domain=domain,instance=f'{instance}-repeat{rep}',original_instance=instance,
                     repetition=rep,algorithm='joint',heuristic=cfg,budget=budget['budget'],level=budget['level'],
@@ -56,7 +57,7 @@ def manifest(data,directory,smoke=False,*,cases=None,seconds=45,repetitions=1):
     return dict(campaign=CAMPAIGN,version=VERSION,profile='smoke' if smoke else 'screen' if cases is None else 'confirmation',
         repetitions=repetitions,workers=4,memory_kb=6000000,timeout_seconds=seconds,
         cooperative_whole_job_seconds=seconds-5,algorithms={'joint':'joint-frontier-v1'},
-        heuristics={c:dict(rule_version='completed-depth-selection-v1') for c in CONFIGURATIONS},
+        heuristics={c:dict(rule_version='completed-depth-selection-v1') for c in configurations},
         grounder='downward-direct',utility_seed=0,budget_semantics='cmax',source_sha256=sources(),
         instances=rows,jobs=jobs,declared_cases=chosen,
         order='Each repeated query interleaves all rules; first rule rotates.')
@@ -69,14 +70,15 @@ def main():
     parser.add_argument('--repetitions',type=int,default=1);args=parser.parse_args()
     if args.seconds<10 or args.repetitions<1:parser.error('Invalid limits')
     cases=json.loads(args.cases.read_text()) if args.cases else None
+    configurations=CONFIRM_CONFIGURATIONS if cases is not None or args.smoke else CONFIGURATIONS
     build=partial(manifest,cases=cases,seconds=args.seconds,repetitions=args.repetitions)
     data=selection()
     if args.dry_run:print(json.dumps(build(data,Path('/RUN'),args.smoke),indent=2));return
     run,report=matched.run(data,ROOT/'campaigns/osfond_main/instances.json',args.smoke,
         build_manifest=build,source_hashes=sources,collect_result=base.collect,
-        summarize_results=partial(summarize,heuristics=CONFIGURATIONS),
-        smoke_check=partial(smoke_check,heuristics=CONFIGURATIONS))
+        summarize_results=partial(summarize,heuristics=configurations),
+        smoke_check=partial(smoke_check,heuristics=configurations))
     export(run,ROOT/'outputs/osfond-depth-decision'/run.name,
-           expected_campaign=(CAMPAIGN,VERSION),heuristics=CONFIGURATIONS)
+           expected_campaign=(CAMPAIGN,VERSION),heuristics=configurations)
 
 if __name__=='__main__':main()

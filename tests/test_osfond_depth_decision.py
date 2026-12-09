@@ -15,7 +15,7 @@ class DecisionTests(unittest.TestCase):
             self.assertEqual(job['command'][job['command'].index('--configuration')+1],job['heuristic'])
     def test_confirm(self):
         data=manifest(selection(),Path('/RUN'),cases=[('elevators','p1','1x')],seconds=180,repetitions=2)
-        self.assertEqual(len(data['jobs']),8)
+        self.assertEqual(len(data['jobs']),10)
         self.assertEqual(data['profile'],'confirmation')
         self.assertEqual(data['cooperative_whole_job_seconds'],175)
-        self.assertEqual(len({j['folder'] for j in data['jobs']}),8)
+        self.assertEqual(len({j['folder'] for j in data['jobs']}),10)
