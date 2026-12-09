@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from planner.osfond.heuristics import AndOrUtilityBounds, LookaheadTimeout
 
-CONFIGURATIONS = ('fixed2','fixed4','task-branch','call-branch','call-quota')
+CONFIGURATIONS = ('fixed2','fixed4','task-branch','call-branch','call-quota','call-quota32')
 
 
 def branching_depth(task,state,budget,node_budget=128,max_depth=4):
@@ -27,7 +27,7 @@ class AdaptiveBounds:
     def __init__(self,task,configuration,expired=None,node_budget=128,quota=256,maxsize=65536):
         if configuration not in CONFIGURATIONS:raise ValueError('Unknown depth rule')
         self.task=task;self.configuration=configuration;self.global_expired=expired
-        self.node_budget=node_budget;self.quota=quota;self.quota_start=None;self.task_depth=None
+        self.node_budget=node_budget;self.quota=32 if configuration=='call-quota32' else quota;self.quota_start=None;self.task_depth=None
         self.chosen=Counter();self.quota_stops=0
         self.model=AndOrUtilityBounds(task,depth=4,expired=self.expired,maxsize=maxsize)
         self.estimate=lru_cache(maxsize=maxsize)(self._estimate)
@@ -63,4 +63,5 @@ class AdaptiveBounds:
     def cache_statistics(self):
         return dict(self.model.cache_statistics(),adaptive_estimates=self.estimate.cache_info()._asdict(),
                     selected_depths=dict(self.chosen),quota_stops=self.quota_stops,
-                    task_depth=self.task_depth,configuration=self.configuration)
+                    task_depth=self.task_depth,configuration=self.configuration,
+                    node_budget=self.node_budget,quota=self.quota)
