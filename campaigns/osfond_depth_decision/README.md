@@ -1,0 +1,43 @@
+# Depth choice before a revised main campaign
+
+Definition 1 compares fixed 2, 4 and 6 against the completed-backup work-quota
+rule (32 new lookahead cache misses per call, maximum depth 6). It uses the
+existing experimental worker adapter; production defaults remain depth 2.
+The quota and complete-root fallback have the same meaning and safety argument
+as the [adaptive study](../osfond_adaptive_depth_study/README.md).
+
+The screen freezes the upper-median numeric task of all 13 main domains at
+1x and 2x, plus the eight existing diagnostic cases, deduplicating actual queries:
+32 queries, four configurations, one observation, 128 jobs. Each gets 45 seconds
+externally, 40 cooperative whole-job seconds, 6,000,000 KB, four workers.
+All saved policies are independently replayed and numerical compatibility checked.
+This deliberately broad screen is exploratory, not a significance claim.
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m experiment_support.osfond_depth_decision --dry-run
+PYTHONHASHSEED=0 .venv/bin/python -m experiment_support.osfond_depth_decision --smoke
+PYTHONHASHSEED=0 .venv/bin/python -m experiment_support.osfond_depth_decision
+```
+
+A separate confirmation accepts an explicit JSON array of domain/instance/level
+triples. Freeze that file before launching. Select informative successes,
+regressions and unresolved cases from the screen; record the selection rationale.
+Use two fresh repeats at longer limits within the user's roughly one-hour budget:
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -m experiment_support.osfond_depth_decision \
+  --cases outputs/osfond-depth-decision/confirmation-cases.json \
+  --seconds 180 --repetitions 2
+```
+
+The resolved case list is embedded in the immutable run manifest. It is an
+explicit follow-up selected using screen results, not an independent holdout.
+For a comparable three-repeat timing estimate, repeat the same confirmation
+three times; do not combine differently limited screen timings with confirmation.
+Never treat an incomplete run as a completed timing. Retain all regressions.
+
+Raw runs: `runs/osfond_depth_decision/<id>/`. Exports:
+`outputs/osfond-depth-decision/<id>/`. Raw records include max OPEN, expansions,
+generations and adaptive cache/depth counters. Hard-limited runs may retain only
+last-checkpoint statistics; respect `statistics_scope`. RSS is not the virtual
+memory cap. No external main-campaign results are imported by this study.

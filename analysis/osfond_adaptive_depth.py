@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from planner.osfond.heuristics import AndOrUtilityBounds, LookaheadTimeout
 
-CONFIGURATIONS = ('fixed2','fixed4','task-branch','call-branch','call-quota','call-quota32')
+CONFIGURATIONS = ('fixed2','fixed4','task-branch','call-branch','call-quota','call-quota32','fixed6','call-quota32-max6')
 
 
 def branching_depth(task,state,budget,node_budget=128,max_depth=4):
@@ -23,13 +23,14 @@ def branching_depth(task,state,budget,node_budget=128,max_depth=4):
 
 
 class AdaptiveBounds:
-    """Select a completed depth <=4, with state/budget-keyed bounded caching."""
+    """Select a completed bounded-depth estimate, with state/budget-keyed bounded caching."""
     def __init__(self,task,configuration,expired=None,node_budget=128,quota=256,maxsize=65536):
         if configuration not in CONFIGURATIONS:raise ValueError('Unknown depth rule')
         self.task=task;self.configuration=configuration;self.global_expired=expired
-        self.node_budget=node_budget;self.quota=32 if configuration=='call-quota32' else quota;self.quota_start=None;self.task_depth=None
+        self.node_budget=node_budget;self.quota=32 if configuration.startswith('call-quota32') else quota;self.quota_start=None;self.task_depth=None
+        self.max_depth=6 if configuration in ('fixed6','call-quota32-max6') else 4
         self.chosen=Counter();self.quota_stops=0
-        self.model=AndOrUtilityBounds(task,depth=4,expired=self.expired,maxsize=maxsize)
+        self.model=AndOrUtilityBounds(task,depth=self.max_depth,expired=self.expired,maxsize=maxsize)
         self.estimate=lru_cache(maxsize=maxsize)(self._estimate)
 
     def expired(self):
@@ -50,7 +51,7 @@ class AdaptiveBounds:
             answer=self.model.lookahead(state,budget,0);depth=0
             self.quota_start=self.model.lookahead.cache_info().misses
             try:
-                for candidate in range(1,5):
+                for candidate in range(1,self.max_depth+1):
                     try:trial=self.model.lookahead(state,budget,candidate)
                     except LookaheadTimeout:
                         if self.global_expired is not None and self.global_expired():raise
@@ -64,4 +65,4 @@ class AdaptiveBounds:
         return dict(self.model.cache_statistics(),adaptive_estimates=self.estimate.cache_info()._asdict(),
                     selected_depths=dict(self.chosen),quota_stops=self.quota_stops,
                     task_depth=self.task_depth,configuration=self.configuration,
-                    node_budget=self.node_budget,quota=self.quota)
+                    node_budget=self.node_budget,quota=self.quota,max_depth=self.max_depth)

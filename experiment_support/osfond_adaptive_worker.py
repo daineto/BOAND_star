@@ -17,7 +17,7 @@ def main():
         if heuristic!='andor':raise ValueError('Only AND/OR experimental guidance is supported')
         model=AdaptiveBounds(task,args.configuration,expired=expired);models.append(model);return model
     def search(task,query,**options):
-        return actual_search(task,query,lookahead_depth=2 if args.configuration=='fixed2' else 4,**options)
+        return actual_search(task,query,lookahead_depth=2 if args.configuration=='fixed2' else 6 if args.configuration in ('fixed6','call-quota32-max6') else 4,**options)
     def record(*values):
         result=actual_record(*values)
         result.update(experimental_configuration=args.configuration,

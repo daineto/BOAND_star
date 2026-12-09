@@ -23,7 +23,7 @@ class AdaptiveDepthTests(unittest.TestCase):
                 feasible=[p for p in policies if p[1]<=budget]
                 exact=min(task.maximum_utility-p[2] for p in feasible),min(task.maximum_utility-p[3] for p in feasible)
                 base=AndOrUtilityBounds(task,0).estimate(task.initial_state,budget)
-                high=AndOrUtilityBounds(task,4).estimate(task.initial_state,budget)
+                high=AndOrUtilityBounds(task,6).estimate(task.initial_state,budget)
                 for rule in CONFIGURATIONS:
                     model=AdaptiveBounds(task,rule,quota=2)
                     bound=model.estimate(task.initial_state,budget)
