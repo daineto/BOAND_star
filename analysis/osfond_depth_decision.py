@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+import hashlib
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -9,15 +10,15 @@ from statistics import median
 
 
 def area(points,initial,maximum):
-    """Normalized 2D dominated area above the stopping utility, reference fixed."""
+    """Normalized dominated-area gain over stop, with the origin as reference."""
     low,high=Fraction(initial),Fraction(maximum)
     if high==low:return 1.0
     points=[(Fraction(x),Fraction(y)) for x,y in points]+[(low,low)]
-    xs=sorted({low,*[x for x,y in points]});value=Fraction(0)
+    xs=sorted({Fraction(0),*[x for x,y in points]});value=Fraction(0)
     for left,right in zip(xs,xs[1:]):
         top=max(y for x,y in points if x>=right)
-        value+=(right-left)*max(0,top-low)
-    return float(value/(high-low)**2)
+        value+=(right-left)*top
+    return float((value-low*low)/(high*high-low*low))
 
 
 def summarize(records):
@@ -48,14 +49,18 @@ def summarize(records):
             all_repeats_complete=sum(r['complete']==r['runs'] for r in group),
             statuses=dict(sum((Counter(r['statuses']) for r in group),Counter())),
             median_query_normalized_area=median(r['median_normalized_area'] for r in group))
-    return dict(by_configuration=totals,queries=len({(r['domain'],r['instance'],r['budget']) for r in rows}),rows=rows)
+    return dict(analysis_version='2',by_configuration=totals,queries=len({(r['domain'],r['instance'],r['budget']) for r in rows}),rows=rows)
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('run',type=Path);parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args();path=args.run/'report.json'
     data=json.loads((path if path.exists() else args.run/'progress.json').read_text())
-    result=summarize(data['records']);args.output.mkdir(parents=True,exist_ok=True)
+    result=summarize(data['records'])
+    record_path=path if path.exists() else args.run/'progress.json'
+    result.update(run=str(args.run.resolve()),record_sha256=hashlib.sha256(record_path.read_bytes()).hexdigest(),
+                  analysis_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'depth-summary.json').write_text(json.dumps(result,indent=2)+'\n')
     with (args.output/'depth-queries.csv').open('w') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(result['rows'][0]));writer.writeheader()

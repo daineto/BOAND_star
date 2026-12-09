@@ -14,7 +14,7 @@ def selection():return dict(decision.selection(),campaign=CAMPAIGN,version=VERSI
 
 
 def sources():
-    paths=[Path(__file__),*sorted((ROOT/'campaigns/osfond_depth_validation').glob('*.py'))]
+    paths=[Path(__file__),ROOT/'analysis/osfond_depth_validation.py',*sorted((ROOT/'campaigns/osfond_depth_validation').glob('*.py'))]
     return dict(decision.sources(),**{str(p.relative_to(ROOT)):sha(p) for p in paths})
 
 
