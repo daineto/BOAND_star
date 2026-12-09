@@ -30,13 +30,16 @@ def sources():
     return dict(matched.sources(), **{str(p.relative_to(ROOT)): sha(p) for p in extra})
 
 
-def manifest(selection, directory, smoke=False, *, ablation=False, preflight=False, workers=WORKERS,
-             memory_kb=MEMORY_KB, time_limit=None, cooperative_seconds=None, andor_lookahead='adaptive', lookahead_depth=None):
+def manifest(selection, directory, smoke=False, *, ablation=False, preflight=False, adaptive=False, utility_sum=False, workers=WORKERS,
+             memory_kb=MEMORY_KB, time_limit=None, cooperative_seconds=None, andor_lookahead=None, lookahead_depth=None):
     if selection != approved_selection():
         raise ValueError('Main selection differs from approved frozen definition')
-    if ablation and preflight:
-        raise ValueError('Preflight and ablation are separate profiles')
-    setting = configuration(andor_lookahead,lookahead_depth)
+    if sum(map(bool,(ablation,preflight,adaptive,utility_sum)))>1:
+        raise ValueError('Preflight, ablation, adaptive and utility-sum are separate profiles')
+    mode=andor_lookahead or ('adaptive' if adaptive else 'fixed')
+    if adaptive and mode!='adaptive':
+        raise ValueError('The adaptive supplement requires adaptive lookahead')
+    setting = configuration(mode,lookahead_depth)
     profile = dict(PROFILES['preflight' if preflight else 'smoke' if smoke else 'paper'])
     if time_limit is not None:
         profile['whole_seconds'] = time_limit
@@ -47,7 +50,7 @@ def manifest(selection, directory, smoke=False, *, ablation=False, preflight=Fal
             not 0 < profile['cooperative_seconds'] < profile['whole_seconds']):
         raise ValueError('Require positive workers/memory and 0 < cooperative time < whole time')
     rows = selection['instances']
-    heuristics = PREFLIGHT_HEURISTICS if preflight else ABLATION_HEURISTICS if ablation else HEURISTICS
+    heuristics = ('utility-sum',) if utility_sum else ('andor',) if adaptive else PREFLIGHT_HEURISTICS if preflight else ABLATION_HEURISTICS if ablation else HEURISTICS
     if ablation or preflight:
         rows = [r for r in rows if f"{r['domain']}/{r['instance']}" in selection['ablation_instances']]
     if preflight:
@@ -74,7 +77,9 @@ def manifest(selection, directory, smoke=False, *, ablation=False, preflight=Fal
     return dict(schema_version=1, campaign=CAMPAIGN, version=VERSION,
         selection_version=selection['selection_version'],
         evaluation_selection_sha256=selection['evaluation_selection_sha256'],
-        profile=(('preflight-smoke' if smoke else 'preflight') if preflight else
+        profile=(('utility-sum-smoke' if smoke else 'utility-sum') if utility_sum else
+                 ('adaptive-smoke' if smoke else 'adaptive') if adaptive else
+                 ('preflight-smoke' if smoke else 'preflight') if preflight else
                  ('ablation-smoke' if smoke else 'ablation') if ablation else ('smoke' if smoke else 'paper')),
         andor_lookahead=setting,
         preflight_version=PREFLIGHT_VERSION if preflight else None,
@@ -100,7 +105,9 @@ def smoke_check(records, *, heuristics=HEURISTICS):
 def run(selection, path, smoke=False, **options):
     from functools import partial
     from experiment_support.execution import atomic_json
-    heuristics = (PREFLIGHT_HEURISTICS if options.get('preflight') else
+    heuristics = (('utility-sum',) if options.get('utility_sum') else
+                  ('andor',) if options.get('adaptive') else
+                  PREFLIGHT_HEURISTICS if options.get('preflight') else
                   ABLATION_HEURISTICS if options.get('ablation') else HEURISTICS)
     built = {}
 

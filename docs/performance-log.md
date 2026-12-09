@@ -3813,3 +3813,22 @@ selection. Four workers, 6,000,000 KB/job, seed 0; runs sequential.
 Evidence: `outputs/osfond-adaptive-launcher/` and the
 [validation record](studies/planner/osfond-adaptive-launcher.md).
 Retain as requested integration; no full paper campaign or push performed.
+
+## 2026-12-09 — Supplement-only launch scope correction
+
+Parent `c5adc92`; candidate is the follow-up commit containing this entry.
+The completed main experiment remains the reference. Restore fixed depth 2 as
+main/baseline defaults; add `--adaptive` for joint adaptive only and `--utility-sum`
+for the no-lookahead sum extension across all 621 queries. Each supplement adds
+621 jobs; neither reruns blind/hmax/fixed-depth joint controls. The smaller
+102-job `--ablation` profile and all frozen construction choices remain intact.
+
+All 152 OS/FOND tests pass; dry-run inventories agree across the three full
+supplements. Adaptive, sum and baseline smokes pass 12 jobs each; restored main
+smoke passes 36. Journal before/after pass 14/14 with replay. Runs use standard
+seed 0, four workers, 6,000,000 KB/job, sequential execution; source hashes remain
+fixed. Raw logs/manifests: `outputs/osfond-supplements-validation/`; run IDs are
+in the [integration record](studies/planner/osfond-adaptive-launcher.md).
+Retain as requested launcher functionality, not an optimization claim. No full
+supplement/main campaign or push performed; historical comparison provenance
+guards remain unchanged.

@@ -1,9 +1,9 @@
 # Repeated constrained baseline, definition 2
 
 This campaign runs the implemented exact repeated constrained search on the same
-**159 tasks / 621 budget queries** as the main study, with **adaptive AND/OR (cap 6, quota 256)**.
+**159 tasks / 621 budget queries** as the main study, with **original fixed-depth-2 AND/OR guidance**.
 It adds **621 runs**, not a new heuristic factorial. Compare them with the 621
-matching definition-2 joint-AND/OR main runs. Blind/hmax main results remain part of the main
+completed joint-AND/OR main runs. Blind/hmax main results remain part of the main
 heuristic comparison, not duplicated as baseline controls.
 
 The baseline is a shared-engine alternative search strategy, not an independent
@@ -17,11 +17,11 @@ certified outputs retained when later rounds hit limits.
 
 Main and baseline compute the same robust-budget Umin/Umax frontier and
 four-dimensionally nondominated representatives. Utility assignment, reference costs, budget rounding and main selection remain
-unchanged. Definition 2 enables the selected adaptive guidance for both strategies.
-For a fixed control, append `--andor-lookahead fixed --lookahead-depth 2`
-(or depth 6) to every matching main/supplement/baseline command. Old definition-1
-runs remain readable; joining them with definition-2 runs is rejected, including
-new fixed-depth runs whose core sources differ. Run fresh matching controls.
+unchanged. The baseline runs only repeated search; it does not rerun main
+controls. Adaptive joint search is a separate 621-job supplement selected with
+`campaigns.osfond_main.run --adaptive`; see the [supplement guide](../osfond_main/SUPPLEMENTS.md).
+Baseline adaptive guidance remains an explicit optional control through
+`--andor-lookahead adaptive`; it is not the default baseline comparison.
 
 ## Install on the colleague's machine
 
@@ -32,7 +32,7 @@ Launch/collection scripts require Bash, GNU timeout/coreutils (including realpat
 and sha256sum), tar and Git on Linux.
 Build the backend and `.venv` on that machine. Original ZIPs and historical raw
 runs are unnecessary. Before running, keep the same core planner, dependencies
-and input hashes used for the main campaign. Update source only after an active
+and input hashes used for the main campaign where possible. Update source only after an active
 main run finishes. The comparison checks core source identity even when campaign
 wrappers/docs have different Git revisions.
 
@@ -60,7 +60,7 @@ campaigns/osfond_repeated_main/launch.sh --preflight
 
 The preflight uses the fixed 26-task sample (first and upper-median numbered task
 in each domain) at 1×/2× budgets: 52 queries, **104 fresh jobs**, alternating joint
-and repeated search with identical adaptive AND/OR guidance. Defaults: four
+and repeated search with identical fixed-depth-2 AND/OR guidance. Defaults: four
 workers, 6,000,000 KB virtual memory/job, ten seconds whole/eight cooperative.
 Its approximate all-jobs-at-limit schedule is 4m20s plus overhead. It is not a
 main-run measurement and cannot certify deeper or omitted execution paths.
@@ -122,13 +122,19 @@ folders. They include `queries.csv`, summary, comparisons and initial-replay
 validation. Raw partial counters are explicitly scoped as last-checkpoint values.
 Do not sum cumulative round cache snapshots as if they were independent counts.
 
-Join the finished full main and baseline runs without rerunning controls:
+For runs with matching core sources, join the finished full main and baseline
+runs without rerunning controls:
 
 ```bash
 PYTHONHASHSEED=0 .venv/bin/python -m analysis.osfond_repeated_comparison \
   runs/osfond_main/MAIN_ID runs/osfond_repeated_main/BASELINE_ID \
   --output outputs/osfond-repeated-main/comparison
 ```
+
+The completed historical main run may have different core source hashes from
+this integration. The strict command below does not silently bypass that check.
+Preserve the old run and both provenance manifests for a reviewed supplementary
+comparison; this is not an instruction to rerun the main campaign.
 
 Choose a fresh output directory. It requires equal limits, machines, dependencies,
 core planner/execution/replay sources, inputs and the complete AND/OR configuration (mode, depth and quota). Different

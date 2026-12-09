@@ -4,13 +4,17 @@ For a colleague running this on another machine, follow the
 [launch and results handoff checklist](RUNNING.md). It includes persistent
 execution, configurable limits, completion checks and an archive to return.
 
-This definition prepares the agreed main campaign; it does not launch a full run
-when installed or validated. All three methods compute the same robust-budget
+The main campaign has already run. Use the [supplement-only guide](SUPPLEMENTS.md)
+for the repeated baseline, full utility-sum extension and adaptive extension. Full-main commands below are
+retained for reproducibility; no replacement main run is needed. All three methods compute the same robust-budget
 Umin/Umax frontier with the same four-dimensional representative guarantee.
 
 | Profile | Fixed inputs | Methods executed | Jobs |
 | --- | --- | --- | ---: |
-| Main (`paper`) | 159 tasks, 13 domains, 621 distinct budget queries | blind, Katz hmax, adaptive AND/OR | 1,863 |
+| Main (`paper`) | 159 tasks, 13 domains, 621 distinct budget queries | blind, Katz hmax, depth-two AND/OR | 1,863 |
+| Full utility-sum supplement (`--utility-sum`) | All 159 tasks / 621 existing queries | utility-sum without lookahead only | 621 |
+| Adaptive supplement (`--adaptive`) | All 159 tasks / 621 existing queries | adaptive AND/OR only | 621 |
+| Adaptive smoke (`--adaptive --smoke`) | Same three quick tasks / 12 queries | adaptive AND/OR only | 12 |
 | Supplement (`--ablation`) | First and upper-median numbered task in each selected domain: 26 tasks, 102 budget queries | utility-sum only | 102 |
 | Smoke | Acrobatics p1, Doors p1, Truck p1; all 12 budget queries | same three main methods | 36 |
 | Supplement smoke | Same three tasks/12 queries | utility-sum | 12 |
@@ -37,11 +41,10 @@ Use the frozen 1/4, 1/2, 1, 2 sweep, floor to integer budgets, retain zero and
 execute each distinct budget once, retaining merged multiplier labels. Each job
 uses direct Fast Downward grounding, positive unit original-action costs, joint
 frontier search, budget-aware admissible estimates and independent policy replay.
-AND/OR uses the selected adaptive rule: maximum depth 6, quota 256 new
-lookahead evaluations per uncached state/budget call, with utility-sum cutoff
-bounds. It retains the last fully completed depth when the quota interrupts
-the next depth. Each job builds its own caches; no depth factorial is added.
-See [adaptive launcher validation](../../docs/studies/planner/osfond-adaptive-launcher.md).
+Main AND/OR retains fixed depth 2 with utility-sum cutoff bounds. The opt-in
+`--adaptive` supplement uses cap 6, quota 256 and the last fully completed depth
+for each state/budget call. Each job builds its own caches; no factorial or
+main-control rerun is added. See [integration validation](../../docs/studies/planner/osfond-adaptive-launcher.md).
 
 The supplement selects the first and upper-median numeric instance *within the
 main selection*, before the main results. For an even domain size n, upper median
@@ -116,8 +119,8 @@ There is no resume option in this dedicated runner; an interrupted run remains
 preserved and a new invocation starts a fresh run.
 
 The separately prepared [repeated constrained baseline](../osfond_repeated_main/README.md)
-runs the same 621 queries with matching adaptive AND/OR and reuses the main
-AND/OR observations for matched comparison. It has its own portable launch/collection
+runs only the 621 repeated queries with original fixed-depth-2 guidance for
+comparison with the completed main AND/OR observations for matched comparison. It has its own portable launch/collection
 scripts and paired validation preflight; it does not add jobs to this launcher.
 
 At default limits, the main run has an approximately 77h40m all-jobs-at-limit

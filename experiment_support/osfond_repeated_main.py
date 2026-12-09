@@ -30,7 +30,7 @@ def sources():
     return dict(main_sources(),**{str(p.relative_to(ROOT)):sha(p) for p in paths})
 
 
-def manifest(data,directory,smoke=False, *, preflight=False,workers=WORKERS,memory_kb=MEMORY_KB,time_limit=None,cooperative_seconds=None,andor_lookahead='adaptive',lookahead_depth=None):
+def manifest(data,directory,smoke=False, *, preflight=False,workers=WORKERS,memory_kb=MEMORY_KB,time_limit=None,cooperative_seconds=None,andor_lookahead='fixed',lookahead_depth=None):
     if data!=selection():raise ValueError('Repeated baseline selection differs from approved definition')
     setting=configuration(andor_lookahead,lookahead_depth);guidance=metadata('andor',setting)
     whole,coop=PROFILES['preflight' if preflight else 'smoke' if smoke else 'paper']

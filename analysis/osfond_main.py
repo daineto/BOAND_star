@@ -11,7 +11,7 @@ def export(run, output):
     import json
     manifest = json.loads((run/'manifest.json').read_text())
     preflight = manifest['profile'] in ('preflight', 'preflight-smoke')
-    heuristics = PREFLIGHT_HEURISTICS if preflight else ABLATION_HEURISTICS if manifest['profile'] in ('ablation', 'ablation-smoke') else HEURISTICS
+    heuristics = ('utility-sum',) if manifest['profile'] in ('utility-sum','utility-sum-smoke') else ('andor',) if manifest['profile'] in ('adaptive','adaptive-smoke') else PREFLIGHT_HEURISTICS if preflight else ABLATION_HEURISTICS if manifest['profile'] in ('ablation', 'ablation-smoke') else HEURISTICS
     report=json.loads((run/'report.json').read_text())
     version=report['version']
     if version not in ('1','2') or manifest.get('version',version)!=version:

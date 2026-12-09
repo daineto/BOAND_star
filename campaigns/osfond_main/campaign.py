@@ -1,4 +1,4 @@
-"""Definition 2: adaptive AND/OR, selected robust-budget utility fronts, three main methods and a smaller aggregation ablation."""
+"""Definition 2: opt-in adaptive supplement, fixed-depth main, selected robust-budget utility fronts, three main methods and a smaller aggregation ablation."""
 CAMPAIGN = 'osfond_main'
 VERSION = '2'
 INPUT_VERSION = '1'

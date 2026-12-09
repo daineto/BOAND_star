@@ -21,7 +21,7 @@ class RepeatedMainTests(unittest.TestCase):
         self.assertEqual((len(m['instances']),len(m['jobs'])),(159,621))
         self.assertEqual(m['algorithms'],{'repeated':'repeated-constrained-v1'})
         self.assertEqual((m['timeout_seconds'],m['cooperative_whole_job_seconds'],m['workers'],m['memory_kb']),(600,590,4,6000000))
-        self.assertEqual(m['lookahead_depth'],6)
+        self.assertEqual(m['lookahead_depth'],2)
         for j in m['jobs']:
             self.assertEqual(j['command'][j['command'].index('--algorithm')+1],'repeated')
             self.assertEqual(j['command'][j['command'].index('--heuristic')+1],'andor')

@@ -20,7 +20,7 @@ that justify particular claims.
 
 ## Guides, plans and audit trail
 
-- [OS/FOND adaptive launcher](studies/planner/osfond-adaptive-launcher.md): production integration and validation; [portable launch guide](../campaigns/osfond_main/RUNNING.md).
+- [OS/FOND adaptive launcher](studies/planner/osfond-adaptive-launcher.md): production integration and validation; [supplement-only launch guide](../campaigns/osfond_main/SUPPLEMENTS.md).
 
 - [Deferred algorithm work](algorithm-roadmap.md): candidates to revisit when optimization resumes.
 - [Backend guide](fast-downward-backend.md): native dependency and backend details.

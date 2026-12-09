@@ -1,6 +1,16 @@
 # Adaptive AND/OR in the portable experiment launchers
 
-2026-12-09. Requested integration following the
+2026-12-09. **Scope correction after `c5adc92`:** the main campaign is already
+complete. The launchers now retain fixed depth 2 by default. Use main
+`--adaptive` for the adaptive-only 621-job supplement and the repeated launcher
+for the fixed-depth-2 621-job baseline; neither reruns main controls. The
+additional `--utility-sum` profile runs the sum extension without lookahead on
+all 621 queries; the original small `--ablation` selection remains unchanged. See the
+[current supplement guide](../../../campaigns/osfond_main/SUPPLEMENTS.md).
+The original integration/default decision and validation below describe that
+commit, not an instruction to replace the completed main run.
+
+Requested integration following the
 [depth decision study](osfond-depth-decision.md). Parent revision: `2502d42`.
 This adds the selected studied rule to production; it does not claim another
 performance improvement or start a full campaign.
@@ -81,3 +91,37 @@ manifest tests preserve inventories; the fixed-2 path was also executed above.
 No full paper campaign was launched. Runs were sequential, with at most four
 workers and 6,000,000 KB per job. Measurements are validation observations,
 not repeated timing evidence. The changes are retained as requested functionality.
+
+## Supplement-only correction and full sum extension
+
+The user clarified after `c5adc92` that the main campaign had already finished.
+The follow-up commit containing this section restores fixed depth 2 as the main
+and baseline default. It adds `--adaptive` (joint adaptive only) and
+`--utility-sum` (joint sum extension without lookahead only), each covering all
+159 tasks and 621 main-campaign queries. The baseline separately schedules only
+621 repeated queries. No main controls need rerunning; `--ablation` retains its
+102-job subset. New profile names and separate export directories distinguish
+these supplements; mode/depth/quota metadata remain explicit in definition 2.
+The historical input manifest and completed main data are unchanged.
+
+All 152 OS/FOND tests pass. Tests check identical full-query inventories for the
+three supplements, absence of lookahead arguments for utility-sum, fixed-depth-2
+baseline defaults, mutually exclusive profiles and preservation of the smaller
+ablation. All three full `--dry-run` manifests have exactly 621 jobs. Source
+hashes stay unchanged during all four smoke runs below. No full supplement or
+replacement main campaign was launched.
+
+| Check | Raw run | Outcome |
+|---|---|---|
+| Journal before | `runs/journal_development/2026-12-09T19-00-10Z-smoke-9b743931/` | 14/14 complete; replay passes |
+| Journal after | `runs/journal_development/2026-12-09T19-03-34Z-smoke-67c4b482/` | 14/14 complete; replay passes |
+| Adaptive-only smoke | `runs/osfond_main/2026-12-09T19-03-46Z-69621389/` | 12/12 complete; replay passes |
+| Full-sum-profile smoke | `runs/osfond_main/2026-12-09T19-03-47Z-500d9f3e/` | 12/12 complete; replay passes |
+| Baseline default smoke | `runs/osfond_repeated_main/2026-12-09T19-03-49Z-8a577a95/` | 12/12 complete; certified rounds and replay pass |
+| Restored main-default smoke | `runs/osfond_main/2026-12-09T19-03-50Z-887a9cb3/` | 36/36 complete; matching costs and replay pass |
+
+Evidence: `outputs/osfond-supplements-validation/` (test/smoke logs and full dry-run
+manifests). Runs were sequential with the standard four workers, 6,000,000 KB/job
+and seed 0. Existing strict analysis provenance guards are preserved; reviewing
+cross-revision supplementary comparisons is separate from launching these jobs.
+This is requested campaign functionality, not a new performance claim.

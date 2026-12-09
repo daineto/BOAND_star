@@ -9,7 +9,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--preflight',action='store_true');p.add_argument('--smoke',action='store_true')
     p.add_argument('--dry-run',action='store_true');p.add_argument('--validate',action='store_true')
-    p.add_argument('--andor-lookahead',choices=('adaptive','fixed'),default='adaptive')
+    p.add_argument('--andor-lookahead',choices=('adaptive','fixed'),default='fixed')
     p.add_argument('--lookahead-depth',type=int,help='Fixed depth (default 2); adaptive cap is 6')
     p.add_argument('--workers',type=int,default=4);p.add_argument('--memory-kb',type=int,default=6000000)
     p.add_argument('--time-limit',type=float);p.add_argument('--cooperative-seconds',type=float)

@@ -5,26 +5,20 @@ same checkout, native build, Python environment and resource settings for both
 the main campaign and supplement. Do not edit planner sources or benchmark
 inputs between them, and do not run the two profiles concurrently.
 
-Definition 2 uses adaptive AND/OR by default: depth cap 6, work quota 256,
-with the last completed depth selected separately for each state/budget call.
-Task selection, budgets, utilities, limits and job counts remain unchanged.
-The same setting applies to the repeated baseline and preflight profiles.
+**The main campaign has already run. For additional experiments, use the
+[supplement-only instructions](SUPPLEMENTS.md); do not rerun the main campaign.**
 
-For fixed-depth controls, append the following to **every** related launch,
-validation and dry-run command (including the supplement and baseline):
+The main launcher retains fixed depth 2 by default. `--adaptive` schedules only
+adaptive AND/OR on the existing 621 queries (cap 6, quota 256), without rerunning
+blind, hmax or fixed-depth controls. `--utility-sum` schedules only the hmax sum
+extension without lookahead on all 621 queries. The repeated baseline separately defaults
+to the original fixed-depth guidance. Historical results remain untouched.
 
-```bash
---andor-lookahead fixed --lookahead-depth 2
-```
-
-Depth 6 is another available fixed control. Adaptive mode accepts only cap 6;
-its quota is the selected tested rule, not an additional tuning option.
-Manifests/results record the mode, cap, quota and rule version; results also
-record selected-depth counts and cache statistics. Exports retain these fields.
-Old definition-1 depth-2 runs remain readable, but cannot be joined with new
-runs. Comparisons require matching configurations and core source hashes: even
-new fixed-depth runs require fresh matching controls under the new revision.
-Do not update code while a campaign is running.
+The remaining instructions describe the full main campaign for reproducibility,
+not the next experiment to run. Manifests/results record the actual rule and
+source hashes. Existing strict matched-analysis commands still require identical
+core sources; cross-revision supplementary comparisons must retain and inspect
+those differences, not relabel old results or silently waive provenance checks.
 
 ## 1. Install and check
 
